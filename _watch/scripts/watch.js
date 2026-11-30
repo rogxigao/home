@@ -937,7 +937,7 @@ async function main() {
       /* 补提交失败不影响主流程，下次运行会再试 */
     }
   } else {
-    writeFileSafe(P.state, JSON.stringify(state, null, 2) + '\n');
+    // 推送结果与预期一致：state.json 已在提交前写好，不再回写，保持工作区干净
   }
 
   log('info', `完成：${changed.length ? `有变更 ${changed.length} 个站点` : '无变更'}；失败 ${hardFailed.length + softFailed.length} 个`);
