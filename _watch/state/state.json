@@ -107,10 +107,22 @@
       "added": 0,
       "removed": 0,
       "modified": 0,
+      "pushed": true
+    },
+    {
+      "runIndex": 6,
+      "date": "2026-11-30",
+      "at": "2026-11-30T07:50:36.360Z",
+      "status": "unchanged",
+      "changedSites": [],
+      "failedSites": [],
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
       "pushed": false
     }
   ],
-  "runCount": 5,
+  "runCount": 6,
   "failCount": 1,
   "goodIp": {
     "gahaga.eu.cc": "104.21.38.28",
@@ -120,5 +132,5 @@
   },
   "pendingPush": false,
   "lastRun": "2026-11-30",
-  "updatedAt": "2026-11-30T07:49:35.315Z"
+  "updatedAt": "2026-11-30T07:50:36.360Z"
 }
