@@ -233,7 +233,7 @@ footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-si
     var before = {}, after = {};
     flat(prev || {}, '', before);
     flat(doc, '', after);
-    var ts = doc[TS] || {};
+    var ts = Object.assign({}, (prev && prev[TS]) || {});
     var now = Date.now();
     Object.keys(after).forEach(function (k) {
       if (JSON.stringify(before[k]) !== JSON.stringify(after[k])) ts[k] = now;
