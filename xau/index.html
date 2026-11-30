@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAU 账户复盘台</title>
+<style>
+:root{
+  --bg:#F7F5F1; --card:#FFFFFF; --ink:#1C1A17; --muted:#6E6862;
+  --line:#E4DFD7; --line2:#F0EBE3;
+  --profit:#A32D2D; --loss:#0F6E56; --accent:#185FA5;
+  --mono:"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 24px 72px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:20px;font-weight:500;margin:0 0 4px;letter-spacing:.2px}
+.sub{font-size:12.5px;color:var(--muted)}
+.jump{font-size:12px;color:var(--muted);text-decoration:none;border:.5px solid var(--line);border-radius:6px;padding:3px 10px;white-space:nowrap;transition:.12s}
+.jump:hover{color:var(--ink);border-color:#CFC8BE}
+.stamp{font-size:12px;color:var(--muted);text-align:right;font-family:var(--mono)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.kpi{background:var(--card);border:.5px solid var(--line);border-radius:10px;padding:12px 15px}
+.kpi .lab{font-size:11.5px;color:var(--muted);letter-spacing:.3px;margin-bottom:4px}
+.kpi .val{font-size:22px;font-weight:500;font-family:var(--mono);font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .note{font-size:11px;color:var(--muted);margin-top:2px;font-family:var(--mono)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.tab{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;border:.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px 7px 11px;font-size:12.5px;transition:.15s}
+.tab:hover{border-color:#CFC8BE}
+.tab.on{background:var(--ink);color:#F7F5F1;border-color:var(--ink)}
+.tab .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.tab.on .dot{background:#8FC0EA}
+.tab .acc{font-family:var(--mono);font-size:11.5px;opacity:.65}
+.panel{display:grid;grid-template-columns:372px minmax(0,1fr);gap:14px;align-items:start}
+.card{background:var(--card);border:.5px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h2{font-size:13px;font-weight:500;margin:0 0 13px;letter-spacing:.4px}
+.card h2 .h2r{float:right;font-size:11px;color:var(--muted);font-weight:400;font-family:var(--mono)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;background:#EAF1F9;color:var(--accent);font-family:var(--mono)}
+.badge.g2{background:#EAF3EE;color:var(--loss)}
+.eaname{font-family:var(--mono);font-size:14.5px;margin:9px 0 2px;letter-spacing:-.2px;word-break:break-all}
+.eadesc{font-size:12px;color:var(--muted);margin-bottom:12px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;padding:11px 0;border-top:.5px solid var(--line2);border-bottom:.5px solid var(--line2);margin-bottom:12px}
+.spec .k{font-size:11px;color:var(--muted)}
+.spec .v{font-family:var(--mono);font-size:12px}
+dl{margin:0}
+dt{font-size:11.5px;color:var(--muted);margin-top:10px;letter-spacing:.3px}
+dt:first-child{margin-top:0}
+dd{margin:2px 0 0;font-size:12.5px;line-height:1.7}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line2);border:.5px solid var(--line2);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.mcell{background:var(--card);padding:10px 12px}
+.mcell .k{font-size:10.5px;color:var(--muted);margin-bottom:2px}
+.mcell .v{font-size:15px;font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500}
+.mcell .v.sm{font-size:12.5px}
+.pos{color:var(--profit)} .neg{color:var(--loss)}
+.bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:.5px solid var(--line);background:var(--card);border-radius:6px;padding:4px 11px;font-size:12px;cursor:pointer;user-select:none;font-family:var(--mono);transition:.12s}
+.chip:hover{border-color:#CFC8BE}
+.chip.on{background:var(--ink);color:#F7F5F1;border-color:var(--ink)}
+.play{margin-left:auto;display:flex;align-items:center;gap:6px;border:.5px solid var(--line);border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;user-select:none;background:var(--card)}
+.play:hover{border-color:#CFC8BE}
+.chartbox{position:relative;height:230px}
+.chartbox svg{display:block;width:100%;height:100%;overflow:visible}
+.axis{font-size:10px;fill:#9A948B;font-family:var(--mono)}
+.dchart{position:relative;height:132px}
+.dchart svg{display:block;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#232019;color:#F7F5F1;border-radius:6px;padding:5px 9px;font-size:11.5px;font-family:var(--mono);white-space:nowrap;transform:translate(-50%,-130%);opacity:0;transition:opacity .1s;z-index:9}
+.tip.on{opacity:1}
+.readout{position:absolute;left:12px;top:10px;font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.8;pointer-events:none;opacity:0;transition:opacity .2s}
+.readout.on{opacity:1}
+.readout b{font-weight:500;font-size:15px;color:var(--ink)}
+.chartbox svg{cursor:crosshair}
+.cross{stroke:#8A8175;stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
+.cdot{fill:#F7F5F1;stroke:#5F5E5A;stroke-width:1.8;pointer-events:none}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:right;font-weight:400;color:var(--muted);font-size:11px;padding:7px 8px;border-bottom:.5px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px 8px;border-bottom:.5px solid var(--line2);text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:#FBFAF7}
+.scroll{max-height:320px;overflow:auto;border-radius:8px}
+.scroll::-webkit-scrollbar{width:8px;height:8px}
+.scroll::-webkit-scrollbar-thumb{background:#DAD4CA;border-radius:4px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.journal{margin-top:14px}
+.erow{display:grid;grid-template-columns:96px 46px 1fr;gap:10px;align-items:baseline;padding:7px 0;border-top:.5px solid var(--line2);font-size:12.5px}
+.erow:first-of-type{border-top:none}
+.erow.sw{background:#FDF8EA;margin:0 -10px;padding:7px 10px;border-radius:6px;border-top-color:transparent}
+.et{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.eb{font-size:10.5px;padding:1px 6px;border-radius:3px;text-align:center;background:#F0EBE3;color:var(--muted);font-family:var(--mono)}
+.erow.sw .eb{background:#F3E2B8;color:#7A5A0B}
+.en{font-family:var(--mono);font-size:12px;word-break:break-all}
+.en s{color:var(--muted);text-decoration-color:#C0B8AC}
+.en b{font-weight:500;color:#7A5A0B}
+.mk{stroke:#C9A227;stroke-dasharray:3 3;stroke-width:1}
+.warn{font-size:12px;line-height:1.75;background:#FDF3E3;border:.5px solid #EBD4A8;color:#7A5A0B;border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.jitem{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:12px 0;border-top:.5px solid var(--line2)}
+.jitem:first-of-type{border-top:none;padding-top:0}
+.jdate{font-family:var(--mono);font-size:11.5px;color:var(--muted);padding-top:2px}
+.jtext{font-size:13px;line-height:1.85}
+.jtext p{margin:0 0 8px}
+.jtext p:last-child{margin-bottom:0}
+.jtext b{font-weight:500;color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.legend b{font-weight:500;color:var(--ink)}
+.cg{stroke:#EFEAE2}.cg0{stroke:#D8D2C8}
+.cl{fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.jpager{display:flex;align-items:center;gap:8px;margin:-4px 0 12px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.jbtn{border:.5px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer;user-select:none;background:var(--card);transition:.12s}
+.jbtn:hover{border-color:#CFC8BE}
+.jbtn.off{opacity:.3;cursor:default;border-color:var(--line2)}
+.jpageno{flex:1;text-align:center;letter-spacing:.02em}
+.foot{margin-top:24px;font-size:11.5px;color:var(--muted);line-height:1.9;border-top:.5px solid var(--line);padding-top:14px}
+.foot code{font-family:var(--mono);background:#EFEBE4;padding:1px 5px;border-radius:3px;font-size:11px}
+@media(max-width:980px){
+  .panel{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .mgrid{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .jitem{grid-template-columns:1fr;gap:4px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>XAU 账户复盘台</h1>
+      <div class="sub">DLS Markets 模拟盘 · 数据取自 MT5 日志（比 EA 导出的 CSV 更及时）</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px"><div class="stamp" id="stamp"></div></div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card" id="cmpcard" style="margin-top:14px">
+    <h2>账户收益对比 <span class="h2r" id="cmpnote"></span></h2>
+    <div class="bar" style="margin:10px 0 4px">
+      <span class="play" id="cplay" style="margin-left:0">▶ 播放对比</span>
+      <span style="font-size:11.5px;color:var(--muted)">同一时间轴 · 相对本金 10,000 的收益率</span>
+    </div>
+    <div class="chartbox" style="height:250px">
+      <svg id="cmpchart" viewBox="0 0 760 250" preserveAspectRatio="none"></svg>
+      <div class="readout" id="cmpread"></div>
+    </div>
+    <div class="legend" id="cmplegend"></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+
+  <div class="panel">
+    <div class="card" id="strategy"></div>
+    <div class="card">
+      <h2>账户指标 <span class="h2r" id="mnote"></span></h2>
+      <div class="mgrid" id="metrics"></div>
+
+      <div class="bar">
+        <span class="chip" data-g="m1">1 分钟</span>
+        <span class="chip on" data-g="m10">10 分钟</span>
+        <span class="chip" data-g="m30">30 分钟</span>
+        <span class="chip" data-g="h1">1 小时</span>
+        <span class="chip" data-g="d1">1 天</span>
+        <span class="play" id="play">▶ 播放走势</span>
+      </div>
+
+      <div class="chartbox">
+        <svg id="eq" viewBox="0 0 760 230" preserveAspectRatio="none"></svg>
+        <div class="tip" id="tip1"></div>
+        <div class="readout" id="readout"></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin:6px 0 14px">余额曲线（灰色虚线为含浮动盈亏的权益）　·　<b style="font-weight:500">按住图表左右拖动</b>可查看任意时刻的余额与浮动</div>
+
+      <div class="dchart"><svg id="dl" viewBox="0 0 760 132" preserveAspectRatio="none"></svg><div class="tip" id="tip2"></div></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">分时段盈亏 · 红涨绿跌</div>
+    </div>
+  </div>
+
+  <div class="card" id="ealog" style="margin-top:14px"></div>
+
+  <div class="card journal" id="journal"></div>
+  <div class="split">
+    <div class="card">
+      <h2>成交明细 <span class="h2r" id="tnote"></span></h2>
+      <div class="scroll"><table id="trades"><thead><tr><th>时间</th><th>动作</th><th>手数</th><th>价格</th><th>盈亏</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>账户横向对比</h2>
+      <div class="scroll"><table id="cmp"><thead><tr><th>账户</th><th>版本</th><th>余额</th><th>今日</th><th>胜率</th><th>最深浮亏</th><th>权益回撤</th><th>层数</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    余额取自 EA 每次平仓时打印的账户余额，是真实快照；浮动盈亏按持仓成本与成交价估算，只在开仓/平仓时刻采样，因此<b style="font-weight:500">无 * 号的最深浮亏是保守值，真实极值可能更深</b>。<br>
+    带 <b style="font-weight:500">*</b> 号的账户已启用 EA 权益快照（<code>XAU_Equity_&lt;魔术号&gt;.csv</code>，每 60 秒一条），浮亏与权益曲线都是真实采样，可以当准数看。<br>
+    所有时间均为<b style="font-weight:500">北京时间</b>（取自 MT5 本机日志）。<br>
+    「今日已实现」按<b style="font-weight:500">北京时间 00:00 切日</b>，等于<b style="font-weight:500">当日最后一次余额 − 前一日最后一次余额</b>，已包含滚动换仓的已实现亏损、隔夜利息和手续费，不是只加止盈批次；「累计已实现」= 当前余额 − 10,000 初始本金。注意 EA 自己的交易日是从北京 06:00 起算（服务器 00:00），与这里的自然日相差 6 小时。<br>
+    重新生成：<code>python E:\workbuddy\ea\tools\build_dashboard.py</code>
+  </div>
+</div>
+
+<script>
+const DATA = [{"term":"dlsmmt5","account":"9618897","server":"DLSMarkets-Demo","ea":"GRP","eaName":"The Gold Reaper v4.6","source":"MT5 API","dataTo":"11-30 16:46","builtAt":"2026-11-30 16:46","span":"无成交","meta":{"gen":"GRP","genName":"趋势突破 · 9 套策略","leverage":500,"magic":"内置","layers":0,"mult":0,"gapFirst":0,"gapLast":0,"firstTP":0,"span":0},"strategy":[["核心","9 套独立策略并行，各自管理手数与止盈。"],["入场","按各策略自身条件，在 M1 上择时。"],["风控","整体回撤达 MaxAllowedDD（10%）即停。"],["弱点","策略间可能同向叠加，实际敞口大于单看一套。"]],"eaLog":[],"halted":false,"haltAt":"","metrics":{"balance":10100.25,"equity":10100.25,"deposit":10100.25,"net":0.0,"netPct":0.0,"startBalance":8719.25,"todayDeposit":1381.0,"todayPnl":0,"opens":0,"batches":0,"wins":0,"losses":0,"winRate":0.0,"pf":0.0,"avgWin":0.0,"avgLoss":0.0,"eqDDPct":0.0,"orphans":[],"floating":0.0,"margin":0.0,"free":10100.25,"level":0,"leverage":500,"positions":0},"buckets":{"m1":[{"t":"11-30 14:43","b":10100.25},{"t":"11-30 16:46","b":10100.25}],"m10":[{"t":"11-30 14:43","b":10100.25},{"t":"11-30 16:46","b":10100.25}],"m30":[{"t":"11-30 14:43","b":10100.25},{"t":"11-30 16:46","b":10100.25}],"h1":[{"t":"11-30 14:43","b":10100.25},{"t":"11-30 16:46","b":10100.25}],"d1":[{"t":"11-30 14:43","b":10100.25},{"t":"11-30 16:46","b":10100.25}]},"trades":[],"daily":[],"layerHist":{"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0},"journal":[],"positions":[]},{"term":"dlsmmt5_2","account":"9618941","server":"DLSMarkets-Demo","ea":"QQX","eaName":"Quantum Queen X","source":"MT5 API","dataTo":"11-30 16:46","builtAt":"2026-11-30 16:46","span":"11-30 08:51 → 11-30 11:16","meta":{"gen":"QQX","genName":"多策略组合 · 12 套","leverage":500,"magic":"内置","layers":0,"mult":0,"gapFirst":0,"gapLast":0,"firstTP":0,"span":0},"strategy":[["核心","12 套内置策略组合，多空并行。"],["入场","XAUUSD 专用，图表周期无关。"],["风控","最大订单数 100；单边止损当前为关闭状态。"],["弱点","没有硬止损，靠整体止盈离场。"]],"eaLog":[],"halted":false,"haltAt":"","metrics":{"balance":10167.18,"equity":10167.18,"deposit":9709.05,"net":458.13,"netPct":4.72,"startBalance":9709.05,"todayDeposit":0,"todayPnl":458.13,"opens":14,"batches":17,"wins":10,"losses":7,"winRate":58.8,"pf":2.77,"avgWin":71.73,"avgLoss":36.95,"eqDDPct":2.41,"orphans":[],"floating":0.0,"margin":0.0,"free":10167.18,"level":0,"leverage":500,"positions":0},"buckets":{"m1":[{"t":"11-30 08:51","b":9925.49},{"t":"11-30 09:00","b":10141.5},{"t":"11-30 09:02","b":10148.77},{"t":"11-30 09:15","b":10148.73},{"t":"11-30 09:16","b":10151.06},{"t":"11-30 09:30","b":10151.02},{"t":"11-30 09:31","b":10150.98},{"t":"11-30 09:35","b":10150.94},{"t":"11-30 09:36","b":10150.9},{"t":"11-30 09:37","b":10150.86},{"t":"11-30 09:38","b":10150.82},{"t":"11-30 09:40","b":10150.78},{"t":"11-30 09:52","b":10150.74},{"t":"11-30 09:59","b":10150.7},{"t":"11-30 10:01","b":10150.66},{"t":"11-30 10:03","b":10150.62},{"t":"11-30 10:12","b":10150.58},{"t":"11-30 11:16","b":10138.57},{"t":"11-30 16:46","b":10167.18}],"m10":[{"t":"11-30 08:51","b":9925.49},{"t":"11-30 09:02","b":10148.77},{"t":"11-30 09:15","b":10148.73},{"t":"11-30 09:30","b":10151.02},{"t":"11-30 09:40","b":10150.78},{"t":"11-30 09:52","b":10150.74},{"t":"11-30 10:03","b":10150.62},{"t":"11-30 11:16","b":10138.57},{"t":"11-30 16:46","b":10167.18}],"m30":[{"t":"11-30 08:51","b":9925.49},{"t":"11-30 09:30","b":10151.02},{"t":"11-30 10:01","b":10150.66},{"t":"11-30 11:16","b":10138.57},{"t":"11-30 16:46","b":10167.18}],"h1":[{"t":"11-30 08:51","b":9925.49},{"t":"11-30 09:52","b":10150.74},{"t":"11-30 11:16","b":10138.57},{"t":"11-30 16:46","b":10167.18}],"d1":[{"t":"11-30 08:51","b":9925.49},{"t":"11-30 16:46","b":10167.18}]},"trades":[{"time":"11-30 08:51","kind":"close","side":"多","vol":0.01,"price":3668.97,"pnl":216.44},{"time":"11-30 08:51","kind":"close","side":"多","vol":0.02,"price":3668.97,"pnl":440.85},{"time":"11-30 08:51","kind":"close","side":"空","vol":0.01,"price":3668.87,"pnl":-224.8},{"time":"11-30 09:00","kind":"open","side":"多","vol":0.01,"price":3689.49,"pnl":0.0},{"time":"11-30 09:02","kind":"close","side":"空","vol":0.01,"price":3696.76,"pnl":7.27},{"time":"11-30 09:15","kind":"open","side":"多","vol":0.01,"price":3681.41,"pnl":0.0},{"time":"11-30 09:16","kind":"close","side":"空","vol":0.01,"price":3683.74,"pnl":2.33},{"time":"11-30 09:30","kind":"open","side":"多","vol":0.01,"price":3687.45,"pnl":0.0},{"time":"11-30 09:31","kind":"open","side":"多","vol":0.01,"price":3684.06,"pnl":0.0},{"time":"11-30 09:35","kind":"open","side":"多","vol":0.01,"price":3682.22,"pnl":0.0},{"time":"11-30 09:36","kind":"open","side":"多","vol":0.01,"price":3679.42,"pnl":0.0},{"time":"11-30 09:37","kind":"open","side":"多","vol":0.01,"price":3677.75,"pnl":0.0},{"time":"11-30 09:38","kind":"open","side":"多","vol":0.01,"price":3676.25,"pnl":0.0},{"time":"11-30 09:40","kind":"open","side":"多","vol":0.01,"price":3673.29,"pnl":0.0},{"time":"11-30 09:52","kind":"open","side":"多","vol":0.01,"price":3671.47,"pnl":0.0},{"time":"11-30 09:59","kind":"open","side":"多","vol":0.01,"price":3669.55,"pnl":0.0},{"time":"11-30 10:01","kind":"open","side":"多","vol":0.01,"price":3667.61,"pnl":0.0},{"time":"11-30 10:03","kind":"open","side":"多","vol":0.01,"price":3662.99,"pnl":0.0},{"time":"11-30 10:12","kind":"open","side":"多","vol":0.01,"price":3660.58,"pnl":0.0},{"time":"11-30 11:16","kind":"close","side":"空","vol":0.01,"price":3675.44,"pnl":-12.01},{"time":"11-30 11:16","kind":"close","side":"空","vol":0.01,"price":3675.34,"pnl":-8.72},{"time":"11-30 11:16","kind":"close","side":"空","vol":0.01,"price":3675.58,"pnl":-6.64},{"time":"11-30 11:16","kind":"close","side":"空","vol":0.01,"price":3675.7,"pnl":-3.72},{"time":"11-30 11:16","kind":"close","side":"空","vol":0.01,"price":3675.69,"pnl":-2.06},{"time":"11-30 11:16","kind":"close","side":"空","vol":0.01,"price":3675.56,"pnl":-0.69},{"time":"11-30 11:16","kind":"close","side":"空","vol":0.01,"price":3676.0,"pnl":2.71},{"time":"11-30 11:16","kind":"close","side":"空","vol":0.01,"price":3676.03,"pnl":4.56},{"time":"11-30 11:16","kind":"close","side":"空","vol":0.01,"price":3675.89,"pnl":6.34},{"time":"11-30 11:16","kind":"close","side":"空","vol":0.01,"price":3675.89,"pnl":8.28},{"time":"11-30 11:16","kind":"close","side":"空","vol":0.01,"price":3676.1,"pnl":13.11},{"time":"11-30 11:16","kind":"close","side":"空","vol":0.01,"price":3676.02,"pnl":15.44}],"daily":[{"d":"2026-11-30","n":31,"pnl":458.13}],"layerHist":{"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0},"journal":[],"positions":[]},{"term":"dlsmmt5_3","account":"9611299","server":"DLSMarkets-Demo","ea":"SGG","eaName":"超级黄金网格-刷单版","source":"MT5 API","dataTo":"11-30 16:46","builtAt":"2026-11-30 16:46","span":"11-30 15:26 → 11-30 15:31","meta":{"gen":"SGG","genName":"双向网格 · 高频","leverage":500,"magic":"内置","layers":0,"mult":0,"gapFirst":0,"gapLast":0,"firstTP":0,"span":0},"strategy":[["核心","双向网格刷单，密集加仓摊平。"],["加仓","1.25 倍系数、单笔最大 0.5 手。"],["止盈","单边 40 美元 / 整体 25 美元。"],["弱点","单边止损设 100000，等于不设防。"]],"eaLog":[],"halted":false,"haltAt":"","metrics":{"balance":10035.38,"equity":10024.19,"deposit":10035.5,"net":-0.12,"netPct":-0.0,"startBalance":65.5,"todayDeposit":9970.0,"todayPnl":-0.12,"opens":3,"batches":0,"wins":0,"losses":0,"winRate":0.0,"pf":0.0,"avgWin":0.0,"avgLoss":0.0,"eqDDPct":0.0,"orphans":[],"floating":-11.19,"margin":32.9,"free":9991.29,"level":30469.0,"leverage":500,"positions":7},"buckets":{"m1":[{"t":"11-30 14:42","b":10035.5},{"t":"11-30 15:26","b":10035.46},{"t":"11-30 15:31","b":10035.38},{"t":"11-30 16:46","b":10024.19}],"m10":[{"t":"11-30 14:42","b":10035.5},{"t":"11-30 15:26","b":10035.46},{"t":"11-30 16:46","b":10024.19}],"m30":[{"t":"11-30 14:42","b":10035.5},{"t":"11-30 15:26","b":10035.46},{"t":"11-30 16:46","b":10024.19}],"h1":[{"t":"11-30 14:42","b":10035.5},{"t":"11-30 16:46","b":10024.19}],"d1":[{"t":"11-30 14:42","b":10035.5},{"t":"11-30 16:46","b":10024.19}]},"trades":[{"time":"11-30 15:26","kind":"open","side":"空","vol":0.01,"price":3661.74,"pnl":0.0},{"time":"11-30 15:27","kind":"open","side":"多","vol":0.01,"price":3662.51,"pnl":0.0},{"time":"11-30 15:31","kind":"open","side":"多","vol":0.01,"price":3661.29,"pnl":0.0}],"daily":[{"d":"2026-11-30","n":3,"pnl":-0.12}],"layerHist":{"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0},"journal":[],"positions":[{"ticket":196364727,"symbol":"XAUUSD","type":0,"volume":0.01,"price_open":3660.58,"price_current":3653.54,"sl":0.0,"tp":3657.08,"profit":-7.04,"swap":0.0,"magic":12345,"comment":"网科-首单","time":1796033233,"time_str":"2026-11-30 18:07:13"},{"ticket":196365717,"symbol":"XAUUSD","type":0,"volume":0.01,"price_open":3658.29,"price_current":3653.54,"sl":0.0,"tp":3657.08,"profit":-4.75,"swap":0.0,"magic":12345,"comment":"网科-补单","time":1796033292,"time_str":"2026-11-30 18:08:12"},{"ticket":196369481,"symbol":"XAUUSD","type":0,"volume":0.01,"price_open":3655.35,"price_current":3653.54,"sl":0.0,"tp":3657.08,"profit":-1.81,"swap":0.0,"magic":12345,"comment":"网科-补单","time":1796033356,"time_str":"2026-11-30 18:09:16"},{"ticket":196384012,"symbol":"XAUUSD","type":0,"volume":0.01,"price_open":3654.11,"price_current":3653.54,"sl":0.0,"tp":3657.08,"profit":-0.57,"swap":0.0,"magic":12345,"comment":"网科-补单","time":1796033855,"time_str":"2026-11-30 18:17:35"},{"ticket":196390972,"symbol":"XAUUSD","type":0,"volume":0.02,"price_open":3651.84,"price_current":3653.54,"sl":0.0,"tp":3657.08,"profit":3.4,"swap":0.0,"magic":12345,"comment":"网科-补单","time":1796034355,"time_str":"2026-11-30 18:25:55"},{"ticket":196392987,"symbol":"XAUUSD","type":1,"volume":0.01,"price_open":3652.27,"price_current":3653.64,"sl":0.0,"tp":0.0,"profit":-1.37,"swap":0.0,"magic":12345,"comment":"网科-首单","time":1796034362,"time_str":"2026-11-30 18:26:02"},{"ticket":196393769,"symbol":"XAUUSD","type":1,"volume":0.01,"price_open":3654.59,"price_current":3653.64,"sl":0.0,"tp":0.0,"profit":0.95,"swap":0.0,"magic":12345,"comment":"网科-补单","time":1796034446,"time_str":"2026-11-30 18:27:26"}]},{"term":"dlsmmt5_4","account":"9619020","server":"DLSMarkets-Demo","ea":"G2","eaName":"XAU_G2_GAP15_8L","source":"MT5 API","dataTo":"11-30 16:46","builtAt":"2026-11-30 16:46","span":"11-30 07:01 → 11-30 15:16","meta":{"gen":"G2","genName":"自研 · 单持仓滚动","leverage":500,"magic":"内置","layers":0,"mult":0,"gapFirst":0,"gapLast":0,"firstTP":0,"span":0},"strategy":[["核心","每方向只留一单，逆向一个间距平旧开新。"],["加仓","间距 6.14 起逐层放大，手数 ×2。"],["止盈","回撤 1.5 个间距平仓。"],["弱点","单边行情下滚动亏损会累积。"]],"eaLog":[],"halted":false,"haltAt":"","metrics":{"balance":11612.9,"equity":11599.24,"deposit":11145.58,"net":467.32,"netPct":4.19,"startBalance":11145.58,"todayDeposit":0,"todayPnl":467.32,"opens":66,"batches":68,"wins":38,"losses":30,"winRate":55.9,"pf":1.67,"avgWin":31.23,"avgLoss":23.65,"eqDDPct":3.16,"orphans":[],"floating":-13.66,"margin":45.69,"free":11553.55,"level":25387.0,"leverage":500,"positions":4},"buckets":{"m1":[{"t":"11-30 07:01","b":11145.54},{"t":"11-30 07:02","b":11031.16},{"t":"11-30 07:05","b":11018.98},{"t":"11-30 07:11","b":11003.53},{"t":"11-30 07:13","b":10953.69},{"t":"11-30 07:24","b":10868.75},{"t":"11-30 07:28","b":10825.47},{"t":"11-30 07:49","b":10800.63},{"t":"11-30 07:54","b":10800.27},{"t":"11-30 08:00","b":10793.88},{"t":"11-30 08:01","b":10861.37},{"t":"11-30 08:02","b":10871.57},{"t":"11-30 08:31","b":10857.71},{"t":"11-30 08:53","b":10865.09},{"t":"11-30 08:55","b":10864.97},{"t":"11-30 08:57","b":10874.28},{"t":"11-30 09:00","b":10883.57},{"t":"11-30 09:02","b":11014.29},{"t":"11-30 09:04","b":11037.38},{"t":"11-30 09:05","b":11056.92},{"t":"11-30 09:09","b":11059.62},{"t":"11-30 09:15","b":11185.39},{"t":"11-30 09:21","b":11199.27},{"t":"11-30 09:33","b":11240.35},{"t":"11-30 09:36","b":11244.03},{"t":"11-30 09:39","b":11253.4},{"t":"11-30 10:02","b":11252.88},{"t":"11-30 10:03","b":11214.9},{"t":"11-30 11:14","b":11292.42},{"t":"11-30 11:15","b":11302.22},{"t":"11-30 11:30","b":11302.14},{"t":"11-30 11:32","b":11343.66},{"t":"11-30 12:04","b":11348.92},{"t":"11-30 13:20","b":11368.54},{"t":"11-30 13:30","b":11371.41},{"t":"11-30 13:39","b":11330.07},{"t":"11-30 13:41","b":11329.39},{"t":"11-30 13:50","b":11498.03},{"t":"11-30 14:00","b":11516.19},{"t":"11-30 14:06","b":11525.21},{"t":"11-30 14:08","b":11524.85},{"t":"11-30 14:30","b":11555.59},{"t":"11-30 14:36","b":11567.39},{"t":"11-30 15:16","b":11607.75},{"t":"11-30 16:46","b":11599.24}],"m10":[{"t":"11-30 07:01","b":11145.54},{"t":"11-30 07:11","b":11003.53},{"t":"11-30 07:24","b":10868.75},{"t":"11-30 07:49","b":10800.63},{"t":"11-30 08:00","b":10793.88},{"t":"11-30 08:31","b":10857.71},{"t":"11-30 08:53","b":10865.09},{"t":"11-30 09:04","b":11037.38},{"t":"11-30 09:15","b":11185.39},{"t":"11-30 09:33","b":11240.35},{"t":"11-30 10:02","b":11252.88},{"t":"11-30 11:14","b":11292.42},{"t":"11-30 11:30","b":11302.14},{"t":"11-30 12:04","b":11348.92},{"t":"11-30 13:20","b":11368.54},{"t":"11-30 13:30","b":11371.41},{"t":"11-30 13:41","b":11329.39},{"t":"11-30 14:00","b":11516.19},{"t":"11-30 14:30","b":11555.59},{"t":"11-30 15:16","b":11607.75},{"t":"11-30 16:46","b":11599.24}],"m30":[{"t":"11-30 07:01","b":11145.54},{"t":"11-30 07:49","b":10800.63},{"t":"11-30 08:31","b":10857.71},{"t":"11-30 09:02","b":11014.29},{"t":"11-30 09:33","b":11240.35},{"t":"11-30 10:03","b":11214.9},{"t":"11-30 11:14","b":11292.42},{"t":"11-30 12:04","b":11348.92},{"t":"11-30 13:20","b":11368.54},{"t":"11-30 14:00","b":11516.19},{"t":"11-30 14:36","b":11567.39},{"t":"11-30 15:16","b":11607.75},{"t":"11-30 16:46","b":11599.24}],"h1":[{"t":"11-30 07:01","b":11145.54},{"t":"11-30 08:01","b":10861.37},{"t":"11-30 09:02","b":11014.29},{"t":"11-30 10:02","b":11252.88},{"t":"11-30 11:14","b":11292.42},{"t":"11-30 13:20","b":11368.54},{"t":"11-30 14:30","b":11555.59},{"t":"11-30 16:46","b":11599.24}],"d1":[{"t":"11-30 07:01","b":11145.54},{"t":"11-30 16:46","b":11599.24}]},"trades":[{"time":"11-30 07:01","kind":"open","side":"多","vol":0.01,"price":3650.5,"pnl":0.0},{"time":"11-30 07:01","kind":"close","side":"多","vol":0.16,"price":3651.04,"pnl":-108.34},{"time":"11-30 07:01","kind":"open","side":"空","vol":0.01,"price":3650.99,"pnl":0.0},{"time":"11-30 07:02","kind":"close","side":"多","vol":0.01,"price":3656.99,"pnl":-6.0},{"time":"11-30 07:02","kind":"open","side":"空","vol":0.02,"price":3657.09,"pnl":0.0},{"time":"11-30 07:05","kind":"close","side":"多","vol":0.02,"price":3663.14,"pnl":-12.1},{"time":"11-30 07:05","kind":"open","side":"空","vol":0.04,"price":3663.04,"pnl":0.0},{"time":"11-30 07:06","kind":"close","side":"空","vol":0.01,"price":3661.25,"pnl":10.75},{"time":"11-30 07:06","kind":"open","side":"多","vol":0.01,"price":3661.35,"pnl":0.0},{"time":"11-30 07:11","kind":"close","side":"多","vol":0.04,"price":3669.54,"pnl":-26.0},{"time":"11-30 07:11","kind":"open","side":"空","vol":0.08,"price":3669.13,"pnl":0.0},{"time":"11-30 07:13","kind":"close","side":"多","vol":0.08,"price":3675.32,"pnl":-49.52},{"time":"11-30 07:13","kind":"open","side":"空","vol":0.16,"price":3675.25,"pnl":0.0},{"time":"11-30 07:13","kind":"close","side":"空","vol":0.01,"price":3672.77,"pnl":11.42},{"time":"11-30 07:13","kind":"open","side":"多","vol":0.01,"price":3672.33,"pnl":0.0},{"time":"11-30 07:24","kind":"close","side":"多","vol":0.16,"price":3681.23,"pnl":-95.68},{"time":"11-30 07:24","kind":"open","side":"空","vol":0.32,"price":3681.06,"pnl":0.0},{"time":"11-30 07:24","kind":"close","side":"多","vol":0.32,"price":3682.71,"pnl":-52.8},{"time":"11-30 07:25","kind":"close","side":"空","vol":0.01,"price":3699.79,"pnl":27.46},{"time":"11-30 07:25","kind":"open","side":"多","vol":0.01,"price":3700.98,"pnl":0.0},{"time":"11-30 07:25","kind":"close","side":"空","vol":0.01,"price":3695.76,"pnl":-5.22},{"time":"11-30 07:25","kind":"open","side":"多","vol":0.02,"price":3696.15,"pnl":0.0},{"time":"11-30 07:28","kind":"close","side":"空","vol":0.02,"price":3690.49,"pnl":-11.32},{"time":"11-30 07:28","kind":"open","side":"多","vol":0.04,"price":3690.69,"pnl":0.0},{"time":"11-30 07:49","kind":"close","side":"空","vol":0.04,"price":3684.52,"pnl":-24.68},{"time":"11-30 07:49","kind":"open","side":"多","vol":0.08,"price":3684.59,"pnl":0.0},{"time":"11-30 07:54","kind":"open","side":"空","vol":0.01,"price":3690.61,"pnl":0.0},{"time":"11-30 08:00","kind":"close","side":"多","vol":0.01,"price":3697.0,"pnl":-6.39},{"time":"11-30 08:00","kind":"open","side":"空","vol":0.02,"price":3696.9,"pnl":0.0},{"time":"11-30 08:00","kind":"close","side":"空","vol":0.04,"price":3694.09,"pnl":38.0},{"time":"11-30 08:00","kind":"close","side":"空","vol":0.02,"price":3691.96,"pnl":14.74},{"time":"11-30 08:00","kind":"close","side":"空","vol":0.02,"price":3689.22,"pnl":9.26},{"time":"11-30 08:00","kind":"open","side":"多","vol":0.01,"price":3689.3,"pnl":0.0},{"time":"11-30 08:00","kind":"close","side":"空","vol":0.01,"price":3683.26,"pnl":-6.04},{"time":"11-30 08:00","kind":"open","side":"多","vol":0.02,"price":3683.71,"pnl":0.0},{"time":"11-30 08:01","kind":"close","side":"多","vol":0.01,"price":3685.17,"pnl":11.73},{"time":"11-30 08:02","kind":"close","side":"多","vol":0.01,"price":3686.7,"pnl":10.2},{"time":"11-30 08:02","kind":"open","side":"空","vol":0.01,"price":3686.28,"pnl":0.0},{"time":"11-30 08:31","kind":"close","side":"空","vol":0.02,"price":3676.8,"pnl":-13.82},{"time":"11-30 08:31","kind":"open","side":"多","vol":0.04,"price":3676.89,"pnl":0.0},{"time":"11-30 08:32","kind":"close","side":"多","vol":0.01,"price":3676.42,"pnl":9.86},{"time":"11-30 08:32","kind":"close","side":"空","vol":0.04,"price":3676.32,"pnl":-2.28},{"time":"11-30 08:53","kind":"open","side":"多","vol":0.01,"price":3676.77,"pnl":0.0},{"time":"11-30 08:53","kind":"open","side":"空","vol":0.01,"price":3676.77,"pnl":0.0},{"time":"11-30 08:55","kind":"open","side":"空","vol":0.02,"price":3682.6,"pnl":0.0},{"time":"11-30 08:57","kind":"close","side":"空","vol":0.01,"price":3686.08,"pnl":9.31},{"time":"11-30 08:57","kind":"open","side":"多","vol":0.01,"price":3686.31,"pnl":0.0},{"time":"11-30 08:58","kind":"open","side":"空","vol":0.04,"price":3689.01,"pnl":0.0},{"time":"11-30 09:00","kind":"close","side":"空","vol":0.01,"price":3695.8,"pnl":9.49},{"time":"11-30 09:00","kind":"open","side":"空","vol":0.08,"price":3696.32,"pnl":0.0},{"time":"11-30 09:00","kind":"close","side":"多","vol":0.01,"price":3696.25,"pnl":-19.48},{"time":"11-30 09:00","kind":"close","side":"多","vol":0.02,"price":3696.36,"pnl":-27.52},{"time":"11-30 09:00","kind":"open","side":"多","vol":0.01,"price":3696.71,"pnl":0.0},{"time":"11-30 09:00","kind":"open","side":"空","vol":0.16,"price":3702.34,"pnl":0.0},{"time":"11-30 09:00","kind":"close","side":"多","vol":0.16,"price":3692.09,"pnl":164.0},{"time":"11-30 09:00","kind":"close","side":"多","vol":0.08,"price":3692.37,"pnl":31.6},{"time":"11-30 09:00","kind":"close","side":"多","vol":0.04,"price":3693.18,"pnl":-16.68},{"time":"11-30 09:00","kind":"open","side":"空","vol":0.01,"price":3691.99,"pnl":0.0},{"time":"11-30 09:00","kind":"open","side":"多","vol":0.02,"price":3690.24,"pnl":0.0},{"time":"11-30 09:02","kind":"open","side":"空","vol":0.02,"price":3698.64,"pnl":0.0},{"time":"11-30 09:02","kind":"close","side":"空","vol":0.02,"price":3700.12,"pnl":19.76},{"time":"11-30 09:02","kind":"close","side":"空","vol":0.01,"price":3700.16,"pnl":3.45},{"time":"11-30 09:02","kind":"open","side":"多","vol":0.01,"price":3699.97,"pnl":0.0},{"time":"11-30 09:04","kind":"open","side":"多","vol":0.02,"price":3693.89,"pnl":0.0},{"time":"11-30 09:05","kind":"close","side":"多","vol":0.02,"price":3688.87,"pnl":19.54},{"time":"11-30 09:05","kind":"close","side":"多","vol":0.01,"price":3688.77,"pnl":3.22},{"time":"11-30 09:05","kind":"open","side":"空","vol":0.01,"price":3688.72,"pnl":0.0},{"time":"11-30 09:06","kind":"open","side":"多","vol":0.04,"price":3687.56,"pnl":0.0},{"time":"11-30 09:09","kind":"open","side":"多","vol":0.08,"price":3680.81,"pnl":0.0},{"time":"11-30 09:09","kind":"close","side":"空","vol":0.01,"price":3680.7,"pnl":-19.27},{"time":"11-30 09:09","kind":"close","side":"空","vol":0.02,"price":3680.42,"pnl":-26.94},{"time":"11-30 09:10","kind":"close","side":"多","vol":0.01,"price":3679.26,"pnl":9.46},{"time":"11-30 09:10","kind":"open","side":"空","vol":0.01,"price":3679.21,"pnl":0.0},{"time":"11-30 09:10","kind":"open","side":"多","vol":0.16,"price":3674.01,"pnl":0.0},{"time":"11-30 09:15","kind":"close","side":"空","vol":0.16,"price":3684.21,"pnl":163.2},{"time":"11-30 09:15","kind":"close","side":"空","vol":0.08,"price":3684.26,"pnl":27.6},{"time":"11-30 09:15","kind":"close","side":"空","vol":0.04,"price":3684.2,"pnl":-13.44},{"time":"11-30 09:15","kind":"open","side":"多","vol":0.01,"price":3684.0,"pnl":0.0},{"time":"11-30 09:16","kind":"open","side":"空","vol":0.02,"price":3685.24,"pnl":0.0},{"time":"11-30 09:21","kind":"open","side":"空","vol":0.04,"price":3692.09,"pnl":0.0},{"time":"11-30 09:33","kind":"close","side":"多","vol":0.04,"price":3681.82,"pnl":41.08},{"time":"11-30 09:33","kind":"close","side":"多","vol":0.02,"price":3681.97,"pnl":6.54},{"time":"11-30 09:33","kind":"close","side":"多","vol":0.01,"price":3681.95,"pnl":-2.74},{"time":"11-30 09:33","kind":"open","side":"空","vol":0.01,"price":3681.95,"pnl":0.0},{"time":"11-30 09:36","kind":"open","side":"多","vol":0.02,"price":3677.76,"pnl":0.0},{"time":"11-30 09:39","kind":"close","side":"多","vol":0.01,"price":3672.58,"pnl":9.37},{"time":"11-30 09:39","kind":"open","side":"空","vol":0.01,"price":3672.11,"pnl":0.0},{"time":"11-30 09:39","kind":"open","side":"多","vol":0.04,"price":3670.99,"pnl":0.0},{"time":"11-30 10:02","kind":"open","side":"多","vol":0.08,"price":3664.06,"pnl":0.0},{"time":"11-30 10:02","kind":"close","side":"空","vol":0.01,"price":3664.06,"pnl":-19.94},{"time":"11-30 10:02","kind":"close","side":"空","vol":0.02,"price":3663.89,"pnl":-27.74},{"time":"11-30 10:02","kind":"close","side":"多","vol":0.01,"price":3662.29,"pnl":9.82},{"time":"11-30 10:02","kind":"open","side":"空","vol":0.01,"price":3661.82,"pnl":0.0},{"time":"11-30 10:03","kind":"open","side":"空","vol":0.02,"price":3668.29,"pnl":0.0},{"time":"11-30 11:14","kind":"close","side":"空","vol":0.08,"price":3673.75,"pnl":77.52},{"time":"11-30 11:14","kind":"close","side":"空","vol":0.04,"price":3673.49,"pnl":10.0},{"time":"11-30 11:14","kind":"open","side":"多","vol":0.01,"price":3673.53,"pnl":0.0},{"time":"11-30 11:15","kind":"open","side":"空","vol":0.04,"price":3674.73,"pnl":0.0},{"time":"11-30 11:30","kind":"open","side":"多","vol":0.02,"price":3667.35,"pnl":0.0},{"time":"11-30 11:32","kind":"close","side":"多","vol":0.04,"price":3664.35,"pnl":41.52},{"time":"11-30 11:32","kind":"close","side":"多","vol":0.02,"price":3664.34,"pnl":7.9},{"time":"11-30 11:32","kind":"close","side":"多","vol":0.01,"price":3664.34,"pnl":-2.52},{"time":"11-30 11:32","kind":"open","side":"空","vol":0.01,"price":3664.45,"pnl":0.0},{"time":"11-30 12:04","kind":"open","side":"空","vol":0.02,"price":3670.88,"pnl":0.0},{"time":"11-30 13:20","kind":"close","side":"多","vol":0.02,"price":3661.07,"pnl":19.62},{"time":"11-30 13:20","kind":"close","side":"多","vol":0.01,"price":3661.06,"pnl":3.39},{"time":"11-30 13:20","kind":"open","side":"多","vol":0.04,"price":3660.73,"pnl":0.0},{"time":"11-30 13:20","kind":"open","side":"空","vol":0.01,"price":3660.57,"pnl":0.0},{"time":"11-30 13:30","kind":"open","side":"多","vol":0.08,"price":3653.44,"pnl":0.0},{"time":"11-30 13:30","kind":"close","side":"空","vol":0.01,"price":3652.65,"pnl":-20.88},{"time":"11-30 13:30","kind":"close","side":"空","vol":0.02,"price":3652.46,"pnl":-29.78},{"time":"11-30 13:39","kind":"close","side":"多","vol":0.01,"price":3651.25,"pnl":9.32},{"time":"11-30 13:39","kind":"open","side":"空","vol":0.01,"price":3651.21,"pnl":0.0},{"time":"11-30 13:41","kind":"open","side":"多","vol":0.16,"price":3646.82,"pnl":0.0},{"time":"11-30 13:50","kind":"close","side":"空","vol":0.16,"price":3657.36,"pnl":168.64},{"time":"11-30 13:50","kind":"close","side":"空","vol":0.08,"price":3657.43,"pnl":31.92},{"time":"11-30 13:50","kind":"close","side":"空","vol":0.04,"price":3657.36,"pnl":-13.48},{"time":"11-30 13:50","kind":"open","side":"空","vol":0.02,"price":3657.31,"pnl":0.0},{"time":"11-30 13:50","kind":"open","side":"多","vol":0.01,"price":3657.27,"pnl":0.0},{"time":"11-30 14:00","kind":"open","side":"空","vol":0.04,"price":3663.62,"pnl":0.0},{"time":"11-30 14:06","kind":"close","side":"空","vol":0.01,"price":3666.29,"pnl":9.02},{"time":"11-30 14:06","kind":"open","side":"多","vol":0.01,"price":3666.21,"pnl":0.0},{"time":"11-30 14:08","kind":"open","side":"空","vol":0.08,"price":3670.35,"pnl":0.0},{"time":"11-30 14:08","kind":"close","side":"多","vol":0.01,"price":3670.65,"pnl":-19.44},{"time":"11-30 14:08","kind":"close","side":"多","vol":0.02,"price":3670.78,"pnl":-26.94},{"time":"11-30 14:30","kind":"close","side":"多","vol":0.08,"price":3660.71,"pnl":77.12},{"time":"11-30 14:30","kind":"close","side":"多","vol":0.04,"price":3660.6,"pnl":12.08},{"time":"11-30 14:30","kind":"open","side":"空","vol":0.01,"price":3660.6,"pnl":0.0},{"time":"11-30 14:30","kind":"open","side":"多","vol":0.02,"price":3659.98,"pnl":0.0},{"time":"11-30 14:36","kind":"open","side":"多","vol":0.04,"price":3653.75,"pnl":0.0},{"time":"11-30 15:16","kind":"close","side":"空","vol":0.04,"price":3663.84,"pnl":40.36},{"time":"11-30 15:16","kind":"close","side":"空","vol":0.02,"price":3663.79,"pnl":7.62},{"time":"11-30 15:16","kind":"close","side":"空","vol":0.01,"price":3663.78,"pnl":-2.43},{"time":"11-30 15:16","kind":"open","side":"多","vol":0.01,"price":3664.04,"pnl":0.0}],"daily":[{"d":"2026-11-30","n":134,"pnl":467.32}],"layerHist":{"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0},"journal":[],"positions":[{"ticket":196303638,"symbol":"XAUUSD","type":0,"volume":0.01,"price_open":3664.04,"price_current":3653.54,"sl":0.0,"tp":0.0,"profit":-10.5,"swap":0.0,"magic":20260606,"comment":"AGRID","time":1796030191,"time_str":"2026-11-30 17:16:31"},{"ticket":196326384,"symbol":"XAUUSD","type":0,"volume":0.02,"price_open":3657.91,"price_current":3653.54,"sl":0.0,"tp":0.0,"profit":-8.74,"swap":0.0,"magic":20260606,"comment":"AGRID","time":1796031500,"time_str":"2026-11-30 17:38:20"},{"ticket":196391357,"symbol":"XAUUSD","type":0,"volume":0.04,"price_open":3651.58,"price_current":3653.54,"sl":0.0,"tp":0.0,"profit":7.84,"swap":0.0,"magic":20260606,"comment":"AGRID","time":1796034321,"time_str":"2026-11-30 18:25:21"},{"ticket":196391914,"symbol":"XAUUSD","type":1,"volume":0.01,"price_open":3651.38,"price_current":3653.64,"sl":0.0,"tp":0.0,"profit":-2.26,"swap":0.0,"magic":20260606,"comment":"AGRID","time":1796034324,"time_str":"2026-11-30 18:25:24"}]},{"term":"dlsmmt5_5","account":"9618911","server":"DLSMarkets-Demo","ea":"JQL","eaName":"金麒麟AI旗舰版V1.05","source":"MT5 API","dataTo":"11-30 16:46","builtAt":"2026-11-30 16:46","span":"无成交","meta":{"gen":"JQL","genName":"双向网格 · 马丁","leverage":500,"magic":"内置","layers":0,"mult":0,"gapFirst":0,"gapLast":0,"firstTP":0,"span":0},"strategy":[["核心","双向网格 + 马丁，1.3 倍加仓。"],["加仓","首单 0.01，最多 50 单，单笔上限 10 手。"],["止盈","StopProfit 2.0，整体盈利触发全平。"],["弱点","无止损，靠 MaxLossCloseAll 兜底。"]],"eaLog":[],"halted":false,"haltAt":"","metrics":{"balance":10061.92,"equity":10030.51,"deposit":10061.92,"net":0.0,"netPct":0.0,"startBalance":8945.92,"todayDeposit":1116.0,"todayPnl":0,"opens":0,"batches":0,"wins":0,"losses":0,"winRate":0.0,"pf":0.0,"avgWin":0.0,"avgLoss":0.0,"eqDDPct":0.0,"orphans":[],"floating":-31.41,"margin":89.55,"free":9940.96,"level":11201.0,"leverage":500,"positions":12},"buckets":{"m1":[{"t":"11-30 14:43","b":10061.92},{"t":"11-30 16:46","b":10030.51}],"m10":[{"t":"11-30 14:43","b":10061.92},{"t":"11-30 16:46","b":10030.51}],"m30":[{"t":"11-30 14:43","b":10061.92},{"t":"11-30 16:46","b":10030.51}],"h1":[{"t":"11-30 14:43","b":10061.92},{"t":"11-30 16:46","b":10030.51}],"d1":[{"t":"11-30 14:43","b":10061.92},{"t":"11-30 16:46","b":10030.51}]},"trades":[],"daily":[],"layerHist":{"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0},"journal":[],"positions":[{"ticket":196361546,"symbol":"XAUUSD","type":0,"volume":0.01,"price_open":3661.09,"price_current":3653.54,"sl":0.0,"tp":0.0,"profit":-7.55,"swap":0.0,"magic":9527,"comment":"正常网格","time":1796033095,"time_str":"2026-11-30 18:04:55"},{"ticket":196362313,"symbol":"XAUUSD","type":0,"volume":0.01,"price_open":3661.68,"price_current":3653.54,"sl":0.0,"tp":0.0,"profit":-8.14,"swap":0.0,"magic":9527,"comment":"顺势追单","time":1796033129,"time_str":"2026-11-30 18:05:29"},{"ticket":196363369,"symbol":"XAUUSD","type":0,"volume":0.01,"price_open":3659.45,"price_current":3653.54,"sl":0.0,"tp":0.0,"profit":-5.91,"swap":0.0,"magic":9527,"comment":"正常网格","time":1796033215,"time_str":"2026-11-30 18:06:55"},{"ticket":196366178,"symbol":"XAUUSD","type":0,"volume":0.02,"price_open":3658.04,"price_current":3653.54,"sl":0.0,"tp":0.0,"profit":-9.0,"swap":0.0,"magic":9527,"comment":"正常网格","time":1796033290,"time_str":"2026-11-30 18:08:10"},{"ticket":196369266,"symbol":"XAUUSD","type":0,"volume":0.02,"price_open":3655.31,"price_current":3653.54,"sl":0.0,"tp":0.0,"profit":-3.54,"swap":0.0,"magic":9527,"comment":"正常网格","time":1796033356,"time_str":"2026-11-30 18:09:16"},{"ticket":196383569,"symbol":"XAUUSD","type":0,"volume":0.02,"price_open":3654.02,"price_current":3653.54,"sl":0.0,"tp":0.0,"profit":-0.96,"swap":0.0,"magic":9527,"comment":"正常网格","time":1796033844,"time_str":"2026-11-30 18:17:24"},{"ticket":196383570,"symbol":"XAUUSD","type":1,"volume":0.01,"price_open":3653.25,"price_current":3653.64,"sl":0.0,"tp":0.0,"profit":-0.39,"swap":0.0,"magic":9527,"comment":"正常网格","time":1796033835,"time_str":"2026-11-30 18:17:15"},{"ticket":196384813,"symbol":"XAUUSD","type":1,"volume":0.01,"price_open":3654.3,"price_current":3653.64,"sl":0.0,"tp":0.0,"profit":0.66,"swap":0.0,"magic":9527,"comment":"正常网格","time":1796033868,"time_str":"2026-11-30 18:17:48"},{"ticket":196387368,"symbol":"XAUUSD","type":1,"volume":0.01,"price_open":3652.42,"price_current":3653.64,"sl":0.0,"tp":0.0,"profit":-1.22,"swap":0.0,"magic":9527,"comment":"顺势追单","time":1796034157,"time_str":"2026-11-30 18:22:37"},{"ticket":196388235,"symbol":"XAUUSD","type":0,"volume":0.03,"price_open":3653.02,"price_current":3653.54,"sl":0.0,"tp":0.0,"profit":1.56,"swap":0.0,"magic":9527,"comment":"正常网格","time":1796034167,"time_str":"2026-11-30 18:22:47"},{"ticket":196390975,"symbol":"XAUUSD","type":1,"volume":0.02,"price_open":3651.38,"price_current":3653.64,"sl":0.0,"tp":0.0,"profit":-4.52,"swap":0.0,"magic":9527,"comment":"顺势追单","time":1796034320,"time_str":"2026-11-30 18:25:20"},{"ticket":196391439,"symbol":"XAUUSD","type":0,"volume":0.04,"price_open":3651.64,"price_current":3653.54,"sl":0.0,"tp":0.0,"profit":7.6,"swap":0.0,"magic":9527,"comment":"正常网格","time":1796034355,"time_str":"2026-11-30 18:25:55"}]}];
+const fmt=(n,d=2)=>(n<0?'-':'')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const cls=n=>n>0?'pos':(n<0?'neg':'');
+const money=n=>(n>0?'+':'')+fmt(n);
+let cur=0, gran='m10', anim=null, jpage=0;
+
+function kpis(){
+  const bal=DATA.reduce((s,a)=>s+a.metrics.balance,0);
+  const net=DATA.reduce((s,a)=>s+a.metrics.net,0);
+  const today=DATA.reduce((s,a)=>s+(a.metrics.todayPnl||0),0);
+  const bt=DATA.reduce((s,a)=>s+a.metrics.batches,0);
+  const dd=Math.max(...DATA.map(a=>a.metrics.eqDDPct||0));
+  document.getElementById('kpis').innerHTML=[
+    ['合计余额',fmt(bal),'四个账户'],
+    ['今日已实现',money(today),'累计 '+money(net)],
+    ['平仓批次',bt,'一次整方向平仓 = 一批'],
+    ['最深权益回撤',fmt(dd,1)+'%','含浮动，单账户最深'],
+  ].map(([l,v,n])=>`<div class="kpi"><div class="lab">${l}</div><div class="val ${String(v).startsWith('+')?'pos':(String(v).startsWith('-')?'neg':'')}">${v}</div><div class="note">${n}</div></div>`).join('');
+}
+
+function tabs(){
+  document.getElementById('tabs').innerHTML=DATA.map((a,i)=>
+    `<div class="tab ${i===cur?'on':''}" data-i="${i}"><span class="dot"></span>
+     <span>${a.meta.gen||''} · ${a.meta.tp||''}</span><span class="acc">${a.account}</span></div>`).join('');
+  document.querySelectorAll('.tab').forEach(el=>el.onclick=()=>{cur=+el.dataset.i;tabs();detail();});
+}
+
+function detail(){
+  jpage=0;
+  const a=DATA[cur],m=a.metrics,meta=a.meta||{};
+  document.getElementById('mnote').textContent=a.term+' · 数据至 '+(a.dataTo||'—');
+  document.getElementById('strategy').innerHTML=`
+    <h2>策略解读 <span class="h2r">${a.account}</span></h2>
+    ${a.halted?`<div class="warn" style="background:#FBEDED;border-color:#E8C9C9;color:#7A2020;margin:0 0 12px"><b style="font-weight:500">已熔断停机（${a.haltAt}）</b>　保证金充足率跌破下限，EA 已平掉全部持仓并停止交易。<b style="font-weight:500">这个状态不会自己恢复</b>，要把 EA 从图表移除再拖回去才会重新开始。</div>`:''}
+    <span class="badge ${meta.gen==='G2'?'g2':''}">${meta.gen||'?'} · ${meta.genName||''}</span>
+    <div class="eaname">${a.ea}</div>
+    <div class="eadesc">${a.span||''}</div>
+    <div class="spec">
+      <div><div class="k">最大层数</div><div class="v">${meta.layers||'—'}</div></div>
+      <div><div class="k">手数倍数</div><div class="v">${meta.mult?('×'+meta.mult.toFixed(2)):'—'}</div></div>
+      <div><div class="k">首间距</div><div class="v">${meta.gapFirst?('$'+meta.gapFirst.toFixed(2)):'—'}</div></div>
+      <div><div class="k">止盈</div><div class="v">${meta.tp||'—'}</div></div>
+      <div><div class="k">总抗跌</div><div class="v">${meta.span?('$'+meta.span):'—'}</div></div>
+      <div><div class="k">魔术号</div><div class="v">${meta.magic||'—'}</div></div>
+    </div>
+    <dl>${(a.strategy||[]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+
+  document.getElementById('metrics').innerHTML=[
+    ['账户余额',fmt(m.balance),''],
+    ['今日已实现',money(m.todayPnl),cls(m.todayPnl)],
+    ['累计已实现',money(m.net),cls(m.net)],
+    ['最深浮亏'+(m.snapN?'*':''),m.maxFloat?fmt(m.maxFloat):'—','neg'],
+    ['权益回撤',m.eqDDPct?fmt(m.eqDDPct,2)+'%':'—','neg'],
+    ['胜率',m.batches?fmt(m.winRate,1)+'%':'—',''],
+    ['盈亏比',m.batches?fmt(m.pf,2):'—',''],
+    ['平仓批次',m.batches||'—',''],
+    ['最大层数',m.maxLayer||'—',''],
+    ['滚动次数',m.rollN||0,''],
+    ['滚动损益',m.rollN?money(m.rollPnl):'—',cls(m.rollPnl)],
+    ['当前持仓',`${m.openLong}多 / ${m.openShort}空`,'sm'],
+    ['数据源',a.source||'—','sm'],
+  ].map(([k,v,c])=>`<div class="mcell"><div class="k">${k}</div><div class="v ${c}">${v}</div></div>`).join('');
+
+  drawEq(false); drawDL(); drawCompare(false); tradeTable(a); eaLogCard(a); journal(a);
+}
+
+function eaLogCard(a){
+  const el=document.getElementById('ealog'), L=a.eaLog||[];
+  const sw=L.filter(x=>x.kind==='switch');
+  if(!L.length){el.innerHTML='';return;}
+  let head=`<h2>EA 变更记录 <span class="h2r">${L.length} 次挂载 · 切换 ${sw.length} 次</span></h2>`;
+  const rows=L.map(x=>{
+    const isSw=x.kind==='switch';
+    const label=isSw?'切换':(x.kind==='first'?'首次':'重挂');
+    const name=isSw?`<s>${x.prev}</s> → <b>${x.ea}</b>`:x.ea;
+    return `<div class="erow ${isSw?'sw':''}"><span class="et">${x.t}</span><span class="eb">${label}</span><span class="en">${name}</span></div>`;
+  }).join('');
+  const lastSw=sw.length?sw[sw.length-1]:null;
+  const note=lastSw?`<div style="font-size:11.5px;color:var(--muted);margin:-6px 0 10px">最近一次切换：${lastSw.t}　${lastSw.prev} → ${lastSw.ea}</div>`:'';
+  const or=(a.metrics.orphans||[]);
+  const warn=or.length?`<div class="warn"><b style="font-weight:500">疑似遗留持仓：</b>${or.map(o=>`${o.ea} 在 ${o.at} 切换前还有 ${o.n} 笔 / ${o.lot.toFixed(2)} 手没平`).join('；')}。新旧 EA 魔术号不同，新 EA 看不到这些单，它们没有止盈、不会加仓、也不会被周五清仓。去 MT5「交易」页核对一下，有的话手动平掉，或者把旧 EA 挂回去让它接管。</div>`:'';
+  el.innerHTML=head+note+warn+rows;
+}
+
+function series(a){ const s=a.buckets[gran]||[]; return s.length>1?s:(a.buckets.m10||[]); }
+
+function drawEq(animate){
+  if(anim){cancelAnimationFrame(anim);anim=null;}
+  const a=DATA[cur], svg=document.getElementById('eq'), W=760,H=230,P={l:10,r:58,t:16,b:26};
+  const pts=series(a), ro=document.getElementById('readout');
+  if(!pts.length){svg.innerHTML=`<text x="380" y="115" text-anchor="middle" class="axis" style="font-size:12px">暂无成交记录</text>`;ro.classList.remove('on');return;}
+  const bs=pts.map(p=>p.b), es=pts.map(p=>p.e);
+  let lo=Math.min(...bs,...es), hi=Math.max(...bs,...es);
+  if(hi-lo<1){hi+=1;lo-=1;}
+  const pad=(hi-lo)*.18; lo-=pad; hi+=pad;
+  const X=i=>P.l+(pts.length===1?(W-P.l-P.r)/2:i*(W-P.l-P.r)/(pts.length-1));
+  const Y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b);
+  const grid=[0,.25,.5,.75,1].map(f=>{const v=lo+(hi-lo)*f;
+    return `<line x1="${P.l}" y1="${Y(v)}" x2="${W-P.r}" y2="${Y(v)}" stroke="#EFEAE2"/><text x="${W-P.r+6}" y="${Y(v)+3.5}" class="axis">${v.toFixed(0)}</text>`}).join('');
+  const mkB=arr=>arr.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.b).toFixed(1)}`).join(' ');
+  const mkE=arr=>arr.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.e).toFixed(1)}`).join(' ');
+  const last=pts[pts.length-1];
+  const col=last.b>=pts[0].b?'#A32D2D':'#0F6E56';
+  const sw=(a.eaLog||[]).filter(x=>x.kind==='switch');
+  let dragging=false, lastI=-1, curG=null, curLine=null, curDot=null;
+
+  const paint=n=>{
+    const sub=pts.slice(0,n), d=mkB(sub), de=mkE(sub);
+    const area=sub.length>1?`${d} L${X(n-1).toFixed(1)},${H-P.b} L${X(0)},${H-P.b} Z`:'';
+    const marks=sw.map(x=>{
+      const i=pts.findIndex(p=>p.t>=x.t);
+      if(i<0||i>=n) return '';
+      return `<line class="mk" x1="${X(i).toFixed(1)}" y1="${P.t}" x2="${X(i).toFixed(1)}" y2="${H-P.b}"/>
+              <text x="${(X(i)+3).toFixed(1)}" y="${P.t+11}" class="axis" fill="#A6801A">${x.t.slice(6)}</text>`;
+    }).join('');
+    svg.innerHTML=`
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${col}" stop-opacity=".15"/><stop offset="1" stop-color="${col}" stop-opacity="0"/>
+      </linearGradient></defs>
+      ${grid}
+      ${marks}
+      ${area?`<path d="${area}" fill="url(#g1)"/>`:''}
+      <path d="${de}" fill="none" stroke="#B9B2A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${X(n-1)}" cy="${Y(sub[n-1].b)}" r="3.5" fill="${col}"/>
+      <text x="${P.l}" y="${H-6}" class="axis">${pts[0].t}</text>
+      <text x="${W-P.r}" y="${H-6}" text-anchor="end" class="axis">${last.t}</text>`;
+    curG=null; curLine=null; curDot=null; lastI=-1;
+  };
+
+  paint(pts.length);
+  if(animate && pts.length>2){
+    ro.classList.add('on');
+    const dur=2600, t0=performance.now();
+    const step=now=>{
+      const k=Math.min(1,(now-t0)/dur), n=Math.max(1,Math.round(k*(pts.length-1))+1);
+      paint(n);
+      const p=pts[n-1], prev=n>1?pts[n-2].b:pts[0].b, seg=p.b-prev;
+      ro.innerHTML=`${p.t}　余额 <b>${fmt(p.b)}</b><br>浮动 ${money(p.f)}　本段 ${money(seg)}`;
+      if(k<1) anim=requestAnimationFrame(step); else {anim=null; ro.classList.remove('on'); paint(pts.length); lastI=-1;}
+    };
+    anim=requestAnimationFrame(step);
+  }
+
+  //--- 按住拖动：十字线跟随手指/鼠标，顶部读数实时显示该时刻数据
+  const NS='http://www.w3.org/2000/svg';
+  const stepX=(W-P.l-P.r)/Math.max(1,pts.length-1);
+  const idxAt=cx=>{
+    const r=svg.getBoundingClientRect();
+    const x=(cx-r.left)/r.width*W;
+    return Math.max(0,Math.min(pts.length-1,Math.round((x-P.l)/stepX)));
+  };
+  const showAt=i=>{
+    if(i===lastI && curG) return;
+    lastI=i;
+    if(!curG){
+      curG=document.createElementNS(NS,'g'); curG.setAttribute('id','cur1');
+      curLine=document.createElementNS(NS,'line'); curLine.setAttribute('class','cross');
+      curLine.setAttribute('y1',P.t); curLine.setAttribute('y2',H-P.b);
+      curDot=document.createElementNS(NS,'circle'); curDot.setAttribute('class','cdot');
+      curDot.setAttribute('r',4);
+      curG.appendChild(curLine); curG.appendChild(curDot);
+      svg.appendChild(curG);
+    }
+    const x=X(i).toFixed(1), y=Y(pts[i].b).toFixed(1);
+    curLine.setAttribute('x1',x); curLine.setAttribute('x2',x);
+    curDot.setAttribute('cx',x); curDot.setAttribute('cy',y);
+    const prev=i>0?pts[i-1].b:pts[0].b;
+    ro.classList.add('on');
+    ro.innerHTML=`${pts[i].t}　余额 <b>${fmt(pts[i].b)}</b><br>浮动 ${money(pts[i].f)}　本段 ${money(pts[i].b-prev)}`;
+  };
+  const hideCur=()=>{ if(curG && curG.parentNode) curG.parentNode.removeChild(curG); curG=null; lastI=-1; ro.classList.remove('on'); };
+
+  svg.style.touchAction='none';
+  svg.onpointerdown=e=>{
+    if(anim){cancelAnimationFrame(anim);anim=null;paint(pts.length);}
+    dragging=true;
+    try{svg.setPointerCapture(e.pointerId);}catch(_){}
+    showAt(idxAt(e.clientX));
+    e.preventDefault();
+  };
+  svg.onpointermove=e=>{
+    if(dragging || e.pointerType==='mouse') showAt(idxAt(e.clientX));
+  };
+  svg.onpointerup=()=>{dragging=false;};
+  svg.onpointercancel=()=>{dragging=false;};
+  svg.onpointerleave=e=>{ if(!dragging && e.pointerType==='mouse') hideCur(); };
+}
+
+function drawDL(){
+  const a=DATA[cur], svg=document.getElementById('dl'), W=760,H=132,P={l:10,r:58,t:12,b:22};
+  const ds=series(a), tip=document.getElementById('tip2');
+  if(!ds.length){svg.innerHTML=`<text x="380" y="66" text-anchor="middle" class="axis" style="font-size:11px">暂无数据</text>`;return;}
+  const vs=ds.map(d=>d.pnl);
+  let hi=Math.max(0,...vs), lo=Math.min(0,...vs);
+  if(hi===lo){hi=1;lo=-1;}
+  const pad=(hi-lo)*.15; hi+=pad; lo-=pad;
+  const n=ds.length, bw=Math.max(2,Math.min(52,(W-P.l-P.r)/n*.62));
+  const cx=i=>P.l+(i+.5)*(W-P.l-P.r)/n;
+  const Y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b), z=Y(0);
+  svg.innerHTML=`
+    <line x1="${P.l}" y1="${z}" x2="${W-P.r}" y2="${z}" stroke="#D8D2C8"/>
+    ${ds.map((d,i)=>{const c=d.pnl>=0?'#A32D2D':'#0F6E56';
+      const y=d.pnl>=0?Y(d.pnl):z, h=Math.max(1,Math.abs(Y(d.pnl)-z));
+      return `<rect x="${(cx(i)-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${c}" opacity=".85" data-i="${i}"/>`}).join('')}
+    <text x="${W-P.r+6}" y="${Y(hi)+4}" class="axis">${hi.toFixed(0)}</text>
+    <text x="${W-P.r+6}" y="${Y(lo)+4}" class="axis">${lo.toFixed(0)}</text>
+    ${ds.map((d,i)=>`<text x="${cx(i).toFixed(1)}" y="${H-5}" text-anchor="middle" class="axis">${d.t.slice(6)}</text>`).join('')}`;
+  svg.querySelectorAll('rect[data-i]').forEach(r=>{
+    r.onmouseenter=e=>{const d=ds[+r.dataset.i],rc=svg.getBoundingClientRect();
+      tip.textContent=`${d.t}　${money(d.pnl)}`;
+      tip.style.left=(e.clientX-rc.left)+'px'; tip.style.top=(e.clientY-rc.top)+'px';
+      tip.classList.add('on');};
+    r.onmouseleave=()=>tip.classList.remove('on');
+  });
+}
+
+function tradeTable(a){
+  const tb=document.querySelector('#trades tbody');
+  const _rl=(a.trades||[]).filter(x=>x.kind==='roll');
+  const _rp=_rl.reduce((s,x)=>s+(x.pnl||0),0);
+  document.getElementById('tnote').textContent='最近 '+(a.trades||[]).length+' 条'
+    +(_rl.length?('　其中滚动平仓 '+_rl.length+' 笔 / '+money(_rp)):'');
+  if(!a.trades||!a.trades.length){tb.innerHTML='';document.getElementById('trades').style.display='none';return;}
+  document.getElementById('trades').style.display='table';
+  const sw=(a.eaLog||[]).filter(x=>x.kind==='switch');
+  const rows=a.trades.slice().reverse(), out=[];
+  let si=0;
+  for(const t of rows){
+    while(si<sw.length && sw[si].t>t.time){
+      out.push(`<tr><td colspan="5" style="text-align:center;color:#7A5A0B;background:#FDF8EA;font-size:11px;padding:5px">— ${sw[si].t} 切换 EA：${sw[si].prev} → ${sw[si].ea} —</td></tr>`);
+      si++;
+    }
+    out.push(`<tr${t.kind==='roll'?' style="background:#FBF8F1"':''}>
+      <td>${t.time}</td><td>${t.kind==='roll'?'滚动平':t.side+(t.pnl===null?' 开':' 平')}</td>
+      <td>${t.vol!=null?t.vol.toFixed(2):'—'}</td>
+      <td>${t.price!=null?t.price.toFixed(2):'—'}</td>
+      <td class="${t.pnl===null?'':cls(t.pnl)}">${t.pnl===null?'—':money(t.pnl)}</td></tr>`);
+  }
+  while(si<sw.length){
+    out.push(`<tr><td colspan="5" style="text-align:center;color:#7A5A0B;background:#FDF8EA;font-size:11px;padding:5px">— ${sw[si].t} 切换 EA：${sw[si].prev} → ${sw[si].ea} —</td></tr>`);
+    si++;
+  }
+  tb.innerHTML=out.join('');
+}
+
+function journal(a){
+  const el=document.getElementById('journal');
+  const js=a.journal||[];
+  if(!js.length){el.innerHTML=`<h2>复盘日记 <span class="h2r">${a.account}</span></h2><div style="font-size:12.5px;color:var(--muted)">还没有记录。每天跑完我会在这里写一条。</div>`;return;}
+  if(jpage>=js.length||jpage<0) jpage=0;
+  const j=js[jpage];
+  const pager = js.length>1
+    ? `<div class="jpager">
+         <span class="jbtn${jpage>=js.length-1?' off':''}" id="jprev">‹ 更早</span>
+         <span class="jpageno">${j.date}　第 ${js.length-jpage} / ${js.length} 天</span>
+         <span class="jbtn${jpage<=0?' off':''}" id="jnext">更新 ›</span>
+       </div>`
+    : `<div class="jpager"><span class="jpageno">${j.date}</span></div>`;
+  el.innerHTML=`<h2>复盘日记 <span class="h2r">${a.account}</span></h2>`+pager+
+    `<div class="jtext">${j.text}</div>`+
+    `<div style="font-size:11px;color:var(--muted);margin-top:12px">记录于当日收盘前快照（00:50），之后若仍有成交，文中数字会与上方指标略有出入</div>`;
+  const pv=document.getElementById('jprev'), nx=document.getElementById('jnext');
+  if(pv) pv.onclick=()=>{ if(jpage<js.length-1){ jpage++; journal(a); } };
+  if(nx) nx.onclick=()=>{ if(jpage>0){ jpage--; journal(a); } };
+}
+
+function compare(){
+  document.querySelector('#cmp tbody').innerHTML=DATA.map(a=>{
+    const m=a.metrics,meta=a.meta||{};
+    return `<tr><td>${a.account}<span style="color:var(--muted)"> ${a.term}</span></td>
+      <td style="text-align:left">${meta.gen||''}·${meta.tp||''}</td>
+      <td>${fmt(m.balance)}</td><td class="${cls(m.todayPnl)}">${money(m.todayPnl)}</td>
+      <td>${m.batches?fmt(m.winRate,0)+'%':'—'}</td>
+      <td class="neg">${m.maxFloat?fmt(m.maxFloat):'—'}</td>
+      <td class="neg">${m.eqDDPct?fmt(m.eqDDPct,1)+'%':'—'}</td>
+      <td>${m.maxLayer||'—'}</td></tr>`}).join('');
+}
+
+document.querySelectorAll('.chip').forEach(el=>el.onclick=()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on'); gran=el.dataset.g; drawEq(false); drawDL(); drawCompare(false);
+});
+document.getElementById('play').onclick=()=>{drawEq(true);};
+
+document.getElementById('stamp').innerHTML='更新于 '+(DATA[0]?DATA[0].builtAt:'');
+kpis();tabs();detail();compare();
+(function(){document.querySelectorAll('.jump').forEach(function(a){
+  a.href=a.getAttribute('href')+location.search;});})();
+
+var cmpAnim=null;
+function pct2(v){ return (v>=0?'+':'')+v.toFixed(2)+'%'; }
+function cmpBuild(){
+  var seen={}, ts=[], sels=[];
+  DATA.forEach(function(a,i){
+    var pts=(a.buckets[gran]||[]).filter(function(p){return p&&p.t;});
+    if(pts.length<2) return;
+    sels.push({a:a,pts:pts});
+    pts.forEach(function(p){ if(!seen[p.t]){seen[p.t]=1; ts.push(p.t);} });
+  });
+  ts.sort();
+  return {sels:sels, ts:ts};
+}
+function cmpAlign(pts, ts){
+  var out=[], j=0, last=null;
+  for(var k=0;k<ts.length;k++){
+    while(j<pts.length && pts[j].t<=ts[k]){ last=pts[j].b; j++; }
+    out.push(last==null?null:(last/10000-1)*100);
+  }
+  return out;
+}
+function drawCompare(animate){
+  var CMP_COLORS=['#A32D2D','#185FA5','#0F6E56','#8A6A12','#6B4C9A','#993556'];
+  var host=document.getElementById('cmpchart');
+  if(!host) return;
+  if(cmpAnim){cancelAnimationFrame(cmpAnim);cmpAnim=null;}
+  var play=document.getElementById('cplay');
+  if(play) play.textContent='▶ 播放对比';
+  var W=760,H=250,P={l:48,r:14,t:14,b:26};
+  var b=cmpBuild();
+  var note=document.getElementById('cmpnote');
+  if(!b.sels.length||b.ts.length<2){
+    host.innerHTML='<text x="380" y="125" text-anchor="middle" class="axis" style="font-size:12px">数据不足，至少要有两个点</text>';
+    if(note) note.textContent='';
+    return;
+  }
+  if(note) note.textContent=b.sels.length+' 个账户 · '+b.ts.length+' 个时间点';
+
+  var series=b.sels.map(function(s,k){
+    return {a:s.a, v:cmpAlign(s.pts,b.ts), c:CMP_COLORS[k%CMP_COLORS.length]};
+  });
+  var all=[];
+  series.forEach(function(x){ x.v.forEach(function(y){ if(y!=null) all.push(y); }); });
+  var lo=Math.min(0,Math.min.apply(null,all)), hi=Math.max(0,Math.max.apply(null,all));
+  var pad=(hi-lo)*0.14||1; lo-=pad; hi+=pad;
+  var n=b.ts.length;
+  var X=function(i){ return P.l+(n===1?(W-P.l-P.r)/2:i*(W-P.l-P.r)/(n-1)); };
+  var Y=function(v){ return P.t+(hi-v)/(hi-lo)*(H-P.t-P.b); };
+
+  var grid='';
+  for(var g=0;g<=4;g++){
+    var v=lo+(hi-lo)*g/4;
+    grid+='<line class="cg" x1="'+P.l+'" y1="'+Y(v).toFixed(1)+'" x2="'+(W-P.r)+'" y2="'+Y(v).toFixed(1)+'"/>'+
+          '<text x="'+(P.l-8)+'" y="'+(Y(v)+3.5).toFixed(1)+'" text-anchor="end" class="axis">'+v.toFixed(1)+'%</text>';
+  }
+  grid+='<line class="cg0" x1="'+P.l+'" y1="'+Y(0).toFixed(1)+'" x2="'+(W-P.r)+'" y2="'+Y(0).toFixed(1)+'"/>';
+
+  function mkPath(v,upTo){
+    var d='', started=false;
+    for(var i=0;i<upTo;i++){
+      if(v[i]==null) continue;
+      d+=(started?'L':'M')+X(i).toFixed(1)+','+Y(v[i]).toFixed(1)+' ';
+      started=true;
+    }
+    return d;
+  }
+  function legend(upTo){
+    var el=document.getElementById('cmplegend');
+    if(!el) return;
+    el.innerHTML=series.map(function(x){
+      var last=null;
+      for(var i=upTo-1;i>=0;i--){ if(x.v[i]!=null){ last=x.v[i]; break; } }
+      return '<span><i style="background:'+x.c+'"></i>'+x.a.account+
+             ' <b>'+(last==null?'—':pct2(last))+'</b></span>';
+    }).join('');
+  }
+  var cross=null, lastI=-1;
+  function paint(upTo){
+    var paths=series.map(function(x){
+      var d=mkPath(x.v,upTo);
+      if(!d) return '';
+      return '<path class="cl" d="'+d+'" stroke="'+x.c+'"/>';
+    }).join('');
+    host.innerHTML=grid+paths;
+    cross=null; lastI=-1;
+    legend(upTo);
+  }
+  function cursor(i){
+    if(i===lastI) return;
+    lastI=i;
+    var x=X(i);
+    var parts=b.ts[i];
+    var rows=series.map(function(s){
+      var v=s.v[i];
+      return '<span style="color:'+s.c+'">■</span> '+s.a.account+' '+(v==null?'—':pct2(v));
+    }).join('　');
+    var svgNS='http://www.w3.org/2000/svg';
+    var gl=host.querySelector('#cx1');
+    if(!gl){
+      gl=document.createElementNS(svgNS,'g'); gl.setAttribute('id','cx1');
+      var ln=document.createElementNS(svgNS,'line');
+      ln.setAttribute('class','cross'); ln.setAttribute('y1',P.t); ln.setAttribute('y2',H-P.b);
+      gl.appendChild(ln); host.appendChild(gl);
+    }
+    var ln2=gl.firstChild;
+    ln2.setAttribute('x1',x.toFixed(1)); ln2.setAttribute('x2',x.toFixed(1));
+    var ro=document.getElementById('cmpread');
+    if(ro){ ro.classList.add('on'); ro.innerHTML=parts+'<br>'+rows; }
+  }
+  paint(n);
+
+  document.getElementById('cmplegend').onclick=null;
+  host.style.touchAction='none';
+  host.onpointerdown=function(e){
+    if(cmpAnim){cancelAnimationFrame(cmpAnim);cmpAnim=null;}
+    var r=host.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*W;
+    var i=Math.round((x-P.l)/((W-P.l-P.r)/Math.max(1,n-1)));
+    i=Math.max(0,Math.min(n-1,i));
+    try{host.setPointerCapture(e.pointerId);}catch(_){}
+    cursor(i); e.preventDefault();
+  };
+  host.onpointermove=function(e){
+    if(e.buttons===0 && e.pointerType!=='mouse') return;
+    var r=host.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*W;
+    var i=Math.round((x-P.l)/((W-P.l-P.r)/Math.max(1,n-1)));
+    i=Math.max(0,Math.min(n-1,i));
+    cursor(i);
+  };
+
+  if(play){
+    play.onclick=function(){
+      if(cmpAnim){cancelAnimationFrame(cmpAnim);cmpAnim=null;play.textContent='▶ 播放对比';paint(n);return;}
+      play.textContent='■ 停止';
+      var dur=3200, t0=performance.now();
+      var step=function(now){
+        var k=Math.min(1,(now-t0)/dur);
+        var up=Math.max(2,Math.round(k*(n-1))+1);
+        paint(up);
+        if(k<1) cmpAnim=requestAnimationFrame(step);
+        else {cmpAnim=null;play.textContent='▶ 播放对比';}
+      };
+      cmpAnim=requestAnimationFrame(step);
+    };
+  }
+}
+
+</script>
+</body>
+</html>
