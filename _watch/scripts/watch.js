@@ -201,7 +201,7 @@ async function fetchSite(site, state) {
   if (!ips.length) ips = [null];
 
   const attempts = [];
-  const rounds = CFG.retry.rounds;
+  const rounds = (site.retry && site.retry.rounds) || CFG.retry.rounds;
   let lastError = 'unknown';
   for (let round = 1; round <= rounds; round++) {
     for (const ip of ips) {
@@ -684,15 +684,17 @@ function writeStatus(state, results) {
   const changed = results.filter((r) => r.diff && r.diff.changed);
   const failed = results.filter((r) => !r.ok);
 
-  if (failed.length && !changed.length) lines.push(`**本次运行：抓取异常 ${failed.length} 个站点，未产生变更记录。**`, '');
-  else if (changed.length) lines.push(`**本次运行：${changed.length} 个站点有变更（${changed.map((r) => r.site.name).join('、')}）。**`, '');
+  if (failed.length && !changed.length) {
+    lines.push(`**本次运行：${failed.length} 个站点未抓到（${failed.map((r) => r.site.name).join('、')}），未产生变更记录。**`, '');
+    if (failed.every((r) => r.site.softFail)) lines.push('> 均为软失败站点（依赖本机隧道/内网），不计为整体故障。', '');
+  } else if (changed.length) lines.push(`**本次运行：${changed.length} 个站点有变更（${changed.map((r) => r.site.name).join('、')}）。**`, '');
   else lines.push('**本次运行：全部站点无变更。**', '');
   if (state.pendingPush) lines.push('⚠️ 存在未推送的提交，下次运行会先重试推送。', '');
 
   lines.push('## 站点现状', '', '| 站点 | 状态 | 最近检查 | 最近变更 | 文本块 | 正文字数 |', '|---|---|---|---|---|---|');
   for (const s of CFG.sites) {
     const st = (state.sites && state.sites[s.id]) || {};
-    const okMark = st.status === 'ok' ? '正常' : st.status === 'failed' ? '失败' : '未知';
+    const okMark = st.status === 'ok' ? '正常' : st.status === 'failed' ? (s.softFail ? '软失败' : '失败') : '未知';
     lines.push(`| ${s.name} | ${okMark} | ${st.lastChecked || '—'} | ${st.lastChange || '从未变更'} | ${st.blocks ?? '—'} | ${st.chars ?? '—'} |`);
   }
   lines.push('');

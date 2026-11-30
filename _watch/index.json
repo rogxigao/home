@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-11-30T07:47:43.505Z",
+  "updatedAt": "2026-11-30T07:49:11.230Z",
   "generatedFor": "2026-11-30",
   "totals": {
     "records": 0,
     "added": 0,
     "removed": 0,
     "modified": 0,
-    "runs": 2
+    "runs": 4
   },
   "sites": [
     {
@@ -47,7 +47,7 @@
       "name": "CPE 监控面板",
       "url": "https://router.gahaga.eu.cc/",
       "mode": "structure",
-      "status": "failed",
+      "status": "ok",
       "lastChecked": "2026-11-30",
       "lastChange": null,
       "blocks": 16,

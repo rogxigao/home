@@ -35,6 +35,7 @@
       "url": "https://router.gahaga.eu.cc/",
       "mode": "structure",
       "softFail": true,
+      "retry": { "rounds": 6 },
       "note": "Cloudflare Tunnel 回源本机，隧道没开即不可达，按软失败处理",
       "auth": "cpe",
       "ignore": [
