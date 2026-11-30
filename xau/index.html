@@ -191,11 +191,11 @@ tbody tr:hover{background:#FBFAF7}
   </div>
 
   <div class="foot">
-    余额取自 EA 每次平仓时打印的账户余额，是真实快照；浮动盈亏按持仓成本与成交价估算，只在开仓/平仓时刻采样，因此<b style="font-weight:500">无 * 号的最深浮亏是保守值，真实极值可能更深</b>。<br>
-    带 <b style="font-weight:500">*</b> 号的账户已启用 EA 权益快照（<code>XAU_Equity_&lt;魔术号&gt;.csv</code>，每 60 秒一条），浮亏与权益曲线都是真实采样，可以当准数看。<br>
-    所有时间均为<b style="font-weight:500">北京时间</b>（取自 MT5 本机日志）。<br>
-    「今日已实现」按<b style="font-weight:500">北京时间 00:00 切日</b>，等于<b style="font-weight:500">当日最后一次余额 − 前一日最后一次余额</b>，已包含滚动换仓的已实现亏损、隔夜利息和手续费，不是只加止盈批次；「累计已实现」= 当前余额 − 10,000 初始本金。注意 EA 自己的交易日是从北京 06:00 起算（服务器 00:00），与这里的自然日相差 6 小时。<br>
-    重新生成：<code>python E:\workbuddy\ea\tools\build_dashboard.py</code>
+    数据由 <b style="font-weight:500">MetaTrader5 Python API</b> 直连各终端读取，余额与逐笔成交均来自券商服务器，不是估算。<br>
+    所有时间为<b style="font-weight:500">北京时间</b>（已按服务器时区 GMT+2 换算，不是本机日志时间）。<br>
+    <b style="font-weight:500">统计基线 = 今天 00:00</b>：历史入金、盈亏、成交一律不计入。「今日可用」= 期初余额 + 今日补入，补仓不算盈利。<br>
+    「今日盈亏」= 当日平仓已实现盈亏之和（含隔夜利息与手续费），不含浮动；「最深回撤」按今日余额曲线的高点回落计算。<br>
+    重新生成：<code>python E://workbuddy//ea//tools//build_v4.py</code> → <code>python E://workbuddy//ea//tools//render.py</code>
   </div>
 </div>
 
