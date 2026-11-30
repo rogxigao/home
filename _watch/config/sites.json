@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "timezone": "Asia/Shanghai",
+  "userAgent": "gahaga-site-watch/2.0 (+personal archive monitor)",
+  "retry": { "rounds": 4, "backoffMs": [2000, 5000, 9000], "timeoutMs": 25000 },
+  "limits": { "maxBlocks": 6000, "maxCharsPerBlock": 1200, "maxLinesPerSection": 40 },
+  "sites": [
+    {
+      "id": "gahaga",
+      "name": "个人主页",
+      "url": "https://gahaga.eu.cc/",
+      "mode": "document",
+      "softFail": false,
+      "note": "apex，home 仓库 / Pages 项目 home-dsi"
+    },
+    {
+      "id": "gahagahaga",
+      "name": "课程精读入口",
+      "url": "https://gahagahaga.eu.cc/",
+      "mode": "document",
+      "softFail": false,
+      "note": "study 仓库 / Pages 项目 study"
+    },
+    {
+      "id": "read",
+      "name": "每日英语阅读",
+      "url": "https://read.gahaga.eu.cc/",
+      "mode": "document",
+      "softFail": false,
+      "note": "daily-read 仓库；正文在页面内 JS 的 ARTICLES 数组里，需提取字符串字面量"
+    },
+    {
+      "id": "router",
+      "name": "CPE 监控面板",
+      "url": "https://router.gahaga.eu.cc/",
+      "mode": "structure",
+      "softFail": true,
+      "note": "Cloudflare Tunnel 回源本机，隧道没开即不可达，按软失败处理",
+      "auth": "cpe",
+      "ignore": [
+        "\\b\\d+(\\.\\d+)?\\s*(B|KB|MB|GB|TB|Kbps|Mbps|ms|s|%|℃)\\b",
+        "\\b\\d{2,3}\\.\\d{2,3}\\.\\d{2,3}\\.\\d{2,3}\\b",
+        "\\b\\d+\\s*(天|小时|分钟|秒)\\b",
+        "\\d{1,2}:\\d{2}(:\\d{2})?"
+      ]
+    }
+  ]
+}
