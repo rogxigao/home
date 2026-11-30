@@ -128,7 +128,7 @@ tbody tr:hover{background:#FBFAF7}
   <div class="top">
     <div>
       <h1>XAU 账户复盘台</h1>
-      <div class="sub">DLS Markets 模拟盘 · 数据取自 MT5 日志（比 EA 导出的 CSV 更及时）</div>
+      <div class="sub">DLS Markets 五个模拟盘 · 数据取自 MT5 API（账号快照 + 逐笔成交）</div>
     </div>
     <div style="display:flex;align-items:center;gap:14px"><div class="stamp" id="stamp"></div></div>
   </div>
@@ -213,7 +213,7 @@ function kpis(){
   const bt=DATA.reduce((s,a)=>s+a.metrics.batches,0);
   const dd=Math.max(...DATA.map(a=>a.metrics.eqDDPct||0));
   document.getElementById('kpis').innerHTML=[
-    ['合计余额',fmt(bal),'四个账户'],
+    ['合计余额',fmt(bal),DATA.length+' 个账户'],
     ['今日已实现',money(today),'累计 '+money(net)],
     ['平仓批次',bt,'一次整方向平仓 = 一批'],
     ['最深权益回撤',fmt(dd,1)+'%','含浮动，单账户最深'],
@@ -259,7 +259,7 @@ function detail(){
     ['最大层数',m.maxLayer||'—',''],
     ['滚动次数',m.rollN||0,''],
     ['滚动损益',m.rollN?money(m.rollPnl):'—',cls(m.rollPnl)],
-    ['当前持仓',`${m.openLong}多 / ${m.openShort}空`,'sm'],
+    ['当前持仓',`${m.positions||0} 笔`,'sm'],
     ['数据源',a.source||'—','sm'],
   ].map(([k,v,c])=>`<div class="mcell"><div class="k">${k}</div><div class="v ${c}">${v}</div></div>`).join('');
 
@@ -503,11 +503,11 @@ function cmpBuild(){
   ts.sort();
   return {sels:sels, ts:ts};
 }
-function cmpAlign(pts, ts){
+function cmpAlign(pts, ts, base){
   var out=[], j=0, last=null;
   for(var k=0;k<ts.length;k++){
     while(j<pts.length && pts[j].t<=ts[k]){ last=pts[j].b; j++; }
-    out.push(last==null?null:(last/10000-1)*100);
+    out.push(last==null?null:(last/(base||10000)-1)*100);
   }
   return out;
 }
@@ -529,7 +529,7 @@ function drawCompare(animate){
   if(note) note.textContent=b.sels.length+' 个账户 · '+b.ts.length+' 个时间点';
 
   var series=b.sels.map(function(s,k){
-    return {a:s.a, v:cmpAlign(s.pts,b.ts), c:CMP_COLORS[k%CMP_COLORS.length]};
+    return {a:s.a, v:cmpAlign(s.pts,b.ts,s.a.metrics.deposit), c:CMP_COLORS[k%CMP_COLORS.length]};
   });
   var all=[];
   series.forEach(function(x){ x.v.forEach(function(y){ if(y!=null) all.push(y); }); });
