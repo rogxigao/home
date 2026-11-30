@@ -3,9 +3,9 @@
   "sites": {
     "gahaga": {
       "lastChecked": "2026-11-30",
-      "status": "ok",
-      "httpStatus": 200,
-      "error": null,
+      "status": "failed",
+      "httpStatus": null,
+      "error": "ECONNRESET",
       "hash": "0fac3bcfde78c3cc9a4bfd4b5d1942484c36508ac555173b00f79c9bbd7d2d02",
       "blocks": 11,
       "chars": 668,
@@ -14,9 +14,9 @@
     },
     "gahagahaga": {
       "lastChecked": "2026-11-30",
-      "status": "ok",
-      "httpStatus": 200,
-      "error": null,
+      "status": "failed",
+      "httpStatus": null,
+      "error": "ECONNRESET",
       "hash": "47cea784cef70544429842ff9a573ee12bf55ecb5590409155b3ecfaadf09143",
       "blocks": 6,
       "chars": 362,
@@ -25,9 +25,9 @@
     },
     "read": {
       "lastChecked": "2026-11-30",
-      "status": "ok",
-      "httpStatus": 200,
-      "error": null,
+      "status": "failed",
+      "httpStatus": null,
+      "error": "ECONNRESET",
       "hash": "e55c4418a2ffda02612cace2522b029c1c21bfeb7443d4bb72f544f3f213d3e1",
       "blocks": 2035,
       "chars": 155653,
@@ -36,9 +36,9 @@
     },
     "router": {
       "lastChecked": "2026-11-30",
-      "status": "ok",
-      "httpStatus": 200,
-      "error": null,
+      "status": "failed",
+      "httpStatus": null,
+      "error": "ECONNRESET",
       "hash": "e9a0a3b7d70916a7b67039e1de831f6a03aa8725780363bf5d0df6236971c930",
       "blocks": 16,
       "chars": 197,
@@ -120,10 +120,27 @@
       "removed": 0,
       "modified": 0,
       "pushed": false
+    },
+    {
+      "runIndex": 7,
+      "date": "2026-11-30",
+      "at": "2026-11-30T15:31:29.384Z",
+      "status": "failed",
+      "changedSites": [],
+      "failedSites": [
+        "gahaga",
+        "gahagahaga",
+        "read",
+        "router(软)"
+      ],
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "pushed": false
     }
   ],
-  "runCount": 6,
-  "failCount": 1,
+  "runCount": 7,
+  "failCount": 2,
   "goodIp": {
     "gahaga.eu.cc": "104.21.38.28",
     "gahagahaga.eu.cc": "104.21.45.108",
@@ -132,5 +149,5 @@
   },
   "pendingPush": false,
   "lastRun": "2026-11-30",
-  "updatedAt": "2026-11-30T07:50:36.360Z"
+  "updatedAt": "2026-11-30T15:31:29.384Z"
 }

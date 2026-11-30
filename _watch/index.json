@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-11-30T07:50:36.360Z",
+  "updatedAt": "2026-11-30T15:31:29.384Z",
   "generatedFor": "2026-11-30",
   "totals": {
     "records": 0,
     "added": 0,
     "removed": 0,
     "modified": 0,
-    "runs": 6
+    "runs": 7
   },
   "sites": [
     {
@@ -14,7 +14,7 @@
       "name": "个人主页",
       "url": "https://gahaga.eu.cc/",
       "mode": "document",
-      "status": "ok",
+      "status": "failed",
       "lastChecked": "2026-11-30",
       "lastChange": null,
       "blocks": 11,
@@ -25,7 +25,7 @@
       "name": "课程精读入口",
       "url": "https://gahagahaga.eu.cc/",
       "mode": "document",
-      "status": "ok",
+      "status": "failed",
       "lastChecked": "2026-11-30",
       "lastChange": null,
       "blocks": 6,
@@ -36,7 +36,7 @@
       "name": "每日英语阅读",
       "url": "https://read.gahaga.eu.cc/",
       "mode": "document",
-      "status": "ok",
+      "status": "failed",
       "lastChecked": "2026-11-30",
       "lastChange": null,
       "blocks": 2035,
@@ -47,7 +47,7 @@
       "name": "CPE 监控面板",
       "url": "https://router.gahaga.eu.cc/",
       "mode": "structure",
-      "status": "ok",
+      "status": "failed",
       "lastChecked": "2026-11-30",
       "lastChange": null,
       "blocks": 16,
