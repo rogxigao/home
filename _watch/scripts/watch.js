@@ -546,6 +546,7 @@ function frontMatter(date, counts, sites) {
     '',
     `# ${date} 站点变更`,
     '',
+    '',
   ].join('\n');
 }
 
