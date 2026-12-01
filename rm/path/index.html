@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f6">
+<title>学习路径 · 机械 / 电控 / 硬件</title>
+<meta name="description" content="Taurus 机械、电控、硬件三套由浅入深的学习路径：基础入门、核心知识、进阶理解、综合应用，含目标、重点、顺序与检查点。">
+<link rel="canonical" href="https://gahaga.eu.cc/rm/path/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6e66'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FAF9F6;--surface:#FFFFFF;--surface-2:#F4F1EA;--ink:#17181A;--ink-2:#4B4D52;--ink-3:#8B8C90;
+  --line:#E6E1D6;--line-2:#EFEBE2;--accent:#0F6E66;--accent-2:#0B524C;--accent-soft:#E2F0ED;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:Consolas,"SFMono-Regular",Menlo,monospace;--r:13px;--ease:cubic-bezier(.16,1,.3,1);
+}
+@media(prefers-color-scheme:dark){:root{--bg:#141416;--surface:#1C1D20;--surface-2:#232428;--ink:#EDEBE6;--ink-2:#B4B2AC;--ink-3:#82807B;--line:#2E2F33;--line-2:#25262A;--accent:#5EC8BA;--accent-2:#8ADCD1;--accent-soft:#1E3330;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.hd{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd-in{max-width:1120px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;flex:none}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 12px/1 var(--mono)}
+.brand b{display:block;font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.2}
+.brand small{display:block;font-size:11px;color:var(--ink-3);letter-spacing:.08em;margin-top:2px}
+.spacer{flex:1}
+.btn{height:34px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:9px;padding:0 12px;font-size:12px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.tabs{max-width:1120px;margin:0 auto;padding:0 22px 12px;display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:11px;padding:9px 14px;cursor:pointer;display:flex;align-items:center;gap:9px;font:13px var(--sans);transition:.16s}
+.tab .mk{width:26px;height:26px;border-radius:7px;background:var(--surface-2);color:var(--accent);display:grid;place-items:center;font:700 9px var(--mono)}
+.tab .pct{font:10px var(--mono);color:var(--ink-3)}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.on .mk{background:rgba(255,255,255,.14);color:#fff}
+.tab.on .pct{color:rgba(255,255,255,.6)}
+main{max-width:1120px;margin:0 auto;padding:8px 22px 80px}
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:8px 0 20px}
+.intro h2{font-family:var(--serif);font-size:23px;margin:0 0 6px;font-weight:600}
+.intro p{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.85}
+.intro .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font:11px var(--mono);color:var(--ink-3)}
+.progress{display:flex;align-items:center;gap:10px;margin:14px 0 2px}
+.pbar{flex:1;height:7px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .25s}
+.plabel{font:10.5px var(--mono);color:var(--ink-3);white-space:nowrap}
+.stage{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;position:relative;padding-bottom:20px}
+.stage:before{content:"";position:absolute;left:25px;top:44px;bottom:0;width:1px;background:var(--line)}
+.stage:last-child:before{display:none}
+.snum{width:52px;height:52px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font:600 13px var(--mono);color:var(--accent);position:relative;z-index:1}
+.stage.done .snum{background:var(--accent);border-color:var(--accent);color:#fff}
+.sbody{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 14px}
+.stage.done .sbody{border-color:var(--accent)}
+.shead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.shead h3{font-family:var(--serif);font-size:20px;margin:0;font-weight:600}
+.shead .dur{font:10px var(--mono);color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 8px}
+.goal{margin:4px 0 13px;color:var(--ink-2);font-size:13.5px;line-height:1.8}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.sbody h4{font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);margin:0 0 7px;font-weight:600}
+.sbody ul,.sbody ol{margin:0;padding-left:19px;font-size:12.8px;line-height:1.8;color:var(--ink-2)}
+.sbody li{margin:3px 0}
+.check{margin-top:14px;border-top:1px dashed var(--line);padding-top:11px}
+.check label{display:flex;gap:8px;align-items:flex-start;font-size:12.8px;line-height:1.7;color:var(--ink-2);padding:3px 0;cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--accent);flex:none}
+.check input:checked+span{color:var(--ink-3);text-decoration:line-through}
+.src{margin-top:13px;display:flex;gap:6px;flex-wrap:wrap}
+.src a{font-size:11.5px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--accent);background:var(--surface)}
+.src a:hover{border-color:var(--accent)}
+.cross{margin-top:26px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.cross h2{font-family:var(--serif);font-size:20px;margin:0 0 8px}
+.cross p{margin:0 0 8px;font-size:13px;color:var(--ink-2);line-height:1.85}
+.cross b{color:var(--ink)}
+footer.site{max-width:1120px;margin:0 auto;padding:18px 22px 60px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3)}
+@media(max-width:600px){.hd-in{padding:12px 15px}main{padding:6px 15px 60px}.tabs{padding:0 15px 10px}.stage{grid-template-columns:40px minmax(0,1fr);gap:10px}.snum{width:40px;height:40px;font-size:11px}.stage:before{left:19px;top:36px}.sbody{padding:14px 14px 12px}}
+@media print{.hd{position:static}.tabs,.btn{display:none}.stage{break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-in">
+    <a class="brand" href="../"><span class="mark">RM</span><span><b>学习路径</b><small>机械 · 电控 · 硬件</small></span></a>
+    <span class="spacer"></span>
+    <button class="btn" onclick="window.print()">打印 / 存 PDF</button>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</header>
+
+<main>
+  <section class="intro" id="intro"></section>
+  <div id="stages"></div>
+  <section class="cross">
+    <h2>三条路径怎么交叉</h2>
+    <p><b>机械 × 电控：</b>电机/减速箱/编码器/线束/功率是共同接口。机械定电机安装与减速比，电控定驱动与功率限制；在“核心知识”阶段就可以一起做一台小车。</p>
+    <p><b>电控 × 硬件：</b>电源树、分电板、CAN、驱动、采样是共同接口。电控提接口/电流/通信需求，硬件落板；建议硬件先做分电板，再做一体板。</p>
+    <p><b>机械 × 硬件：</b>板卡尺寸、安装孔、连接器、散热、走线是共同接口。机械出安装位置与高度，硬件出板框/接口；在“综合应用”阶段必须一起评审。</p>
+    <p><b>三线汇合：</b>整车联调 → 检录自查 → 比赛排障 → 复盘传承。任何一条路径都不要跳过自己的“综合应用”阶段，否则联调时会把问题留给别人。</p>
+  </section>
+</main>
+
+<footer class="site">
+  学习路径 · 依据 Taurus 机械资料库、电控知识库、硬件知识库整理 · 勾选进度保存在本机浏览器<br>
+  生成于 <span id="gen"></span> · 建议按阶段顺序推进，不要跳阶段
+</footer>
+
+<script>
+const DB = {"generated":"2026-12-01","domains":{"mech":{"label":"机械","mark":"ME","sub":"结构 · 传动 · 工艺 · 规范","weeks":"约 15–19 周","intro":"适合零基础或刚进机械组：先建立“能看懂、能画、能加工、能按流程交付”的底线，再进入传动与轴系，最后做整机与兵种。不要一上来就画整机；先把一个连接件画到能加工。","stages":[{"title":"基础入门","dur":"3–4 周","goal":"能看懂图纸、能画一个可加工零件、知道队内怎么交图与审图。","content":["机械制图：三视图、剖视、尺寸标注、公差配合（H7/g6）、形位公差","SolidWorks 全流程：草图约束 → 零件 → 装配 → 工程图 → BOM","标准件：M3/M4/M5 底孔/沉头/热熔螺母、轴承 6/8/10 系列、卡簧/顶丝","材料：6061/7075、碳板/玻纤、PLA/PETG/TPU、亚克力","工艺边界：3D 打印、激光切割、CNC、车/铣/钻/攻丝","队内流程：命名 V1.0-Sn-姓名-日期、分零件、审图、发加工"],"order":["制图与公差","SolidWorks 建模/出图","标准件与材料","加工工艺边界","队内命名/分件/审图"],"check":["能独立画一个带螺纹/倒角/公差的可加工连接件","能说清 3D 打印、激光、CNC 各自适合什么、成本量级","能按命名规范交出一套零件图+装配图并通过一次组内审图","记住 M3 热熔螺母/沉头/轴承配合的常用尺寸"],"src":[["重生之我进入Taurus机械组","../mech/#T014"],["分零件须知","../mech/#T002"],["机械组常识文档","../mech/#T010"],["3D 打印教程","../mech/#C001"],["雕刻机软件教程","../mech/#C011"],["机械设计美学","../mech/#T011"]]},{"title":"核心知识","dur":"4–5 周","goal":"能设计简单机构，完成传动、电机、轴承的选型与基本校核。","content":["机构：四杆/五连杆/滑轨/剪叉/同步带张紧","传动：齿轮模数/齿数/中心距、同步带节距/带宽、链、丝杠、行星减速","电机：扭矩/转速/功率/惯量匹配/减速比；M3508、GM6020、关节电机","轴系：轴肩/卡簧/顶丝/过盈、两端固定 vs 一端游动、预紧","连接：螺栓预紧/防松/定位销/夹紧、铝型材/角码","工艺校核：壁厚/圆角/深腔/薄壁/公差/表面处理"],"order":["机构与自由度","传动类型与选型","电机与减速比","轴系/轴承","连接与紧固","工艺校核"],"check":["给定负载/速度，能算传动比、扭矩、转速并选出电机","能完成一根轴的轴承布置/定位/配合，说明为什么一端游动","能设计同步带或齿轮传动，给出中心距与张紧方式","能说清一个减速箱的装配顺序与调整环节"],"src":[["传动机构简述","../mech/#S010"],["行星减速箱研发日志","../mech/#S035"],["轮边减速器设计与优化","../mech/#S037"],["悬挂方案分析","../mech/#S016"],["M3508 电机使用说明","../mech/#S009"],["机械百科·传动/标准件","../RM机械百科检索.html"]]},{"title":"进阶理解","dur":"4–5 周","goal":"从“能转”到“转得稳、轻、准、可制造”。","content":["材料力学：应力/应变、弯曲/扭转、疲劳、应力集中","有限元：边界条件、网格、接触、结果判读、安全系数","轻量化：拓扑优化、镂空、筋、夹层、材料替换","公差链：尺寸链、配合、间隙、热膨胀、预紧","失效分析：断口、磨损、松动、疲劳、过载","DFM/DFA：CNC 刀具/圆角/深腔、钣金折弯、打印方向、装配可达性"],"order":["材料力学","有限元入门","轻量化/拓扑","公差链","失效分析","DFM/DFA"],"check":["能做简单静力分析，并判断网格/边界是否合理","能对一个零件做失效模式分析并给出改进","能在不牺牲刚度的前提下给出轻量化方案","能写一份 DFM 检查表，并估算加工成本量级"],"src":[["轻量化设计指南","../mech/#S038"],["拓扑优化镂空链轮","../mech/#S014"],["结构件设计流程经验","../mech/#S032"],["结构设计的思维逻辑","../mech/#S033"],["铨洲 CNC DFM 建议","../mech/#S039"],["机器人学导论（工具书）","../mech/#S019"]]},{"title":"综合应用","dur":"4–6 周","goal":"独立负责一个机构/兵种从需求到比赛，并能带新人复盘。","content":["需求分解：战术需求 → 指标（速度/越障/精度/重量/成本）","方案对比：构型/传动/材料/工艺的取舍矩阵","总体设计：布置、重心、干涉、线束、维护性","审图与加工：评审清单、公差/工艺、BOM/交期","装配调试：装配顺序、预紧、跑合、故障定位","规则与检录：尺寸/重量/装甲/测速/飞镖","复盘传承：设计文档、失效记录、版本管理"],"order":["需求/指标","方案对比","总体布置","详细设计","审图","加工","装配","调试","比赛","复盘"],"check":["主导一次完整审图，并闭环整改","按规则完成一次检录自查（尺寸/重量/装甲/测速/飞镖）","能在现场定位并解决至少 3 类机械故障（干涉/松动/卡滞/断件）","产出一份可复用的设计报告与 BOM"],"src":[["大符灯板固定与 V3.2 旋转支承","../mech/#D014"],["大符灯条宽度与主控板交付","../mech/#D015"],["大符结构与尺寸","../mech/#D001"],["往年大符总装（目录）","../mech/#A001"],["每周图纸评审会记录","../mech/#T012"],["制作规范机械硬条款","../mech/#T003"]]}]},"ec":{"label":"电控","mark":"EC","sub":"控制 · 嵌入式 · 功率 · 通信","weeks":"约 15–19 周","intro":"适合有 C 语言基础、但还没做过完整嵌入式项目的人。先保证“焊得对、接得对、能打印”，再上电机与闭环；不要跳过调试和 CAN 直接上整车。","stages":[{"title":"基础入门","dur":"3–4 周","goal":"安全用电、会焊会走线、能跑通 STM32 最小系统。","content":["安全与工具：万用表/示波器/电源/烙铁/热风枪；共地、电源域、防反接","焊接：通孔、0805、QFN/LQFP、XT30/杜邦/线束、冷压/热缩","走线：线径/颜色/屏蔽/双绞/固定/应力释放；线序与丝印","C 语言：指针、结构体、位操作、volatile、中断","STM32：时钟、GPIO、定时器、中断、串口；Keil/CubeMX","调试：串口打印、逻辑分析仪、示波器、断点"],"order":["安全/工具","焊接","走线","C 语言","最小系统","串口/调试"],"check":["能独立焊一块最小系统板并点亮 LED、打出串口","能按线序/丝印正确接电源、电机、传感器，不反接","能写定时器中断、PWM、ADC 采样程序","能用示波器看 PWM/串口波形并解释"],"src":[["第一周·工具/走线/焊线","../ec/#D005"],["电控组代码规范","../ec/#D002"],["第五周·MCU 底层原理","../ec/#D009"],["硬件·画板规范性","../hw/#H001"],["硬件·线序与丝印","../hw/#H002"]]},{"title":"核心知识","dur":"4–5 周","goal":"能驱动电机、读传感器、做闭环与总线通信。","content":["PWM/ADC/DMA/编码器","CAN/CAN FD：ID、帧、过滤器、负载率、错误帧","PID：位置/速度/串级/前馈/抗饱和","IMU：零偏、温漂、姿态解算（Mahony/Madgwick/EKF）","底盘功率：裁判系统、电机模型、功率预测、电流分配","RTOS：任务、优先级、队列、互斥、时间片","裁判系统与通信协议"],"order":["PWM/ADC","编码器","CAN","PID","IMU","底盘功率","RTOS"],"check":["能用一个电机做速度/位置闭环，并调好阶跃响应","能用 CAN 收发/解析，手算负载率","能读 IMU 并输出姿态角，解释零偏/温漂","能说清底盘功率限制链路并实现","能写多任务程序，知道优先级/阻塞/互斥"],"src":[["第二周·裁判系统","../ec/#D006"],["第三周·IMU 姿态解算","../ec/#D007"],["第四周·底盘功率","../ec/#D008"],["第七周·RTOS 内核","../ec/#D011"],["第九周·CAN 通信","../ec/#D012"]]},{"title":"进阶理解","dur":"4–5 周","goal":"能定位 HardFault、时序、通信、RTOS 问题，设计可靠系统。","content":["Cortex-M 启动、向量表、链接脚本、内存布局、栈","HardFault：LR/PC/栈帧/寄存器/反汇编定位","RTOS 内核：调度、优先级反转、死锁、临界区、内存","CAN 深入：位定时、采样点、终端电阻、错误帧、总线负载","可靠性：看门狗、复位原因、掉电检测、Flash、日志","EMC/ESD：屏蔽、滤波、接地、隔离、浪涌","软件架构：分层、驱动、状态机、接口"],"order":["启动/内存","HardFault","RTOS 内核","CAN 深入","可靠性/EMC","软件架构"],"check":["能根据 HardFault 现场定位到具体代码行","能解释优先级反转并给出互斥/优先级继承方案","能算 CAN 位定时/负载率，定位通信错误","能设计看门狗/复位/日志/OTA 方案","能画出软件分层与接口"],"src":[["第六周·MCU 调试","../ec/#D010"],["第七周·RTOS 内核","../ec/#D011"],["第九周·CAN 通信","../ec/#D012"],["电控组代码规范","../ec/#D002"],["控制理论实用指南","../ec/#D026"]]},{"title":"综合应用","dur":"4–6 周","goal":"独立负责整车电控，能跨机械/视觉/硬件联调，能比赛现场排障。","content":["整车电气架构、电源树、线束、保险、接地","执行器/传感器选型与接口","控制策略：底盘、云台、发射、供弹、裁判系统","联调：机械/视觉/硬件接口，时序/延迟/丢包","排障：不上电、不通信、复位、电机不转、功率异常","测试/版本/交接：测试报告、参数表、固件版本"],"order":["架构/电源树","选型/接口","控制策略","整车联调","比赛排障","复盘/交接"],"check":["能画整车电源树/通信拓扑，并算电流/线径","能带队完成整车联调，处理至少 3 类跨系统问题","能在 10 分钟内定位常见现场故障","能写测试报告/参数表/交接文档"],"src":[["调试日志","../ec/#D023"],["电机测试文档","../ec/#D024"],["周会回放","../ec/#D013"],["硬件·超电","../hw/#H187"],["硬件·一体板","../hw/#H188"],["硬件·分电板/分 CAN 板","../hw/#H190"]]}]},"hw":{"label":"硬件","mark":"HW","sub":"电路 · 器件 · PCB · 电源","weeks":"约 15–19 周","intro":"适合刚学完高中电学、想画板的人。先画一块能用的 2 层板，再碰电源与驱动；不要一上来就画一体板。每块板都要按 Checklist 上电。","stages":[{"title":"基础入门","dur":"3–4 周","goal":"看懂原理图/PCB，能画简单板并完成焊接调试。","content":["电路基础：欧姆/基尔霍夫、RC、二极管、三极管、MOS、运放","原理图：符号、网络、电源/地、去耦","PCB：封装、布局、布线、过孔、丝印、DRC","画板规范：命名、线序、丝印、Checklist","焊接：QFN/LQFP/0402、热风、助焊、万用表、示波器","Datasheet：绝对最大、电气特性、引脚、典型应用"],"order":["电路基础","原理图","封装/PCB","画板规范","焊接/调试"],"check":["能画一块 2 层转接/分电板并打样","能按 Checklist 完成上电前检查","能焊 QFN/LQFP 并排查虚焊/短路","能读 datasheet 找引脚/参数/典型电路"],"src":[["画板规范性","../hw/#H001"],["线序与丝印","../hw/#H002"],["Checklist","../hw/#H003"],["命名规范","../hw/#H004"],["指导手册","../hw/#H185"],["数字电路","../hw/#H125"]]},{"title":"核心知识","dur":"4–5 周","goal":"能设计电源、驱动、采样与通信接口。","content":["LDO/DCDC/Buck-boost/电荷泵；电源树/功耗/温升","保护：TVS、防反接、缓启动、保险、过压/过流","栅极驱动：驱动电阻、自举、死区、振铃、米勒","采样：高侧/低侧、开尔文、分流电阻、运放、ADC","运放/滤波：CMRR、GBW、压摆率、有源低通","通信：CAN/UART/I2C/SPI、隔离、终端电阻","PCB：地平面、回流、去耦、层叠"],"order":["电源","保护/缓启动","栅极驱动","采样","运放/滤波","通信","PCB 布局"],"check":["能设计 24V→5V/3.3V 电源树并算功耗/温升","能选 MOS/驱动电阻并解释振铃/损耗","能设计电流采样并做校准","能画 CAN/串口隔离与终端电阻","能解释地平面/回流路径"],"src":[["Digital power","../hw/#H005"],["Buck-boost","../hw/#H007"],["数据采集","../hw/#H021"],["电源部分","../hw/#H026"],["通信","../hw/#H132"],["陈利坤严选","../hw/#H168"]]},{"title":"进阶理解","dur":"4–5 周","goal":"能设计高可靠电源/WPT/一体板，做 SI/PI、热与 EMC。","content":["环路补偿：Type II/III、穿越频率、相位裕度","WPT/LCC：谐振、补偿、耦合、效率、异物检测","超电：均压、充电、保护、功率缓冲","层叠/阻抗：4/6 层、差分/单端、参考平面","SI/PI：反射、串扰、地弹、去耦网络","热/EMC/ESD：散热、屏蔽、滤波、接地","DFM/DFT/降额"],"order":["环路补偿","WPT/LCC","超电","层叠/阻抗","SI/PI/热","EMC/DFM"],"check":["能设计并稳定一个 Buck 环路（相位裕度 >45°）","能解释 LCC 谐振/补偿与耦合变化","能做 4 层板层叠/阻抗设计","能定位 EMC/热问题并给出整改","能写 DFM/降额检查表"],"src":[["WPT","../hw/#H036"],["无线充电补偿网络","../hw/#H180"],["无线充电接收端测试报告","../hw/#H061"],["超电","../hw/#H187"],["层叠","../hw/#H029"],["环路控制 2","../hw/#H176"]]},{"title":"综合应用","dur":"4–6 周","goal":"独立负责一块板从需求到比赛/小批量，能排查现场硬件故障。","content":["需求/接口/电源/尺寸/成本","方案/选型/BOM/替代料","原理图/PCB/评审/DRC/DFM","打样/焊接/上电/调试/测试","故障：电源、通信、驱动、采样、EMC","版本/测试报告/交接"],"order":["需求","方案/选型","原理图","PCB","评审","打样","调试","测试","复盘"],"check":["主导一次硬件评审并闭环","按 Checklist 完成上电前检查，一次上电成功","能定位电源/通信/驱动/采样故障","产出测试报告/BOM/交接文档","能控制成本与交期"],"src":[["超电","../hw/#H187"],["一体板","../hw/#H188"],["分电板/分 CAN 板","../hw/#H190"],["测试报告","../hw/#H033"],["陈利坤严选","../hw/#H168"],["指导手册","../hw/#H185"]]}]}}};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const STORE = "rm-path-v1";
+let done = {};
+try{done = JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){done={}}
+let cur = (location.hash||"#mech").slice(1);
+if(!DB.domains[cur]) cur = "mech";
+
+function save(){try{localStorage.setItem(STORE,JSON.stringify(done))}catch(e){}}
+function checked(k){return !!done[k]}
+function pct(k){
+  const d = DB.domains[k];
+  const total = d.stages.reduce((n,s)=>n+s.check.length,0);
+  const got = d.stages.reduce((n,s,i)=>n+s.check.filter((_,j)=>checked(k+"-"+i+"-"+j)).length,0);
+  return {total,got,p: total?Math.round(got/total*100):0};
+}
+function renderTabs(){
+  $("#tabs").innerHTML = Object.entries(DB.domains).map(([k,d])=>{
+    const p=pct(k);
+    return `<button class="tab ${k===cur?"on":""}" data-k="${k}"><span class="mk">${d.mark}</span><span>${d.label}</span><span class="pct">${p.p}%</span></button>`;
+  }).join("");
+}
+function render(){
+  const d=DB.domains[cur], p=pct(cur);
+  $("#intro").innerHTML = `<h2>${esc(d.label)} · 四阶段学习路径</h2><p>${esc(d.intro)}</p>
+    <div class="meta"><span>建议周期：${esc(d.weeks)}</span><span>检查点：${p.got}/${p.total}</span><span>完成度：${p.p}%</span></div>
+    <div class="progress"><div class="pbar"><i style="width:${p.p}%"></i></div><span class="plabel">${p.p}%</span></div>`;
+  $("#stages").innerHTML = d.stages.map((s,i)=>{
+    const all = s.check.every((_,j)=>checked(cur+"-"+i+"-"+j));
+    return `<article class="stage ${all?"done":""}" data-i="${i}">
+      <div class="snum">${String(i+1).padStart(2,"0")}</div>
+      <div class="sbody">
+        <div class="shead"><h3>${esc(s.title)}</h3><span class="dur">${esc(s.dur)}</span></div>
+        <p class="goal"><b>阶段目标：</b>${esc(s.goal)}</p>
+        <div class="cols">
+          <div><h4>重点内容</h4><ul>${s.content.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div><h4>建议学习顺序</h4><ol>${s.order.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+        </div>
+        <div class="check"><h4>进入下一阶段前应掌握</h4>
+          ${s.check.map((x,j)=>`<label><input type="checkbox" data-k="${cur}-${i}-${j}" ${checked(cur+"-"+i+"-"+j)?"checked":""}><span>${esc(x)}</span></label>`).join("")}
+        </div>
+        <div class="src"><h4 style="width:100%;margin-bottom:2px">对应资料</h4>${s.src.map(([t,u])=>`<a href="${u}">${esc(t)} →</a>`).join("")}</div>
+      </div>
+    </article>`;
+  }).join("");
+  renderTabs();
+}
+$("#tabs").addEventListener("click",e=>{
+  const b=e.target.closest(".tab");if(!b)return;
+  cur=b.dataset.k;history.replaceState(null,"","#"+cur);render();window.scrollTo({top:0,behavior:"smooth"});
+});
+document.addEventListener("change",e=>{
+  const c=e.target.closest('input[type="checkbox"]');if(!c)return;
+  done[c.dataset.k]=c.checked;save();
+  const st=c.closest(".stage");
+  const boxes=[...st.querySelectorAll('input[type="checkbox"]')];
+  st.classList.toggle("done",boxes.every(x=>x.checked));
+  const d=DB.domains[cur],p=pct(cur);
+  const bar=$(".pbar i");if(bar)bar.style.width=p.p+"%";
+  const lab=$(".plabel");if(lab)lab.textContent=p.p+"%";
+  const meta=$("#intro .meta");if(meta)meta.innerHTML=`<span>建议周期：${esc(d.weeks)}</span><span>检查点：${p.got}/${p.total}</span><span>完成度：${p.p}%</span>`;
+  renderTabs();
+});
+$("#gen").textContent=DB.generated;
+render();
+</script>
+</body>
+</html>
