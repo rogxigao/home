@@ -253,9 +253,9 @@ td.du{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
       <div class="stat"><b id="s4">8</b><span>额外入口</span></div>
     </div>
     <div class="crit">
-      <b>关键路径</b>
+      <b>最长路径</b>
       <code>U01 → U02 → U04 → U05 → U06 → U07 → U09 → U13 → U14</code>
-      <span>其余单元可并行插入；每个单元做完练习验收再进下一步。</span>
+      <span>约 104h。并行支线 U01 → U03 → U10 → U12 必须在 U13 前收尾；其余单元可插空。</span>
     </div>
   </header>
 
@@ -266,7 +266,7 @@ td.du{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
       <p>按「表达 → 机构 → 传动 → 强度 → 系统」排布。点任一单元跳到详情；已完成会变绿。</p>
     </div>
     <div class="map" id="map"></div>
-    <p class="critline"><b>怎么读：</b>同一列可并行，跨列必须按箭头方向。U03 可在 U04 之后插空；U08 只依赖 U04，可在 U05-U07 之间并行；U10 需要 U03 与 U06 都完成；U13 要等 U09 与 U12。</p>
+    <p class="critline"><b>怎么读：</b>同一列可并行，跨列按箭头方向。U03 只需 U01，可在 U02 之后任意插空；U08 只需 U04，可与 U05-U07 并行；U10 要 U03 与 U06 都完成；U13 要等 U09 与 U12。</p>
   </section>
 
   <section id="sec-plan">
@@ -306,7 +306,7 @@ td.du{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
   <footer class="foot">
     <p><b>依据资料：</b>《机械设计手册》第六版五卷（第 1-23 篇）、S032 结构件设计流程、S035 行星减速箱研发日志、S038 轻量化设计指南、S039 铨洲 CNC DFM、S001/S002 串联腿开发日志、大符专题 D001-D015、G001/G002 规则手册。</p>
     <p><b>维护：</b>数据源 <code>知识库同步/mech_plan_data.py</code>，改完运行 <code>python build_mech_plan.py</code> 同时更新本页与 <code>机械学习方案.md</code>。学时按「阅读 + 练习」估算，不含加工等待。</p>
-    <p>生成时间：2026-12-01 12:52 · <a href="../../">返回书库</a> · <a href="../../../mech/">机械资料库</a></p>
+    <p>生成时间：2026-12-01 12:56 · <a href="../../">返回书库</a> · <a href="../../../mech/">机械资料库</a></p>
   </footer>
 </div>
 
