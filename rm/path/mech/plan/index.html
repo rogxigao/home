@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机械学习方案 · 14 单元 · 5 阶段</title>
+<meta name="description" content="基于机械设计手册、论文与图纸的机械学习方案：14 个主线单元、5 个阶段、154 学时，含阅读顺序、关键参数、设计方法、图纸标注、案例、难点与练习。">
+<style>
+:root{
+  --bg:#FAF9F6;--surface:#FFFFFF;--surface-2:#F4F1EA;--ink:#17181A;--ink-2:#4B4D52;--ink-3:#8B8C90;
+  --line:#E6E1D6;--line-2:#EFEBE2;--accent:#0F6E66;--accent-2:#0B524C;--accent-soft:#E2F0ED;
+  --warn:#8A5A1F;--warn-bg:#F6EBD8;--ok:#1E6B45;--ok-bg:#E3F2E9;--bad:#9B3B2E;--bad-bg:#F7E3E0;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC","Noto Serif CJK SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:Consolas,"SFMono-Regular",Menlo,monospace;--r:13px;--ease:cubic-bezier(.16,1,.3,1);
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#141416;--surface:#1C1D20;--surface-2:#232428;--ink:#EDEBE6;--ink-2:#B4B2AC;--ink-3:#82807B;
+  --line:#2E2F33;--line-2:#25262A;--accent:#5EC8BA;--accent-2:#8ADCD1;--accent-soft:#1E3330;
+  --warn:#E0B77A;--warn-bg:#3A2E1C;--ok:#8ADCB0;--ok-bg:#1B3328;--bad:#E59A8D;--bad-bg:#3B2320;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent)}
+button{font-family:inherit;color:inherit}
+::selection{background:#F6E7B8}
+
+/* 顶栏 */
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:9px 20px}
+.bar .mk{width:28px;height:28px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 9px var(--mono);flex:none}
+.bar b{font-family:var(--serif);font-size:14px;font-weight:600}
+.bar small{display:block;font:10px var(--mono);color:var(--ink-3);letter-spacing:.04em}
+.bar .sp{flex:1}
+.bar a.lnk,.bar button{font-size:12px;text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--ink-2)}
+.bar a.lnk:hover,.bar button:hover{border-color:var(--accent);color:var(--accent)}
+.pbar{height:3px;background:var(--line-2)}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s var(--ease)}
+
+/* 头部 */
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.hero{padding:46px 0 26px}
+.kicker{font:600 10.5px var(--sans);letter-spacing:.24em;color:var(--accent);margin:0 0 12px}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,4.4vw,44px);line-height:1.16;margin:0 0 12px;font-weight:600;letter-spacing:-.01em}
+.hero p.lede{max-width:64ch;color:var(--ink-2);font-size:14.5px;line-height:1.9;margin:0 0 22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:18px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.stat b{display:block;font-family:var(--serif);font-size:24px;line-height:1.1;font-weight:600}
+.stat span{display:block;font-size:11px;color:var(--ink-3);margin-top:3px;letter-spacing:.04em}
+.crit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--ink-3)}
+.crit b{color:var(--ink-2);font-weight:600}
+.crit code{font:11px var(--mono);background:var(--surface-2);border-radius:5px;padding:2px 6px;color:var(--accent-2)}
+
+/* 通用区块 */
+section{padding:30px 0;border-top:1px solid var(--line)}
+.shead{display:flex;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.shead h2{font-family:var(--serif);font-size:25px;margin:0;font-weight:600}
+.shead p{margin:0;font-size:12.5px;color:var(--ink-3);flex:1;min-width:220px}
+.shead .idx{font:10px var(--mono);color:var(--accent);letter-spacing:.16em;border:1px solid var(--accent-soft);background:var(--accent-soft);border-radius:999px;padding:3px 9px}
+
+/* 依赖图 */
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:980px){.map{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.map{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:11px 11px 13px;display:flex;flex-direction:column;gap:7px}
+.col .ch{display:flex;align-items:baseline;gap:7px;padding:0 2px 8px;border-bottom:1px solid var(--line-2);margin-bottom:2px}
+.col .ch b{font-family:var(--serif);font-size:14px}
+.col .ch span{font:9.5px var(--mono);color:var(--ink-3);letter-spacing:.1em}
+.col .ch em{font-style:normal;font-size:10.5px;color:var(--ink-3);margin-left:auto}
+.node{border:1px solid var(--line);border-radius:9px;padding:8px 9px;background:var(--bg);cursor:pointer;text-align:left;transition:.16s var(--ease);position:relative}
+.node:hover{border-color:var(--accent);transform:translateY(-1px)}
+.node .nid{font:700 9.5px var(--mono);color:var(--accent);letter-spacing:.06em}
+.node b{display:block;font-size:12.5px;font-weight:600;line-height:1.45;margin:1px 0 3px}
+.node small{display:block;font-size:10px;color:var(--ink-3)}
+.node.done{background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.node.done .nid{color:var(--ok)}
+.node .dep{position:absolute;top:7px;right:8px;font:9px var(--mono);color:var(--ink-3)}
+.critline{margin-top:10px;font-size:11.5px;color:var(--ink-3);line-height:1.8}
+.critline b{color:var(--ink-2)}
+
+/* 计划 */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{font-size:12px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink-2)}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(prefers-color-scheme:dark){.tab.on{color:#0E1A18}}
+.planNote{font-size:12px;color:var(--ink-3);margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line-2);vertical-align:top}
+th{font:600 10.5px var(--sans);letter-spacing:.12em;color:var(--ink-3);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td.w{font:11px var(--mono);color:var(--ink-3);white-space:nowrap}
+td.u{font-size:12px}
+td.u .uu{margin:0 0 4px;line-height:1.5}
+td.u .uu:last-child{margin-bottom:0}
+td.u b{font:700 9.5px var(--mono);color:var(--accent);margin-right:5px}
+td.u i{display:block;font-style:normal;font:9.5px var(--mono);color:var(--ink-3);margin-top:1px}
+td.dd{font-size:12px;color:var(--ink-2);line-height:1.7}
+td.dd .mod{display:inline-block;font:9px var(--mono);color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
+td.du{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.buf td{background:var(--surface-2);color:var(--ink-3)}
+
+/* 过滤 */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filter{display:flex;gap:5px;flex-wrap:wrap}
+.f{font-size:11.5px;border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:5px 9px;cursor:pointer;color:var(--ink-2)}
+.f.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.search{margin-left:auto;position:relative}
+.search input{height:32px;width:200px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 10px;font:12px var(--sans);outline:none}
+.search input:focus{border-color:var(--accent)}
+@media(max-width:600px){.search{width:100%;margin-left:0}.search input{width:100%}}
+
+/* 单元卡 */
+.unit{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;transition:border-color .18s}
+.unit.open{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.unit.done{border-color:color-mix(in srgb,var(--ok) 35%,var(--line))}
+.uhead{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:13px 15px;cursor:pointer}
+@media(max-width:700px){.uhead{grid-template-columns:auto 1fr auto;row-gap:6px}}
+.uid{width:44px;height:44px;border-radius:10px;background:var(--accent-soft);color:var(--accent-2);display:grid;place-items:center;font:700 10px var(--mono);flex:none}
+.unit.done .uid{background:var(--ok-bg);color:var(--ok)}
+.ut{min-width:0}
+.ut b{display:block;font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.3}
+.ut i{display:block;font-style:normal;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.umeta{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font:9.5px var(--mono);border:1px solid var(--line);border-radius:999px;padding:2px 7px;color:var(--ink-3);white-space:nowrap}
+.pill.st{background:var(--accent-soft);border-color:transparent;color:var(--accent-2)}
+.pill.lv{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 30%,var(--line))}
+.uchk{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-3);cursor:pointer;user-select:none}
+.uchk input{accent-color:var(--accent);width:15px;height:15px}
+.chev{width:16px;color:var(--ink-3);transition:transform .2s}
+.unit.open .chev{transform:rotate(180deg)}
+.ubody{display:none;padding:0 15px 16px;border-top:1px solid var(--line-2)}
+.unit.open .ubody{display:block;animation:fade .25s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.blk{background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:11px 13px}
+.blk.wide{grid-column:1/-1}
+.blk h5{margin:0 0 7px;font:600 10px var(--sans);letter-spacing:.16em;color:var(--ink-3);display:flex;align-items:center;gap:6px}
+.blk h5 em{font-style:normal;width:17px;height:17px;border-radius:5px;background:var(--accent-soft);color:var(--accent-2);display:grid;place-items:center;font:700 8.5px var(--mono)}
+.blk.goal{background:var(--accent-soft);border-color:transparent}
+.blk.goal p{margin:0;font-size:13.5px;line-height:1.85;color:var(--ink)}
+.blk.warn{background:var(--warn-bg);border-color:transparent}
+.blk.warn h5{color:var(--warn)}.blk.warn h5 em{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.blk.warn li{color:var(--ink-2)}
+.blk.task{background:var(--ok-bg);border-color:transparent}
+.blk.task h5{color:var(--ok)}.blk.task h5 em{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.blk ul,.blk ol{margin:0;padding-left:17px;font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+.blk li{margin:3px 0}
+.blk ol{list-style:decimal}
+.blk ol li::marker{color:var(--accent);font:600 11px var(--mono)}
+.read{list-style:none;padding:0;counter-reset:rd;margin:0}
+.read li{counter-increment:rd;padding-left:22px;position:relative;margin:0 0 7px;font-size:12.5px;line-height:1.7}
+.read li::before{content:counter(rd);position:absolute;left:0;top:1px;width:15px;height:15px;border-radius:4px;background:var(--surface-2);color:var(--ink-3);display:grid;place-items:center;font:700 8.5px var(--mono)}
+.read b{display:block;font-weight:600;color:var(--ink)}
+.read span{color:var(--ink-3);font-size:11.5px}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:11px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--ink-2)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 9px;font-size:12px;line-height:1.7}
+.kv dt{font:600 10.5px var(--mono);color:var(--accent-2);white-space:nowrap;padding-top:2px}
+.kv dd{margin:0;color:var(--ink-2)}
+.case b{display:block;font-size:12.5px;margin-bottom:3px}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.links a{font-size:11px;text-decoration:none;border-bottom:1px solid var(--accent-soft);color:var(--accent);padding-bottom:1px}
+.dep{font-size:11px;color:var(--ink-3);margin-top:8px}
+.dep b{color:var(--warn);font-weight:600}
+
+/* 额外入口 */
+.extra{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.x{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:13px 14px;transition:.18s}
+.x:hover{border-style:solid;border-color:var(--accent)}
+.x .xh{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}
+.x .xh span{font:700 9.5px var(--mono);color:var(--warn)}
+.x .xh b{font-family:var(--serif);font-size:15px}
+.x .src{font-size:11px;color:var(--ink-3);margin:0 0 7px;line-height:1.6}
+.x p{margin:0 0 6px;font-size:12px;line-height:1.75;color:var(--ink-2)}
+.x .meta{display:flex;gap:10px;font:10px var(--mono);color:var(--ink-3);border-top:1px solid var(--line-2);padding-top:7px;margin-top:8px;flex-wrap:wrap}
+
+/* 页脚 */
+.foot{padding:30px 0 60px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3);line-height:1.9}
+.foot b{color:var(--ink-2)}
+
+
+@media(max-width:640px){
+  .bar .in{gap:8px;padding:8px 12px}
+  .bar b{font-size:13px}
+  .bar small{display:none}
+  .bar #tp{display:none}
+  .bar a.lnk,.bar button{padding:5px 8px;font-size:11px;white-space:nowrap}
+  .hero{padding:28px 0 18px}
+  .stats{gap:7px}
+  .stat{padding:10px 11px}
+  .stat b{font-size:20px}
+  .uhead{grid-template-columns:auto 1fr;gap:9px;padding:12px}
+  .umeta{grid-column:1/-1;justify-content:flex-start}
+  .chev{display:none}
+  .grid{gap:9px}
+  .blk{padding:10px 11px}
+}
+
+
+@media(max-width:700px){
+  #sched{display:block;border:0;background:none;overflow:visible}
+  #sched thead{display:none}
+  #sched tbody{display:block}
+  #sched tbody tr{display:grid;grid-template-columns:1fr auto;gap:3px 10px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:8px}
+  #sched td{border:0;padding:0;display:block}
+  #sched td.w{grid-column:1;grid-row:1;font:10px var(--mono);color:var(--accent);letter-spacing:.08em}
+  #sched td.du{grid-column:2;grid-row:1;font:10px var(--mono);color:var(--ink-3);text-align:right}
+  #sched td.u{grid-column:1/-1;margin-top:2px}
+  #sched td.dd{grid-column:1/-1;font-size:11.5px;color:var(--ink-3);margin-top:4px}
+  #sched tr.buf{background:var(--surface-2)}
+}
+
+/* 打印 */
+@media print{
+  .bar,.toolbar,.tabs,.search,.chev,.uchk{display:none!important}
+  body{background:#fff;color:#000;font-size:10.5pt}
+  .hero{padding:0 0 10px}
+  section{break-inside:auto;border-top:1px solid #ccc;padding:14px 0}
+  .unit{break-inside:avoid;border-color:#bbb}
+  .ubody{display:block!important}
+  .blk{background:#fff!important;border:1px solid #ddd}
+  .map{grid-template-columns:repeat(5,1fr)}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="in">
+    <span class="mk">ME</span>
+    <span><b>机械学习方案</b><small>14 单元 · 5 阶段 · 154 学时</small></span>
+    <span class="sp"></span>
+    <span id="tp" style="font:11px var(--mono);color:var(--ink-3)">0 / 154 h</span>
+    <a class="lnk" href="../">← 教材</a>
+    <button id="print">打印 / 存 PDF</button>
+  </div>
+  <div class="pbar"><i id="pbar"></i></div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">TAURUS · MECHANICAL LEARNING PLAN</p>
+    <h1>机械学习方案</h1>
+    <p class="lede" id="lede"></p>
+    <div class="stats">
+      <div class="stat"><b id="s1">14</b><span>主线单元</span></div>
+      <div class="stat"><b id="s2">5</b><span>认知阶段</span></div>
+      <div class="stat"><b id="s3">154</b><span>主线学时</span></div>
+      <div class="stat"><b id="s4">8</b><span>额外入口</span></div>
+    </div>
+    <div class="crit">
+      <b>关键路径</b>
+      <code>U01 → U02 → U04 → U05 → U06 → U07 → U09 → U13 → U14</code>
+      <span>其余单元可并行插入；每个单元做完练习验收再进下一步。</span>
+    </div>
+  </header>
+
+  <section id="sec-map">
+    <div class="shead">
+      <span class="idx">01</span>
+      <h2>依赖关系</h2>
+      <p>按「表达 → 机构 → 传动 → 强度 → 系统」排布。点任一单元跳到详情；已完成会变绿。</p>
+    </div>
+    <div class="map" id="map"></div>
+    <p class="critline"><b>怎么读：</b>同一列可并行，跨列必须按箭头方向。U03 可在 U04 之后插空；U08 只依赖 U04，可在 U05-U07 之间并行；U10 需要 U03 与 U06 都完成；U13 要等 U09 与 U12。</p>
+  </section>
+
+  <section id="sec-plan">
+    <div class="shead">
+      <span class="idx">02</span>
+      <h2>学时安排</h2>
+      <p>三套节奏，按你每周能稳定投入的时间选一套；缓冲周用来补练习或做项目。</p>
+    </div>
+    <div class="tabs" id="plans"></div>
+    <p class="planNote" id="planNote"></p>
+    <div style="overflow:auto"><table id="sched"><thead><tr><th style="width:76px">周次</th><th style="width:250px">单元</th><th>本周任务</th><th style="width:64px">学时</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="sec-units">
+    <div class="shead">
+      <span class="idx">03</span>
+      <h2>主线单元</h2>
+      <p>每个单元含 9 个字段：目标、阅读顺序、概念、参数、方法、图纸标注、案例、难点、练习。</p>
+    </div>
+    <div class="toolbar">
+      <div class="filter" id="filter"></div>
+      <div class="search"><input id="q" type="search" placeholder="搜单元、概念、资料…" autocomplete="off"></div>
+    </div>
+    <div id="units"></div>
+    <p class="critline" id="empty" style="display:none">没有匹配的单元，换个关键词或筛选。</p>
+  </section>
+
+  <section id="sec-extra">
+    <div class="shead">
+      <span class="idx">04</span>
+      <h2>额外学习入口</h2>
+      <p>超出主线或难度偏高的内容。标注了适用条件、前置与预计投入，学有余力再进。</p>
+    </div>
+    <div class="extra" id="extra"></div>
+  </section>
+
+  <footer class="foot">
+    <p><b>依据资料：</b>《机械设计手册》第六版五卷（第 1-23 篇）、S032 结构件设计流程、S035 行星减速箱研发日志、S038 轻量化设计指南、S039 铨洲 CNC DFM、S001/S002 串联腿开发日志、大符专题 D001-D015、G001/G002 规则手册。</p>
+    <p><b>维护：</b>数据源 <code>知识库同步/mech_plan_data.py</code>，改完运行 <code>python build_mech_plan.py</code> 同时更新本页与 <code>机械学习方案.md</code>。学时按「阅读 + 练习」估算，不含加工等待。</p>
+    <p>生成时间：2026-12-01 12:52 · <a href="../../">返回书库</a> · <a href="../../../mech/">机械资料库</a></p>
+  </footer>
+</div>
+
+<script>
+const PLAN = {"version":"2026-12-01","title":"机械学习方案","subtitle":"从图纸表达到整机闭环：14 个单元、5 个阶段、154 学时","intro":"按「表达 → 机构 → 传动 → 强度 → 系统」五层拆分。每个单元给出目标、阅读顺序、核心概念、关键参数、设计方法、图纸标注、案例、难点与练习；单元之间有明确前置，做完验收再进入下一单元。","totalHours":154,"stages":[{"id":"S1","name":"表达","desc":"把想法变成可加工的图","color":"s1"},{"id":"S2","name":"机构","desc":"把图变成能动的结构","color":"s2"},{"id":"S3","name":"传动","desc":"把运动变成可用的力","color":"s3"},{"id":"S4","name":"强度","desc":"把可用变成可靠且轻","color":"s4"},{"id":"S5","name":"系统","desc":"把零件变成整机与项目","color":"s5"}],"units":[{"id":"U01","stage":"S1","module":"图纸与建模","title":"工程图表达与公差","sub":"图纸是制造合同，不是示意图","level":2,"hours":10,"prereq":[],"textbook":["m1-1"],"goal":"能独立画出一张可加工、可检验、无歧义的零件图；能给关键配合选公差并说明理由。","order":[{"t":"《机械设计手册》第1卷第2篇 第1章 机械制图","d":"§1-8 图样画法：视图、剖视、断面、简化画法；只求看懂与套用，不背标准号"},{"t":"同篇 第2章 极限与配合","d":"§1-4 公差带与配合；重点记基孔制常用配合：H7/h6、H7/g6、H7/k6、H7/p6"},{"t":"同篇 第3章 几何公差","d":"§1-5 形状/方向/位置公差；只标影响装配与功能的项目"},{"t":"同篇 第4章 表面结构","d":"Ra 0.8/1.6/3.2/6.3 的适用面；标注方法与取样长度"},{"t":"同篇 第6章 产品标注实例","d":"减速器输出轴、箱座、箱体、圆柱齿轮、齿轮轴五张实例逐张临摹"}],"concepts":["三视图与剖视的表达选择","设计基准与工艺基准","基孔制与配合代号","几何公差框格与基准体系","表面粗糙度与加工能力","未注公差等级"],"params":[{"k":"常用配合","v":"H7/h6 定位、H7/g6 滑动、H7/k6 过渡、H7/p6 过盈"},{"k":"表面粗糙度","v":"配合面 Ra1.6、一般加工面 Ra3.2、非配合面 Ra6.3"},{"k":"未注公差","v":"GB/T 1804-2000 M 级（铨洲 CNC 打样默认）"},{"k":"标注原则","v":"只标功能尺寸；同一基准；不出现封闭尺寸链"}],"method":["判断零件在装配中的角色：定位、导向、承载还是装饰","选基准：优先设计基准，其次工艺基准，全图统一","标关键尺寸与配合代号，非关键尺寸交给未注公差","只对影响装配的要素标几何公差（同轴、垂直、位置）","写技术要求：材料、热处理、表面处理、去毛刺、未注公差","自检：换个人按图能否唯一确定几何与装配关系"],"drawing":["关键配合标公差带代号而非具体偏差","几何公差基准要与尺寸基准一致","轴肩端面标跳动、键槽标对称度","技术要求写全材料状态与表面处理"],"case":{"title":"手册第6章 减速器输出轴标注实例","points":["轴颈配合与轴承位公差","键槽对称度与长度","轴肩端面跳动控制轴向定位","齿轮轴一体件的标注取舍"]},"hard":["基准不统一导致尺寸链打架","公差越标越严，成本翻倍却无收益"],"tasks":["临摹减速器输出轴，再重标一根自制轮轴：2 个轴承位 + 1 个键槽 + 1 个螺纹端。","验收：同伴只看图能说出装配顺序；全图无封闭尺寸链；关键配合均有公差代号与粗糙度。"]},{"id":"U02","stage":"S1","module":"图纸与建模","title":"SolidWorks 全流程与 BOM","sub":"从骨架到出图，改一处全链更新","level":2,"hours":12,"prereq":["U01"],"textbook":["m1-2"],"goal":"走通「骨架 → 分件 → 装配 → 工程图 → BOM」，能控制父子关系，避免改一个件崩一套图。","order":[{"t":"T002《分零件须知》","d":"队内谁建、怎么交、怎么改；先看交付格式与命名"},{"t":"T012《每周图纸评审会记录》","d":"看返工点集中在哪：干涉、漏标、版本混乱"},{"t":"C001/C002《3D 打印机教程》","d":"模型导出、摆盘、支撑；知道哪些特征打印不出来"},{"t":"C005《信息检索及提问的艺术》","d":"查标准件与厂商模型的方法"},{"t":"C011《雕刻机软件教程》","d":"二维切割件的排版与刀具补偿"}],"concepts":["草图全约束","特征顺序与父子关系","自顶向下与骨架零件","装配约束与过约束","配置与系列零件","模型属性与 BOM 联动"],"params":[{"k":"单位与模板","v":"MMGS；模板内置材料、表面处理、数量属性"},{"k":"导出格式","v":"STEP AP214 交加工；STL 精度 0.05mm 交打印"},{"k":"打印补偿","v":"孔径补偿 0.15-0.2mm；最小壁厚 1.2mm"},{"k":"版本命名","v":"V1.0 → V1.1；不覆盖旧版，改一次进一位"}],"method":["建模板：单位、图层、属性、工程图图框一次配好","用布局草图/骨架定接口：孔位、轴心、安装面","分件建模：先主承力件，再附件，最后标准件","装配：先定位（面/轴）后同轴，避免过约束","出工程图：投影、剖视、明细表，属性自动带 BOM","命名归档：编号_名称_版本，旧版留在 archive"],"drawing":["工程图与模型同名同版本","爆炸图序号与 BOM 一一对应","模型属性填全材料/后处理/数量","装配图标注接口尺寸与安装基准"],"case":{"title":"T002 分零件须知 + T012 审图记录","points":["分件边界按加工与装配划分，不按建模方便","交付必须含 STEP + 工程图 + BOM","审图返工最多的是干涉与漏标","版本混乱会让加工拿错图"]},"hard":["自顶向下的修改传染","装配过约束导致运动件卡死"],"tasks":["用骨架做一个二级减速箱：箱体、端盖、轴承座、输出轴，出装配图与 BOM。","验收：改骨架一处，两件同步更新且工程图不报错；BOM 数量与装配一致。"]},{"id":"U03","stage":"S1","module":"图纸与建模","title":"材料与工艺边界","sub":"先知道做不出来什么，再决定画什么","level":2,"hours":8,"prereq":["U01"],"textbook":["m1-3"],"goal":"能为一个零件选材料与工艺，并写清牌号状态、热处理与表面处理；知道 CNC、打印、激光各自的边界。","order":[{"t":"《机械设计手册》第1卷第3篇 第1章 黑色金属材料","d":"只看 45#、40Cr、304/316、轴承钢的牌号与状态"},{"t":"同篇 第2章 有色金属材料","d":"6061、7075、7075-T6 的力学性能与切削性"},{"t":"同篇 第3章 非金属材料","d":"POM、尼龙、PC、碳纤维板、玻纤板；各向异性"},{"t":"S039《铨洲智造设计建议_CNC加工DFM》","d":"尺寸范围、孔径、深径比、螺纹底孔与攻深"},{"t":"C003《3D 打印食谱 V4.3》","d":"层高、壁厚、填充、收缩补偿；按材料查表"}],"concepts":["比强度与比刚度","牌号与状态（T6/调质）","切削性与焊接性","各向异性（打印/复材）","热处理与表面处理","工艺成本与交期"],"params":[{"k":"6061-T6","v":"屈服约 240MPa，切削性好，阳极氧化，最常用"},{"k":"7075-T6","v":"屈服约 500MPa，切削性好但耐蚀差、不能焊"},{"k":"45# 调质","v":"屈服约 355MPa，适合轴类，需热处理"},{"k":"铨洲 CNC","v":"10×10×1 至 650×440×30mm；孔 ≥Φ1.2；深径比 <5；板厚 1-30mm"},{"k":"螺纹","v":"M3 底孔 Φ2.5，攻深 ≤15mm；盲孔留 1 倍径公差"}],"method":["列工况：载荷、冲击、温度、介质、是否绝缘","定候选：3 种材料，覆盖低成本/高强度/易加工","打分：比强度、可加工性、成本、交期、外观","定工艺：CNC / 打印 / 激光切 / 型材 / 钣金","写清状态与后处理：6061-T6、阳极氧化、去毛刺"],"drawing":["材料写牌号+状态，不写「铝」","表面处理写膜厚与颜色","热处理写硬度范围","标注加工面与不加工面"],"case":{"title":"S039 铨洲 DFM 限制","points":["孔太小、太深直接加价或做不出来","侧面高度 >200mm 只能加工圆孔","3D 模型按底孔画，平台自动识别螺纹","未注公差按 GB/T 1804-M 检验"]},"hard":["同牌号不同状态性能差一倍","打印件层间强度远低于面内"],"tasks":["为髋关节主承力件做一张「材料-工艺卡」：3 个候选、5 项打分、1 个结论。","验收：给出成本/交期/强度对比，并解释为什么不用 7075。"]},{"id":"U04","stage":"S2","module":"机构与连接","title":"机构分析与自由度","sub":"先数清楚，再画三维","level":3,"hours":10,"prereq":["U02"],"textbook":["m2-1"],"goal":"能把三维装配简化成机构简图，算自由度，判断过约束、虚约束与死点，并据此定驱动数量。","order":[{"t":"《机械设计手册》第1卷第4篇 第1章 机构分析的常用方法","d":"构件、运动副、自由度公式与简图符号"},{"t":"同篇 第2章 基本机构的设计","d":"四杆、曲柄滑块、导杆、凸轮；只看结构与条件"},{"t":"同篇 第3章 组合机构的分析与设计","d":"串联/并联组合、过约束的识别"},{"t":"同卷第5篇 第2章 自由度分析","d":"支承件与连接件的自由度准则，避免重复约束"},{"t":"S001/S002《串联腿开发日志》","d":"髋膝布局、跳跃工况、链条与气弹簧的布置"},{"t":"S013《四足仿生机器人混联腿构型设计》","d":"混联腿的自由度与工作空间对比"}],"concepts":["自由度 F=3n−2P_L−P_H","虚约束与局部自由度","四杆机构曲柄条件","传动角与死点","串联腿与并联腿","驱动数与自由度数匹配"],"params":[{"k":"五连杆","v":"平面 2 自由度，需 2 个电机；传动角建议 ≥40°"},{"k":"串联腿","v":"髋 1 + 膝 1，共 2 自由度，电机直接布置在关节"},{"k":"四杆曲柄条件","v":"最短杆 + 最长杆 ≤ 其余两杆之和，且最短杆为机架或连架杆"},{"k":"过约束","v":"同一方向重复约束会让装配应力上升、运动卡滞"}],"method":["画机构简图：只保留构件与运动副，标铰点","数活动构件 n、低副 P_L、高副 P_H","算 F，剔除局部自由度（滚子）与虚约束（对称布置）","判死点与最小传动角，定极限位置","按 F 配驱动数，检查是否欠驱动或过驱动"],"drawing":["简图铰点坐标与三维一致","标极限位置与总行程","标传动角或压力角","运动件做干涉检查并标包络"],"case":{"title":"S001 串联腿的髋膝布局","points":["髋关节承受落地冲击，需大扭矩低速","膝关节与链条/气弹簧共用空间","跳跃工况决定极限位置与缓冲行程","驱动数必须等于自由度数"]},"hard":["虚约束在三维里看不出来","把装配关系误当运动副"],"tasks":["画自己兵种底盘的机构简图，算 F，标 3 个极限位置与最小传动角。","验收：F 与实际驱动数一致；能逐条解释每个约束为什么存在。"]},{"id":"U05","stage":"S2","module":"机构与连接","title":"连接与紧固","sub":"70% 的现场故障从一颗螺栓开始","level":3,"hours":10,"prereq":["U04"],"textbook":["m2-1"],"goal":"能按受力选螺栓规格与布置，给出预紧力矩与防松方案，校核剪切/挤压/滑牙风险。","order":[{"t":"《机械设计手册》第2卷第6篇 第1章 螺纹及螺纹连接","d":"§1-3 螺栓组受力、§1-5 拧紧力矩与预紧力控制"},{"t":"同篇 第3章 销、键和花键连接","d":"传扭方式选择：键、销、胀套"},{"t":"同篇 第4章 过盈连接","d":"过盈量与配合选择，拆装可行性"},{"t":"同篇 第7章 粘接","d":"结构胶适用场景与表面处理"},{"t":"S032《结构件设计流程经验总结》","d":"髋关节 700N 冲击、280N·m 倾覆、6 孔受力分配"}],"concepts":["预紧力与拧紧力矩","螺栓组受力分配","倾覆力矩下的拉力","防松方式","剪切与挤压","过盈与键销传扭"],"params":[{"k":"M3 8.8 级","v":"干态预紧力矩约 2.0-2.5N·m；铝件按 0.8 折减"},{"k":"M4 8.8 级","v":"约 4-5N·m；M5 约 8-10N·m"},{"k":"旋合长度","v":"钢 ≥1.5d，铝 ≥2d；不足则改用镶套"},{"k":"安全系数","v":"静载 ≥1.5，冲击 ≥2.0"},{"k":"过盈配合","v":"H7/p6 常用；拆装需加热或压机"}],"method":["画受力：拉、剪、弯、倾覆分别标","定螺栓数量与布置：尽量对称、靠近受力中心","算单栓载荷：倾覆力矩按距离线性分配","选规格与等级，算预紧力矩","定防松：螺纹胶、弹垫、双螺母、钢丝保险","校核挤压与滑牙，铝件加镶套或加大旋合"],"drawing":["通孔与螺纹孔区分清楚","沉头/沉孔标角度与深度","技术要求写拧紧力矩与防松胶","螺栓穿入方向从内向外，留工具空间"],"case":{"title":"S032 髋关节螺栓组","points":["700N 轮端冲击经力臂放大为 280N·m 倾覆","6 个安装孔按距离分配拉力","6061 铝件螺纹易滑，需控制旋合长度","仿真结果显示孔边应力集中"]},"hard":["倾覆力矩下螺栓不是均分","铝件反复拆装后预紧力衰减"],"tasks":["复算髋关节 6 颗螺栓在 700N/280N·m 下的单栓载荷并选型，给出力矩与防松方案。","验收：单栓拉力计算有过程；给出滑牙风险与对策。"]},{"id":"U06","stage":"S2","module":"机构与连接","title":"轴系与轴承","sub":"定位链决定拆得开、转得稳","level":3,"hours":12,"prereq":["U05"],"textbook":["m2-3"],"goal":"能设计一根完整的轴：支承方案、轴承选型、定位链、配合与游隙、拆装顺序。","order":[{"t":"《机械设计手册》第2卷第7篇 第1章 轴、曲轴和软轴","d":"轴的结构设计、轴肩、圆角、临界转速"},{"t":"同篇 第2章 联轴器","d":"刚性/弹性联轴器；同轴度误差补偿"},{"t":"同卷第8篇 第1章 滑动轴承","d":"只看了衬套与自润滑场景"},{"t":"同篇 第2章 滚动轴承","d":"寿命计算、配合、游隙、预紧、密封"},{"t":"S035《行星减速箱研发日志》","d":"小轴承装在行星架与端盖上的改法"},{"t":"S037《轮边减速器设计与优化》","d":"2.0g 侧向工况下的轴系与行星架"}],"concepts":["一端固定一端游动","两端固定与预紧","轴肩定位与圆角","配合与游隙","L10 寿命","临界转速与跨距"],"params":[{"k":"轴承配合","v":"内圈 k6、外圈 H7；游动端外圈留 0.2-0.5mm 间隙"},{"k":"轴肩","v":"高度 0.1-0.15d；圆角 r < 轴承倒角 r_min"},{"k":"寿命","v":"L10=(C/P)^3×10^6 转；按工况取 3000-8000h"},{"k":"游隙","v":"C0 常规、C3 大游隙（温升高/过盈大）"},{"k":"临界转速","v":"工作转速 <0.75 倍一阶临界转速"}],"method":["画轴系受力与弯矩图，找最大弯矩截面","定支承方案：固定端承双向，游动端只承径向","选轴承：按 C/P 算寿命，按空间定尺寸","定配合与游隙：内圈过盈、外圈过渡","设计定位链：轴肩、套筒、端盖、卡簧，排出拆装顺序","校核临界转速与热膨胀"],"drawing":["轴承位标配合与粗糙度","轴肩端面标跳动","圆角与退刀槽标尺寸","键槽标对称度与长度"],"case":{"title":"S035 行星架轴承布置改动","points":["25 年开源把轴承装在行星架与端盖之间","改版后行星架刚度与装配顺序变化","小轴承承受行星轮径向力","端盖同时承担预紧与密封"]},"hard":["游隙与预紧对寿命的影响相反","热膨胀会让游动端顶死"],"tasks":["设计一根轮轴：双轴承支承 + 轮毂 + 减速器输出接口，出轴系装配图。","验收：能说清轴向定位链与拆装顺序；寿命计算有过程。"]},{"id":"U07","stage":"S3","module":"齿轮减速","title":"齿轮与行星减速","sub":"配齿三条件，一个都不能少","level":4,"hours":16,"prereq":["U06"],"textbook":["m2-2"],"goal":"能完成一级/两级行星减速的配齿、中心距计算、强度校核与回差分析。","order":[{"t":"《机械设计手册》第3卷第15篇 齿轮传动","d":"§1 齿形与几何、§3 强度计算、§5 精度与侧隙"},{"t":"同卷第4卷第17篇 减速器、变速器","d":"§1 设计一般资料与设计举例"},{"t":"S035《行星减速箱研发日志》","d":"NW 型基础公式、一级 a=16.45mm、两行星轮间距 28.4922mm"},{"t":"S036《行星齿轮传动设计》饶振纲","d":"配齿条件、变位、均载结构；查表用"},{"t":"S015《微型行星齿轮传动设计》","d":"小模数、塑料齿轮、少齿差"},{"t":"S037《轮边减速器设计与优化》","d":"载荷谱下的齿轮强度与行星架优化"}],"concepts":["模数、齿数、压力角、中心距","变位与齿顶高","NGW/NW 配齿","同心/装配/邻接三条件","重合度与滑动率","侧隙与回差","均载与浮动"],"params":[{"k":"S035 一级","v":"中心距 a=16.45mm；两行星轮间距 d=28.4922mm"},{"k":"26 国赛配齿","v":"0.6 模：太阳轮 15T、大行星轮 46T、小行星轮 14T、齿圈 75T"},{"k":"中心距","v":"外啮合 a=m(z1+z2)/2；内啮合 a=m(z4−z3)/2"},{"k":"NGW 配齿","v":"同心 z3=z1+2z2；装配 (z1+z3)/n 为整数；邻接 z2+2 < (z3−z1)sin(π/n)"},{"k":"NW 配齿","v":"两组模数 m1/m2，需按 S035 的公式表逐项配，不能套 NGW 公式"},{"k":"重合度","v":"直齿 εα≥1.2；斜齿更高但带来轴向力"},{"k":"效率","v":"单级 0.97-0.98；NW 略低于 NGW"},{"k":"回差","v":"精密级 ≤10 arcmin；来源为侧隙+轴承+扭转变形"}],"method":["定总传动比与级数：单级 i≤8，两级可到 40","配齿：先满足同心，再用装配条件筛，最后邻接校核","定模数与中心距，选变位避免根切","校核接触与弯曲强度（按载荷谱取当量载荷）","定精度等级、侧隙与润滑","分析回差来源，必要时加预紧或选配"],"drawing":["齿轮参数表写全 m/z/α/变位/精度","中心距标公差与偏心要求","齿侧间隙写取值范围","装配图标对位标记"],"case":{"title":"S035 NW 型减速箱","points":["一级中心距 16.45mm、两行星轮间距 28.4922mm","NW 用两组模数：m1 管太阳轮-大行星轮，m2 管小行星轮-齿圈","26 国赛配齿 0.6 模：15/46/14/75","按侧隙梯度递减做多套齿轮","小轴承布置改动影响行星架刚度"]},"hard":["三条件同时满足时齿数组合很少","回差是系统量，不是单一零件"],"tasks":["复算 S035 的 NW 配齿，并给出 3 组可行的替代齿数组合。","验收：逐条验证同心/装配/邻接；中心距与日志一致；说明取舍理由。"]},{"id":"U08","stage":"S3","module":"带链传动","title":"带、链传动与张紧","sub":"节距、包角、偶数节，三件事定生死","level":3,"hours":8,"prereq":["U04"],"textbook":["m2-2"],"goal":"能为一条轴选同步带或链传动，算节数与中心距，设计张紧，避免跳齿与多边形效应。","order":[{"t":"《机械设计手册》第3卷第14篇 带、链传动","d":"§1 带传动选型、§2 链传动、§3 张紧与布置"},{"t":"S001《2026 赛季串联腿开发日志》","d":"08B 链条、12.7mm 节距、101mm 初始中心距、19T/20T 之辨"},{"t":"S010《传动机构简述》","d":"各种传动形式的适用边界与效率对比"}],"concepts":["节距与齿数","包角与啮合齿数","中心距与节数","张紧方式","多边形效应","链条伸长与磨损"],"params":[{"k":"08B 链条","v":"节距 12.7mm，与自行车九速链通用"},{"k":"节数","v":"必须为偶数；19T/35 节不成立，20T/36 节对应 101.6mm"},{"k":"包角","v":"小轮包角 ≥120°，啮合齿数 ≥6"},{"k":"张紧量","v":"中心距可调 5-10mm，或加张紧轮"},{"k":"同步带","v":"GT2-2M/3M；按扭矩查带宽，别只看节距"}],"method":["定传动比与中心距初值（受结构限制）","选节距与齿数，保证小轮齿数 ≥17（链）","算节数并取偶数，反算实际中心距","定张紧方式与调节量","校核包角、跳齿、多边形效应"],"drawing":["标中心距及公差","标张紧行程与调节方向","标链轮齿数与链条型号节数","画护罩与断链保护"],"case":{"title":"S001 开源图纸的 19T/35 节错误","points":["自行车九速链分公母节，节数必为偶数","开源图纸 19T/35 节实际装不上","中石油版本改 20T/36 节，中心距 101.6mm","华农 04B 链条用久伸长，改用 08B"]},"hard":["中心距可调范围与张紧行程的平衡","多边形效应引起速度脉动"],"tasks":["为髋关节链传动选型并出张紧方案。","验收：节数为偶数、包角 ≥120°、留 5-10mm 张紧量、说明链条型号理由。"]},{"id":"U09","stage":"S3","module":"电机驱动","title":"电机选型与匹配","sub":"先算负载，再看曲线，最后才看型号","level":3,"hours":10,"prereq":["U07"],"textbook":["m2-3"],"goal":"能按负载扭矩/转速选电机与减速比，校核峰值、惯量与温升，给出电流限制。","order":[{"t":"《机械设计手册》第4卷第18篇 第1章 常用电机","d":"电机类型、特性曲线、功率与转矩关系"},{"t":"S009《M3508 无刷电机使用说明》","d":"Kt=0.02N·m/A、390rpm/V、260rpm/N·m、276N、120g"},{"t":"S017《智擎关节电机单页》","d":"关节电机的扭矩密度与内置减速器"},{"t":"S001《串联腿开发日志》","d":"氮气弹簧 300N/450N 助力，整车劈叉腿限重"},{"t":"S037《轮边减速器论文》","d":"峰值 21N·m 与 230N·m 两种电机的匹配对比"}],"concepts":["额定与峰值扭矩","扭矩常数与转速常数","减速比与效率","惯量匹配","温升与连续功率","电流限制与保护"],"params":[{"k":"M3508","v":"Kt=0.02N·m/A；390rpm/V；260rpm/N·m；额定动载 276N；120g"},{"k":"减速后","v":"T_out=T_motor×i×η；n_out=n_motor/i"},{"k":"惯量比","v":"负载折算惯量/电机惯量建议 <10，响应要求高时 <5"},{"k":"温升","v":"连续工况按额定扭矩，峰值只允许短时"},{"k":"爬坡","v":"F=mg(sinθ+μcosθ)+ma，按最大坡度与加速度取大值"}],"method":["算负载：重力分量、摩擦、加速惯性、冲击系数","定减速比：先满足速度，再满足扭矩","选电机：连续扭矩 ≤ 额定，峰值 ≤ 2-3 倍额定","校核惯量比与温升","定电流限制、过流保护与急停"],"drawing":["电机安装止口与孔位","输出轴配合与键槽","散热空间与风道","线束走向与接插件位置"],"case":{"title":"S001 氮气弹簧助力选型","points":["300N 初始力、行程 75 的型号","整车劈叉腿会超 800×800 限制","气弹簧只平衡重力，不承担冲击","电机仍需覆盖加速与姿态调整"]},"hard":["峰值扭矩的热约束","惯量匹配差导致抖动与过冲"],"tasks":["给 15kg 四级底盘选 4 台 M3508 的减速比，算 15° 爬坡能力与 0.5m/s² 加速扭矩。","验收：给出工作点在扭矩-转速曲线上的位置与电流限制。"]},{"id":"U10","stage":"S4","module":"强度与工艺","title":"材料力学与有限元","sub":"先会估，再会算，最后才信云图","level":4,"hours":14,"prereq":["U03","U06"],"textbook":["m3-1"],"goal":"能做静力分析并判断结果是否可信；能用手算校核 FEA，识别过约束与应力集中。","order":[{"t":"S032《结构件设计流程经验总结》","d":"五阶段：工况分析→结构设计→仿真→实验→优化；髋关节 700N/280N·m"},{"t":"《机械设计手册》第1卷第3篇 材料力学性能","d":"屈服、抗拉、疲劳极限、许用应力"},{"t":"S038《轻量化设计指南》","d":"减重与刚度的关系，避免「粗就是强」"},{"t":"《机械设计手册》第4卷第19篇 第3章 线性振动","d":"只读固有频率与共振的基本概念"}],"concepts":["应力/应变与胡克定律","弯曲正应力与剪应力","应力集中","疲劳与应力比","边界条件与圣维南原理","网格收敛"],"params":[{"k":"6061-T6","v":"屈服 240MPa；取安全系数 1.5-2 → 许用 120-160MPa"},{"k":"7075-T6","v":"屈服约 500MPa；许用 250-330MPa"},{"k":"网格","v":"关键区网格 ≤ 特征尺寸 1/3；做一次收敛对比"},{"k":"悬臂梁","v":"δ=FL³/(3EI)，σ=Mc/I；用于快速估算"},{"k":"冲击系数","v":"落地工况取 2-3 倍静载，或按能量法"}],"method":["定工况与载荷谱：静载、冲击、疲劳分别算","简化几何：去掉不影响力流的小孔、倒角、螺纹","定边界：约束真实接触面，避免过约束","网格收敛：粗/细两套结果差 <10% 才算稳","读结果：看力流路径与峰值位置，不只看最大值","实验验证：应变片或加载测试，回填修正模型"],"drawing":["关键过渡圆角标 R 与粗糙度","避免尖角与截面突变","标注加载面与约束面","重要焊缝标探伤要求"],"case":{"title":"S032 髋关节仿真","points":["700N 轮端冲击、280N·m 倾覆","6061 六个安装孔按力矩平衡分配","仿真找出孔边与根部应力集中","实验测试后才定最终壁厚"]},"hard":["过约束会让应力偏低，结果偏危险","峰值应力在奇异点，需按路径取值"],"tasks":["对一块承力板做静力分析，并与悬臂梁手算对比。","验收：两者误差 <30%；能解释差异来自约束、圆角还是载荷简化。"]},{"id":"U11","stage":"S4","module":"强度与工艺","title":"轻量化与拓扑","sub":"沿力流留材料，别沿直觉挖洞","level":4,"hours":10,"prereq":["U10"],"textbook":["m3-2"],"goal":"能把一个零件减重 20-30% 而刚度下降可控，并保证结果可加工。","order":[{"t":"S038《轻量化设计指南》","d":"减重设计与零件减重；板材减重样例"},{"t":"S014《基于拓扑优化的 FSC 镂空链轮设计》","d":"拓扑优化流程与镂空边界；原 PDF 为图片型，看对比图"},{"t":"S032《结构件设计流程》","d":"优化迭代阶段：仿真-实验-再设计"},{"t":"《机械设计手册》第1卷第5篇 结构设计准则","d":"§1-2 结构设计应满足的要求与基本条件"}],"concepts":["比刚度","力流与传力路径","拓扑/形状/尺寸优化","镂空与加筋","夹层与填充","可加工性约束"],"params":[{"k":"减重目标","v":"20-30%，刚度下降 ≤10%"},{"k":"保留体积分数","v":"拓扑优化取 30-40%，再工程化重构"},{"k":"最小壁厚","v":"CNC 铝件 ≥1.0mm；打印 ≥1.2mm"},{"k":"安全系数","v":"拓扑结果再乘 1.5-2，补偿简化误差"}],"method":["找非传力区：看弯矩图与力流，不听直觉","拓扑优化：定设计空间、载荷、约束、体积分数","工程化重构：圆角、最小壁厚、刀具可达","复算刚度与疲劳，确认减重没减寿命","打印/CNC 样件验证，再定版"],"drawing":["镂空区标圆角与最小壁厚","标打印方向与支撑去除","标关键配合面不参与减重","版本记录写清减重比例"],"case":{"title":"S038 板件减重 + S014 镂空链轮","points":["板材减重占比最高，优先做","镂空不能切断力流","链轮减重后要复核齿根与轮毂","减重不是越轻越好，要看刚度目标"]},"hard":["优化结果往往不可加工","减重后局部刚度不足引起振动"],"tasks":["把一个铝板件减重 25%，刚度下降 ≤10%。","验收：前后 FEA 对比、加工可行性说明、最小壁厚达标。"]},{"id":"U12","stage":"S4","module":"强度与工艺","title":"失效、公差链与 DFM","sub":"设计完成不等于能造出来","level":4,"hours":10,"prereq":["U01","U10"],"textbook":["m3-3"],"goal":"能做尺寸链计算、判断典型失效模式，并按 DFM 清单走查一张图。","order":[{"t":"S039《铨洲智造设计建议_CNC加工DFM》","d":"尺寸范围、孔、深径比、螺纹、装夹"},{"t":"《机械设计手册》第1卷第2篇 第2章 极限与配合","d":"配合与公差，用于尺寸链分配"},{"t":"同卷第1篇 第5章 零部件冷加工设计工艺性","d":"刀具可达、最小圆角、退刀槽"},{"t":"同篇 第8章 装配工艺性","d":"装配顺序、工具空间、防错"},{"t":"T012《每周图纸评审会记录》","d":"真实返工点：干涉、漏标、装不上"}],"concepts":["尺寸链与封闭环","极值法/概率法","疲劳断口与过载断口","磨损与松动","加工可达性","装配防错"],"params":[{"k":"尺寸链","v":"封闭环公差 = 各组成环公差之和（极值法）"},{"k":"CNC 限制","v":"孔 ≥Φ1.2；深径比 <5；内腔宽 ≥1.2mm；板厚 1-30mm"},{"k":"螺纹","v":"M3 底孔 2.5，攻深 ≤15mm；盲孔留 1 倍径"},{"k":"未注公差","v":"GB/T 1804-M；关键尺寸单独标"}],"method":["画尺寸链：找封闭环，判增减环","算极值公差，超差则改结构或提精度","分配公差：等公差或等精度，优先放宽非关键环","DFM 走查：刀具、装夹、基准、翻面","写失效模式表：部位、机理、预防"],"drawing":["避免封闭尺寸链","关键尺寸链标基准与公差","标加工夹持面与翻面","薄壁件标去应力与校形"],"case":{"title":"S039 平台限制 + T012 审图返工","points":["超尺寸范围直接无法报价","深孔与窄槽是加价主因","审图返工多为装配干涉与漏标","薄壁件装夹变形导致超差"]},"hard":["公差分配与成本的平衡","薄壁件加工变形"],"tasks":["对一套 3 件装配做尺寸链计算，并出一页 ≥12 项的 DFM 检查表。","验收：封闭环满足装配要求；检查表覆盖刀具、装夹、螺纹、表面处理。"]},{"id":"U13","stage":"S5","module":"系统与项目","title":"需求、方案与总体布置","sub":"先把指标写清楚，再动手画","level":3,"hours":8,"prereq":["U09","U12"],"textbook":["m4-1"],"goal":"能把战术需求拆成可测指标，做 2-3 个方案对比，写出一页设计任务书。","order":[{"t":"S033《结构设计的思维逻辑》","d":"从功能到结构的推演，避免「先画再想」"},{"t":"S032《结构件设计流程》","d":"工况分析先行，结构服务于工况"},{"t":"G002《机器人制作规范手册_RMU2027》","d":"尺寸、重量、装甲、安全条款"},{"t":"T003《制作规范手册_机械硬条款摘编》","d":"队内硬性约束，直接进任务书"},{"t":"D008《27 赛季 Taurus 场地改造指南》","d":"场地尺寸如何反向约束机构行程"}],"concepts":["指标树","需求→功能→结构映射","约束与假设","取舍矩阵","接口定义","重量与成本预算"],"params":[{"k":"重量预算","v":"按兵种分配，留 10-15% 余量"},{"k":"尺寸限制","v":"按 G002 初始尺寸与展开尺寸分别核算"},{"k":"成本","v":"CNC 按工时+材料；打印按克重"},{"k":"交期","v":"打样 5-7 天，批量 10-15 天，留 1 周返工"}],"method":["写任务书：目标、约束、验收标准、时间节点","功能分解：每个功能对应一个机构或模块","出 2-3 个方案，画总体布置草图","取舍矩阵：指标加权，打分，给结论","定接口：安装孔、轴心、电气走线、维护空间"],"drawing":["总体布置图标接口与基准","标重心位置与配平","标维护空间与拆装方向","标与规则相关的关键尺寸"],"case":{"title":"大符专题 D001-D015 的方案演进","points":["从结构尺寸到四轮审图","灯板固定方案改了三次","滑环带轮定位问题在审图中暴露","叶根五脚支撑是强度与装配的折中"]},"hard":["指标冲突：轻 vs 刚、快 vs 稳","接口一变，全链返工"],"tasks":["写一页设计任务书 + 2 个方案的取舍矩阵。","验收：指标可测；矩阵有权重、打分与结论；接口图能指导分件。"]},{"id":"U14","stage":"S5","module":"系统与项目","title":"项目闭环：审图到检录","sub":"图纸变实物，实物上赛场","level":5,"hours":16,"prereq":["U13"],"textbook":["m4-2","m4-3"],"goal":"能主持一次审图并闭环意见，跟进加工与装配，完成赛前检录自查与复盘。","order":[{"t":"D009《27 能量机关审图意见》","d":"审图意见怎么写才可执行"},{"t":"D012/D013/D014 第三、四、五次审图","d":"看问题如何逐轮收敛"},{"t":"T012《每周图纸评审会记录》","d":"队内审图流程与责任分工"},{"t":"G001《2026 比赛规则手册》","d":"尺寸、重量、装甲、测速、飞镖条款"},{"t":"T004《场地道具开发维护文档》","d":"场地交互件的公差与维护"},{"t":"T013《比赛物流与货拉拉实务》","d":"运输尺寸与装箱，反向约束设计"}],"concepts":["审图清单","DFM/DFA","装配顺序与预紧","检录自查","备件率","复盘归档"],"params":[{"k":"检录余量","v":"关键尺寸留 ≥5mm 余量"},{"k":"预紧","v":"关键螺栓按力矩表，装配后划线标记"},{"k":"备件","v":"易损件备 10-20%，关键件备 1 套"},{"k":"装箱","v":"按运输尺寸分箱，单箱 <50kg"}],"method":["审图：结构、工艺、装配、规则四条线逐条过","意见闭环：责任人、截止时间、验证方式","加工跟进：交期、质检、返修","装配：按顺序、按力矩、按润滑","上电前检查：短路、极性、干涉、紧固","检录自查 + 复盘归档"],"drawing":["版本号与变更记录","装配标记与对位线","检录关键尺寸单独列表","备件与易损件标注"],"case":{"title":"大符四轮审图的问题收敛","points":["灯板固定从争议到定案","滑环带轮定位问题在第三轮暴露","叶根五脚支撑解决强度与装配冲突","V3.2 旋转支承定版后主控板交付"]},"hard":["审图意见落地不到位","临期变更引发连锁返工"],"tasks":["主持一次审图，闭环 10 条意见并完成一次装配自检。","验收：每条意见有责任人/截止/验证；自检表覆盖规则条款。"]}],"extra":[{"id":"E1","title":"液压与气动","src":"《机械设计手册》第5卷第21-23篇","hours":40,"cond":"要做气动发射、夹爪、气路或液压缓冲时再进","pre":["U05","U06"],"gain":"能选气缸/电磁阀/气源处理件，算耗气量与推力；看懂液压基本回路。"},{"id":"E2","title":"机械振动与临界转速","src":"《机械设计手册》第4卷第19篇","hours":12,"cond":"云台/发射器出现共振、高速轴抖动时","pre":["U06","U10"],"gain":"能算一阶固有频率，做避振与配重，判断临界转速。"},{"id":"E3","title":"弹簧、悬挂与缓冲","src":"《机械设计手册》第3卷第12篇 + S016《悬挂方案分析》","hours":12,"cond":"做轮腿、悬挂、落地缓冲或储能机构时","pre":["U04","U10"],"gain":"能选压簧/碟簧/氮气弹簧，算刚度、预压与行程。"},{"id":"E4","title":"机架与箱体结构","src":"《机械设计手册》第4卷第20篇","hours":10,"cond":"做整机机架、大负载箱体、需焊接/型材时","pre":["U01","U10"],"gain":"能选型材与焊接结构，做机架刚度与稳定性校核。"},{"id":"E5","title":"机器人学导论：运动学与雅可比","src":"S019《机器人学导论》原书第 4 版","hours":24,"cond":"要做腿/臂的正逆解、工作空间分析时","pre":["U04","线性代数"],"gain":"能建 DH 表、写正逆解、用雅可比判奇异位形。"},{"id":"E6","title":"足式与混联腿论文","src":"S013 混联腿 + S006 MiniCheetah","hours":16,"cond":"确定做轮腿/足式，且已能算自由度与受力","pre":["E5"],"gain":"能对比腿构型的刚度、工作空间与驱动布置，选定构型。"},{"id":"E7","title":"拓扑优化进阶","src":"S014 + 变密度法/SIMP 资料","hours":20,"cond":"主线减重已做到 20%，还想再压重量","pre":["U11"],"gain":"能设设计空间、约束与体积分数，做可加工重构与验证。"},{"id":"E8","title":"发射系统专题","src":"S007/S008 鹅颈 + S011 摩擦轮 + S012 枪管限位","hours":16,"cond":"负责发射器/供弹，或要提升射准与连发稳定性","pre":["U08","U09"],"gain":"能设计摩擦轮间距与压缩量、拨盘转弯半径、枪管限位。"}],"plans":[{"id":"tight","name":"紧凑 13 周","perWeek":13,"teach":13,"buffer":0,"note":"假期冲刺；每周约 13h，13 周跑完主线，几乎没有返工余量。"},{"id":"normal","name":"标准 18 周","perWeek":11,"teach":15,"buffer":3,"note":"学期并行；15 周教学 + 3 周缓冲，每周约 11h。"},{"id":"relaxed","name":"宽松 26 周","perWeek":7,"teach":23,"buffer":3,"note":"课业重时用；23 周教学 + 3 周缓冲，每周约 7h。"}]};
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "mech-plan-done-v1";
+const done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+const saveDone = () => localStorage.setItem(KEY, JSON.stringify([...done]));
+const byId = Object.fromEntries(PLAN.units.map(u => [u.id, u]));
+const stageName = Object.fromEntries(PLAN.stages.map(s => [s.id, s.name]));
+const stars = n => "★".repeat(n) + "☆".repeat(5 - n);
+
+$("#lede").textContent = PLAN.intro;
+$("#s1").textContent = PLAN.units.length;
+$("#s2").textContent = PLAN.stages.length;
+$("#s3").textContent = PLAN.totalHours;
+$("#s4").textContent = PLAN.extra.length;
+
+/* ---------- 进度 ---------- */
+function progress(){
+  const h = [...done].reduce((n, id) => n + (byId[id] ? byId[id].hours : 0), 0);
+  $("#pbar").style.width = (h / PLAN.totalHours * 100).toFixed(1) + "%";
+  $("#tp").textContent = h + " / " + PLAN.totalHours + " h";
+}
+progress();
+
+/* ---------- 依赖图 ---------- */
+function renderMap(){
+  const box = $("#map");
+  box.innerHTML = PLAN.stages.map(st => {
+    const nodes = PLAN.units.filter(u => u.stage === st.id);
+    const h = nodes.reduce((n, u) => n + u.hours, 0);
+    return `<div class="col">
+      <div class="ch"><span>${st.id}</span><b>${esc(st.name)}</b><em>${nodes.length} 单元 · ${h}h</em></div>
+      ${nodes.map(u => `<button class="node ${done.has(u.id) ? "done" : ""}" data-go="${u.id}">
+        <span class="nid">${u.id}</span>${u.prereq.length ? `<span class="dep">← ${u.prereq.join(" ")}</span>` : ""}
+        <b>${esc(u.title)}</b>
+        <small>${stars(u.level)} · ${u.hours}h</small>
+      </button>`).join("")}
+    </div>`;
+  }).join("");
+  box.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+    const id = b.dataset.go;
+    const card = document.getElementById("u-" + id);
+    if (card){ card.classList.add("open"); card.scrollIntoView({behavior:"smooth", block:"start"}); }
+  });
+}
+
+/* ---------- 周计划 ---------- */
+let curPlan = PLAN.plans[1].id;
+function schedule(plan){
+  const weeks = [];
+  let i = 0, rem = PLAN.units[0].hours;
+  while (i < PLAN.units.length){
+    let cap = plan.perWeek, row = {items: [], h: 0}, ids = [];
+    while (i < PLAN.units.length){
+      const u = PLAN.units[i];
+      if (ids.length && !ids.includes(u.id) && ids.length >= 2) break;
+      if (ids.length && !ids.includes(u.id) && cap < 3) break;
+      const take = Math.min(rem, cap);
+      row.items.push({id: u.id, h: take});
+      if (!ids.includes(u.id)) ids.push(u.id);
+      row.h += take; cap -= take; rem -= take;
+      if (rem <= 0){ i++; if (i < PLAN.units.length) rem = PLAN.units[i].hours; }
+      if (cap <= 0.01) break;
+    }
+    weeks.push(row);
+  }
+  return weeks;
+}
+function renderPlan(){
+  $("#plans").innerHTML = PLAN.plans.map(p =>
+    `<button class="tab ${p.id === curPlan ? "on" : ""}" data-plan="${p.id}">${esc(p.name)} · ${p.perWeek}h/周</button>`).join("");
+  $("#plans").querySelectorAll("[data-plan]").forEach(b => b.onclick = () => { curPlan = b.dataset.plan; renderPlan(); });
+  const p = PLAN.plans.find(x => x.id === curPlan);
+  $("#planNote").textContent = p.note + " 同一周出现两个单元，表示前一个收尾、后一个启动。";
+  const rows = schedule(p);
+  let html = rows.map((r, i) => {
+    const ids = [...new Set(r.items.map(x => x.id))];
+    const units = ids.map(id => {
+      const u = byId[id];
+      const part = r.items.filter(x => x.id === id).reduce((n, x) => n + x.h, 0);
+      const hrs = part < u.hours ? `本周 ${part} / 共 ${u.hours}h` : `${u.hours}h`;
+      return `<div class="uu"><b>${id}</b>${esc(u.title)}<i>${hrs}</i></div>`;
+    }).join("");
+    const desc = ids.map(id => {
+      const u = byId[id];
+      const task = u.tasks[0].split("。")[0];
+      return `<span class="mod">${esc(u.module)}</span>${esc(task.length > 46 ? task.slice(0, 46) + "…" : task)}`;
+    }).join("<br>");
+    return `<tr><td class="w">第 ${i + 1} 周</td><td class="u">${units}</td><td class="dd">${desc}</td><td class="du">${r.h}h</td></tr>`;
+  }).join("");
+  for (let b = 1; b <= p.buffer; b++){
+    html += `<tr class="buf"><td class="w">缓冲 ${b}</td><td colspan="2">补练习 / 返工 / 项目周：把没过的验收补上，或提前做 U14 的审图</td><td class="du">—</td></tr>`;
+  }
+  $("#sched").querySelector("tbody").innerHTML = html;
+}
+
+/* ---------- 单元 ---------- */
+function block(icon, label, inner, cls){
+  return `<div class="blk ${cls || ""}"><h5><em>${icon}</em>${label}</h5>${inner}</div>`;
+}
+function unitHtml(u){
+  const tb = (u.textbook || []).map(t => `<a href="../#${t}">教材 ${t}</a>`).join("");
+  return `<article class="unit ${done.has(u.id) ? "done" : ""}" id="u-${u.id}" data-id="${u.id}" data-lv="${u.level}">
+    <div class="uhead" role="button" tabindex="0" aria-expanded="false">
+      <div class="uid">${u.id}</div>
+      <div class="ut"><b>${esc(u.title)}</b><i>${esc(u.sub)}</i></div>
+      <div class="umeta">
+        <span class="pill st">${esc(stageName[u.stage])} · ${esc(u.module)}</span>
+        <span class="pill lv">${stars(u.level)}</span>
+        <span class="pill">${u.hours}h</span>
+        <label class="uchk"><input type="checkbox" ${done.has(u.id) ? "checked" : ""} data-done="${u.id}">完成</label>
+      </div>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="ubody">
+      ${block("目", "学习目标", `<p>${esc(u.goal)}</p>`, "goal wide")}
+      <div class="grid">
+        ${block("读", "建议阅读顺序", `<ol class="read">${u.order.map(o => `<li><b>${esc(o.t)}</b><span>${esc(o.d)}</span></li>`).join("")}</ol>`, "wide")}
+        ${block("概", "核心概念", `<div class="tags">${u.concepts.map(c => `<span class="tag">${esc(c)}</span>`).join("")}</div>`)}
+        ${block("参", "关键参数", `<dl class="kv">${u.params.map(p => `<dt>${esc(p.k)}</dt><dd>${esc(p.v)}</dd>`).join("")}</dl>`)}
+        ${block("法", "设计方法", `<ol>${u.method.map(m => `<li>${esc(m)}</li>`).join("")}</ol>`)}
+        ${block("图", "图纸标注要点", `<ul>${u.drawing.map(d => `<li>${esc(d)}</li>`).join("")}</ul>`)}
+        ${block("例", "典型案例", `<div class="case"><b>${esc(u.case.title)}</b><ul>${u.case.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`)}
+        ${block("难", "重点难点", `<ul>${u.hard.map(h => `<li>${esc(h)}</li>`).join("")}</ul>`, "warn")}
+        ${block("练", "练习任务与验收", `<ol>${u.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ol>`, "task wide")}
+      </div>
+      <div class="links">${tb}</div>
+      <div class="dep">前置：${u.prereq.length ? "<b>" + u.prereq.join(" / ") + "</b>" : "无（可随时开始）"} · 阶段：${esc(stageName[u.stage])} · 难度：${stars(u.level)}</div>
+    </div>
+  </article>`;
+}
+
+let filter = "all", query = "";
+function renderUnits(){
+  const list = PLAN.units.filter(u => {
+    if (filter === "todo" && done.has(u.id)) return false;
+    if (filter === "basic" && u.level > 2) return false;
+    if (filter === "core" && u.level !== 3) return false;
+    if (filter === "adv" && u.level !== 4) return false;
+    if (filter === "sys" && u.level !== 5) return false;
+    if (query){
+      const hay = [u.id, u.title, u.sub, u.module, ...u.concepts, ...u.order.map(o => o.t), u.case.title].join(" ").toLowerCase();
+      if (!hay.includes(query)) return false;
+    }
+    return true;
+  });
+  $("#units").innerHTML = list.map(unitHtml).join("");
+  $("#empty").style.display = list.length ? "none" : "block";
+  $("#units").querySelectorAll(".uhead").forEach(h => {
+    const toggle = () => {
+      const art = h.parentElement;
+      art.classList.toggle("open");
+      h.setAttribute("aria-expanded", art.classList.contains("open"));
+      if (art.classList.contains("open")) history.replaceState(null, "", "#" + art.id);
+    };
+    h.addEventListener("click", e => { if (!e.target.closest(".uchk")) toggle(); });
+    h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); toggle(); } });
+  });
+  $("#units").querySelectorAll("[data-done]").forEach(cb => {
+    cb.addEventListener("change", () => {
+      const id = cb.dataset.done, art = document.getElementById("u-" + id);
+      if (cb.checked){ done.add(id); art.classList.add("done"); } else { done.delete(id); art.classList.remove("done"); }
+      saveDone(); progress(); renderMap();
+    });
+  });
+}
+
+/* 深链：首屏展开目标单元，否则展开第一单元 */
+requestAnimationFrame(() => {
+  const id = decodeURIComponent((location.hash || "").replace("#", ""));
+  const target = id && document.getElementById(id) ? document.getElementById(id) : document.getElementById("u-" + PLAN.units[0].id);
+  if (target){
+    target.classList.add("open");
+    const h = target.querySelector(".uhead");
+    if (h) h.setAttribute("aria-expanded", "true");
+    if (id) setTimeout(() => target.scrollIntoView({behavior:"smooth", block:"start"}), 80);
+  }
+});
+
+const FILTERS = [["all","全部"],["todo","未完成"],["basic","基础 ★☆"],["core","核心 ★★★"],["adv","进阶 ★★★★"],["sys","综合 ★★★★★"]];
+$("#filter").innerHTML = FILTERS.map(([k, n]) => `<button class="f ${k === "all" ? "on" : ""}" data-f="${k}">${n}</button>`).join("");
+$("#filter").querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+  filter = b.dataset.f;
+  $("#filter").querySelectorAll(".f").forEach(x => x.classList.toggle("on", x === b));
+  renderUnits();
+});
+$("#q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); renderUnits(); });
+$("#print").onclick = () => window.print();
+
+/* ---------- 额外入口 ---------- */
+$("#extra").innerHTML = PLAN.extra.map(x => `<div class="x">
+  <div class="xh"><span>${x.id}</span><b>${esc(x.title)}</b></div>
+  <p class="src">${esc(x.src)}</p>
+  <p><b style="font-size:11px;letter-spacing:.1em;color:var(--ink-3)">适用条件</b><br>${esc(x.cond)}</p>
+  <p><b style="font-size:11px;letter-spacing:.1em;color:var(--ink-3)">学完能做什么</b><br>${esc(x.gain)}</p>
+  <div class="meta"><span>预计 ${x.hours}h</span><span>前置 ${x.pre.join(" / ")}</span></div>
+</div>`).join("");
+
+renderMap(); renderPlan(); renderUnits();
+</script>
+</body>
+</html>
