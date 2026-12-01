@@ -68,6 +68,7 @@
     $("#crumb").textContent = `${ch.title} / 第 ${cur._li+1} 节`;
     $("#ltitle").textContent = cur.title;
     $("#lmeta").innerHTML = `<span>${esc(cur.dur||"")}</span><span>${esc(B.title)}</span><span>${isDone(cur.id)?"已完成":"未完成"}</span>`;
+    if($("#cgoal")) $("#cgoal").textContent = "本章目标：" + (ch.goal||"");
     $("#obj").innerHTML = `<b>本节目标</b><ul>${(cur.objectives||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
     $("#steps").innerHTML = cur.steps.map((s,i)=>`<button data-s="${i}" class="${i===step?"on":""} ${i<step?"done":""}"><span class="n">${i+1}</span>${esc(s.t)}</button>`).join("");
     renderStep();
