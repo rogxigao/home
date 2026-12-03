@@ -2,7 +2,7 @@
   "version": 2,
   "sites": {
     "gahaga": {
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-03",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
@@ -13,7 +13,7 @@
       "lastChange": "2026-12-01"
     },
     "gahagahaga": {
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-03",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
@@ -24,21 +24,21 @@
       "lastChange": null
     },
     "read": {
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-03",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
-      "hash": "db9e27be8fc96f30bd5c62613c1d1fe257c9e85a5970b71a631a1709c9120315",
-      "blocks": 2154,
-      "chars": 165372,
-      "snapshot": "snapshots/read/2026-12-02.json",
-      "lastChange": "2026-12-02"
+      "hash": "8fe2f867bc85bdd2d20bd533cf08f9ca9e2e361492ef25da642bcb138a058a1e",
+      "blocks": 2210,
+      "chars": 170220,
+      "snapshot": "snapshots/read/2026-12-03.json",
+      "lastChange": "2026-12-03"
     },
     "router": {
-      "lastChecked": "2026-12-02",
-      "status": "failed",
-      "httpStatus": null,
-      "error": "ECONNRESET",
+      "lastChecked": "2026-12-03",
+      "status": "ok",
+      "httpStatus": 200,
+      "error": null,
       "hash": "e9a0a3b7d70916a7b67039e1de831f6a03aa8725780363bf5d0df6236971c930",
       "blocks": 16,
       "chars": 197,
@@ -170,9 +170,23 @@
       "removed": 0,
       "modified": 0,
       "pushed": false
+    },
+    {
+      "runIndex": 10,
+      "date": "2026-12-03",
+      "at": "2026-12-03T15:30:25.638Z",
+      "status": "changed",
+      "changedSites": [
+        "read"
+      ],
+      "failedSites": [],
+      "added": 56,
+      "removed": 0,
+      "modified": 0,
+      "pushed": false
     }
   ],
-  "runCount": 9,
+  "runCount": 10,
   "failCount": 4,
   "goodIp": {
     "gahaga.eu.cc": "104.21.38.28",
@@ -181,6 +195,6 @@
     "router.gahaga.eu.cc": "104.21.38.28"
   },
   "pendingPush": false,
-  "lastRun": "2026-12-02",
-  "updatedAt": "2026-12-02T15:30:50.993Z"
+  "lastRun": "2026-12-03",
+  "updatedAt": "2026-12-03T15:30:25.638Z"
 }
