@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-11T15:30:39.652Z",
-  "generatedFor": "2026-12-11",
+  "updatedAt": "2026-12-12T15:30:37.329Z",
+  "generatedFor": "2026-12-12",
   "totals": {
-    "records": 10,
-    "added": 633,
-    "removed": 181,
+    "records": 11,
+    "added": 690,
+    "removed": 247,
     "modified": 0,
-    "runs": 18
+    "runs": 19
   },
   "sites": [
     {
@@ -15,7 +15,7 @@
       "url": "https://gahaga.eu.cc/",
       "mode": "document",
       "status": "ok",
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "lastChange": "2026-12-01",
       "blocks": 12,
       "chars": 799
@@ -26,7 +26,7 @@
       "url": "https://gahagahaga.eu.cc/",
       "mode": "document",
       "status": "ok",
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "lastChange": null,
       "blocks": 6,
       "chars": 362
@@ -37,10 +37,10 @@
       "url": "https://read.gahaga.eu.cc/",
       "mode": "document",
       "status": "ok",
-      "lastChecked": "2026-12-11",
-      "lastChange": "2026-12-11",
-      "blocks": 2486,
-      "chars": 196051
+      "lastChecked": "2026-12-12",
+      "lastChange": "2026-12-12",
+      "blocks": 2477,
+      "chars": 195969
     },
     {
       "id": "router",
@@ -48,13 +48,24 @@
       "url": "https://router.gahaga.eu.cc/",
       "mode": "structure",
       "status": "ok",
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "lastChange": null,
       "blocks": 16,
       "chars": 197
     }
   ],
   "records": [
+    {
+      "date": "2026-12-12",
+      "path": "changes/2026/12/2026-12-12.md",
+      "sites": [
+        "read"
+      ],
+      "added": 57,
+      "removed": 66,
+      "modified": 0,
+      "sites_changed": 1
+    },
     {
       "date": "2026-12-11",
       "path": "changes/2026/12/2026-12-11.md",
