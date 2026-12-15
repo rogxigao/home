@@ -2,7 +2,7 @@
   "version": 2,
   "sites": {
     "gahaga": {
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "status": "failed",
       "httpStatus": null,
       "error": "ECONNRESET",
@@ -13,7 +13,7 @@
       "lastChange": "2026-12-01"
     },
     "gahagahaga": {
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
@@ -24,18 +24,18 @@
       "lastChange": null
     },
     "read": {
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
-      "hash": "ebdcebba6528d93427be6e76997544df87787d294c9f2382c7cb0b292c1dcac6",
-      "blocks": 2465,
-      "chars": 195580,
-      "snapshot": "snapshots/read/2026-12-14.json",
-      "lastChange": "2026-12-14"
+      "hash": "635eec140a4fb7033a902be0ca19d46b93b955048f93a8bc5b46d164aef5930b",
+      "blocks": 2462,
+      "chars": 195589,
+      "snapshot": "snapshots/read/2026-12-15.json",
+      "lastChange": "2026-12-15"
     },
     "router": {
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
@@ -347,17 +347,33 @@
       "removed": 58,
       "modified": 0,
       "pushed": false
+    },
+    {
+      "runIndex": 22,
+      "date": "2026-12-15",
+      "at": "2026-12-15T15:30:23.660Z",
+      "status": "changed",
+      "changedSites": [
+        "read"
+      ],
+      "failedSites": [
+        "gahaga"
+      ],
+      "added": 56,
+      "removed": 59,
+      "modified": 0,
+      "pushed": false
     }
   ],
-  "runCount": 21,
-  "failCount": 8,
+  "runCount": 22,
+  "failCount": 9,
   "goodIp": {
     "gahaga.eu.cc": "104.21.38.28",
-    "gahagahaga.eu.cc": "104.21.45.108",
+    "gahagahaga.eu.cc": "104.21.32.1",
     "read.gahaga.eu.cc": "104.21.38.28",
     "router.gahaga.eu.cc": "104.21.38.28"
   },
   "pendingPush": false,
-  "lastRun": "2026-12-14",
-  "updatedAt": "2026-12-14T15:30:40.095Z"
+  "lastRun": "2026-12-15",
+  "updatedAt": "2026-12-15T15:30:23.660Z"
 }
