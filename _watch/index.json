@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-16T15:30:28.628Z",
-  "generatedFor": "2026-12-16",
+  "updatedAt": "2026-12-17T15:30:40.165Z",
+  "generatedFor": "2026-12-17",
   "totals": {
-    "records": 14,
-    "added": 860,
-    "removed": 432,
-    "modified": 0,
-    "runs": 23
+    "records": 15,
+    "added": 974,
+    "removed": 553,
+    "modified": 1,
+    "runs": 24
   },
   "sites": [
     {
@@ -14,19 +14,19 @@
       "name": "个人主页",
       "url": "https://gahaga.eu.cc/",
       "mode": "document",
-      "status": "failed",
-      "lastChecked": "2026-12-16",
-      "lastChange": "2026-12-01",
+      "status": "ok",
+      "lastChecked": "2026-12-17",
+      "lastChange": "2026-12-17",
       "blocks": 12,
-      "chars": 799
+      "chars": 813
     },
     {
       "id": "gahagahaga",
       "name": "课程精读入口",
       "url": "https://gahagahaga.eu.cc/",
       "mode": "document",
-      "status": "failed",
-      "lastChecked": "2026-12-16",
+      "status": "ok",
+      "lastChecked": "2026-12-17",
       "lastChange": null,
       "blocks": 6,
       "chars": 362
@@ -36,25 +36,37 @@
       "name": "每日英语阅读",
       "url": "https://read.gahaga.eu.cc/",
       "mode": "document",
-      "status": "failed",
-      "lastChecked": "2026-12-16",
-      "lastChange": "2026-12-15",
-      "blocks": 2462,
-      "chars": 195589
+      "status": "ok",
+      "lastChecked": "2026-12-17",
+      "lastChange": "2026-12-17",
+      "blocks": 2455,
+      "chars": 195721
     },
     {
       "id": "router",
       "name": "CPE 监控面板",
       "url": "https://router.gahaga.eu.cc/",
       "mode": "structure",
-      "status": "failed",
-      "lastChecked": "2026-12-16",
+      "status": "ok",
+      "lastChecked": "2026-12-17",
       "lastChange": null,
       "blocks": 16,
       "chars": 197
     }
   ],
   "records": [
+    {
+      "date": "2026-12-17",
+      "path": "changes/2026/12/2026-12-17.md",
+      "sites": [
+        "gahaga",
+        "read"
+      ],
+      "added": 114,
+      "removed": 121,
+      "modified": 1,
+      "sites_changed": 2
+    },
     {
       "date": "2026-12-15",
       "path": "changes/2026/12/2026-12-15.md",
