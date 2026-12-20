@@ -2,7 +2,7 @@
   "version": 2,
   "sites": {
     "gahaga": {
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-20",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
@@ -13,7 +13,7 @@
       "lastChange": "2026-12-17"
     },
     "gahagahaga": {
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-20",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
@@ -24,18 +24,18 @@
       "lastChange": null
     },
     "read": {
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-20",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
-      "hash": "b96a308d7274bb549653d3916e598795c4cb475d610d9bcfc360cb08d79b1954",
-      "blocks": 2454,
-      "chars": 196190,
-      "snapshot": "snapshots/read/2026-12-19.json",
-      "lastChange": "2026-12-19"
+      "hash": "d46843708fd90180d439676461db57e64e3f6607e8bf722caa3339858321ae89",
+      "blocks": 2448,
+      "chars": 196151,
+      "snapshot": "snapshots/read/2026-12-20.json",
+      "lastChange": "2026-12-20"
     },
     "router": {
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-20",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
@@ -423,9 +423,23 @@
       "removed": 51,
       "modified": 0,
       "pushed": false
+    },
+    {
+      "runIndex": 27,
+      "date": "2026-12-20",
+      "at": "2026-12-20T15:30:46.533Z",
+      "status": "changed",
+      "changedSites": [
+        "read"
+      ],
+      "failedSites": [],
+      "added": 56,
+      "removed": 62,
+      "modified": 0,
+      "pushed": false
     }
   ],
-  "runCount": 26,
+  "runCount": 27,
   "failCount": 10,
   "goodIp": {
     "gahaga.eu.cc": "104.21.38.28",
@@ -434,6 +448,6 @@
     "router.gahaga.eu.cc": "104.21.38.28"
   },
   "pendingPush": false,
-  "lastRun": "2026-12-19",
-  "updatedAt": "2026-12-19T15:30:26.561Z"
+  "lastRun": "2026-12-20",
+  "updatedAt": "2026-12-20T15:30:46.533Z"
 }
