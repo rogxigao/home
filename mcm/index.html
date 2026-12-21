@@ -114,7 +114,7 @@ footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-si
   .stage-head h2{font-size:19px;}
 }
 </style>
-<link rel="stylesheet" href="/assets/account.css?v=20261221b">
+<link rel="stylesheet" href="/assets/account.css?v=20261221c">
 <script id="gahaga-sync">
 /* gahaga 进度同步 v2（邮箱账号）— 注入到课程页 <head> 末尾，占位符 mcm / mcm2027-progress 由 tools/inject-sync.js 替换 */
 (function () {
@@ -474,6 +474,9 @@ footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-si
       '</div>';
     var slot = document.querySelector('[data-account-slot]');
     if (slot) slot.appendChild(box); else { box.classList.add('gh-acc-fixed'); document.body.appendChild(box); }
+    // 弹层挂到 body 下：课程页顶栏若有 backdrop-filter / transform / overflow，会把绝对定位的弹层裁掉
+    var detachedPanel = box.querySelector ? box.querySelector('#gsync-panel') : null;
+    if (detachedPanel && document.body && detachedPanel.parentNode !== document.body) document.body.appendChild(detachedPanel);
     var mask = document.createElement('div');
     mask.id = 'gs-mask'; mask.className = 'gh-acc-mask'; mask.hidden = true;
     document.body.appendChild(mask);
@@ -563,6 +566,7 @@ footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-si
 })();
 
 </script>
+<link rel="stylesheet" href="/assets/ai-assistant.css?v=20261221b">
 </head>
 <body>
 <div class="wrap">
@@ -963,5 +967,6 @@ footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-si
   render();
 })();
 </script>
+<script src="/assets/ai-assistant.js?v=20261221b" defer></script>
 </body>
 </html>

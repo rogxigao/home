@@ -78,6 +78,8 @@ ul.pts li{margin:4px 0}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3);line-height:1.9}
 @media(max-width:600px){.prog{gap:10px;padding:13px 15px}.prog .num{font-size:20px}.hd-in{padding:11px 15px}.wrap{padding:24px 15px 70px}.uh{padding:12px 13px;gap:8px}.ub{padding:2px 14px 16px}}
 </style>
+<link rel="stylesheet" href="/assets/account.css?v=20261221c">
+<link rel="stylesheet" href="/assets/ai-assistant.css?v=20261221b">
 </head>
 <body>
 
@@ -188,5 +190,7 @@ $('#q').oninput = e => { q=e.target.value; render(); if(q){document.querySelecto
 render();
 if(location.hash){ const u=document.querySelector(`.unit[data-u="${location.hash.slice(1)}"]`); if(u){u.classList.add('open');u.scrollIntoView({block:'center'});} }
 </script>
+<script src="/assets/ai-assistant.js?v=20261221b" defer></script>
+<script src="/assets/account.js?v=20261221e"></script>
 </body>
 </html>

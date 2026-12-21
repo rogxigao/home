@@ -132,6 +132,8 @@ footer.site{max-width:1180px;margin:0 auto;padding:18px 22px 60px;border-top:1px
   .cats .n{margin-left:6px}
 }
 </style>
+<link rel="stylesheet" href="/assets/account.css?v=20261221c">
+<link rel="stylesheet" href="/assets/ai-assistant.css?v=20261221b">
 </head>
 <body>
 
@@ -347,5 +349,7 @@ document.addEventListener('keydown', e=>{
 renderStats(); render();
 if(location.hash && DB.items.some(i=>'#'+i.id===location.hash)) openDrawer(location.hash.slice(1));
 </script>
+<script src="/assets/ai-assistant.js?v=20261221b" defer></script>
+<script src="/assets/account.js?v=20261221e"></script>
 </body>
 </html>
