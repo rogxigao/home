@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20T15:30:46.533Z",
-  "generatedFor": "2026-12-20",
+  "updatedAt": "2026-12-22T03:38:13.603Z",
+  "generatedFor": "2026-12-22",
   "totals": {
-    "records": 18,
-    "added": 1144,
-    "removed": 730,
-    "modified": 1,
-    "runs": 27
+    "records": 19,
+    "added": 1203,
+    "removed": 788,
+    "modified": 2,
+    "runs": 28
   },
   "sites": [
     {
@@ -14,8 +14,8 @@
       "name": "个人主页",
       "url": "https://gahaga.eu.cc/",
       "mode": "document",
-      "status": "ok",
-      "lastChecked": "2026-12-20",
+      "status": "failed",
+      "lastChecked": "2026-12-22",
       "lastChange": "2026-12-17",
       "blocks": 12,
       "chars": 813
@@ -26,10 +26,10 @@
       "url": "https://gahagahaga.eu.cc/",
       "mode": "document",
       "status": "ok",
-      "lastChecked": "2026-12-20",
-      "lastChange": null,
-      "blocks": 6,
-      "chars": 362
+      "lastChecked": "2026-12-22",
+      "lastChange": "2026-12-22",
+      "blocks": 10,
+      "chars": 623
     },
     {
       "id": "read",
@@ -37,10 +37,10 @@
       "url": "https://read.gahaga.eu.cc/",
       "mode": "document",
       "status": "ok",
-      "lastChecked": "2026-12-20",
-      "lastChange": "2026-12-20",
-      "blocks": 2448,
-      "chars": 196151
+      "lastChecked": "2026-12-22",
+      "lastChange": "2026-12-22",
+      "blocks": 2445,
+      "chars": 195734
     },
     {
       "id": "router",
@@ -48,13 +48,25 @@
       "url": "https://router.gahaga.eu.cc/",
       "mode": "structure",
       "status": "ok",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-22",
       "lastChange": null,
       "blocks": 16,
       "chars": 197
     }
   ],
   "records": [
+    {
+      "date": "2026-12-22",
+      "path": "changes/2026/12/2026-12-22.md",
+      "sites": [
+        "gahagahaga",
+        "read"
+      ],
+      "added": 59,
+      "removed": 58,
+      "modified": 1,
+      "sites_changed": 2
+    },
     {
       "date": "2026-12-20",
       "path": "changes/2026/12/2026-12-20.md",
