@@ -83,6 +83,9 @@ input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10
 input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
 button{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:600 13.5px/1.4 inherit;cursor:pointer}
 button:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0;margin-bottom:0}
+.row button{width:auto;flex:0 0 auto;padding:10px 12px}
 .links{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px}
 .links a{color:var(--accent);cursor:pointer;text-decoration:none}
 .msg{min-height:1.4em;font-size:12.5px;color:var(--danger);margin:8px 0 0}
@@ -107,11 +110,29 @@ button:disabled{opacity:.55;cursor:default}
     <input id="remail" type="email" placeholder="name@example.com" autocomplete="username" required>
     <label for="rpass">设置密码（至少 8 位）</label>
     <input id="rpass" type="password" placeholder="至少 8 位" autocomplete="new-password" required>
+    <label for="rcode">邮箱验证码</label>
+    <div class="row">
+      <input id="rcode" type="text" inputmode="numeric" maxlength="6" placeholder="6 位验证码" autocomplete="one-time-code">
+      <button id="rsend" type="button">获取验证码</button>
+    </div>
     <button id="regBtn" type="submit">注册并验证</button>
+  </form>
+  <form id="resetForm" hidden autocomplete="off">
+    <label for="zemail">已注册邮箱</label>
+    <input id="zemail" type="email" placeholder="name@example.com" autocomplete="username" required>
+    <label for="zpass">新密码（至少 8 位）</label>
+    <input id="zpass" type="password" placeholder="至少 8 位" autocomplete="new-password" required>
+    <label for="zcode">邮箱验证码</label>
+    <div class="row">
+      <input id="zcode" type="text" inputmode="numeric" maxlength="6" placeholder="6 位验证码" autocomplete="one-time-code">
+      <button id="zsend" type="button">获取验证码</button>
+    </div>
+    <button id="resetBtn" type="submit">重设密码并验证</button>
   </form>
   <p class="msg" id="msg"></p>
   <div class="links">
     <a id="toggleReg">没有账号？注册</a>
+    <a id="toggleReset">忘记密码？</a>
     <a id="logoutLink" ${email ? '' : 'hidden'}>退出当前账号</a>
   </div>
   <div class="foot">提示：课程内容站 gahagahaga.eu.cc 不受此限制，可正常访问与分享。若你的邮箱尚未开通，请联系管理员加入「主站访问」名单。</div>
@@ -119,21 +140,52 @@ button:disabled{opacity:.55;cursor:default}
 <script>
 (function(){
   var msg=document.getElementById('msg');
-  var lf=document.getElementById('loginForm'), rf=document.getElementById('regForm');
-  var toggle=document.getElementById('toggleReg');
+  var lf=document.getElementById('loginForm'), rf=document.getElementById('regForm'), zf=document.getElementById('resetForm');
+  var toggle=document.getElementById('toggleReg'), toggleReset=document.getElementById('toggleReset');
   var email=document.body.getAttribute('data-email')||'';
-  function setMsg(t){ msg.textContent=t||''; }
+  var codeLeft=0, codeTimer=0;
+  function setMsg(t, ok){ msg.textContent=t||''; msg.style.color=ok?'var(--accent)':'var(--danger)'; }
   function post(url, body){
     return fetch(url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ return {ok:r.ok,j:j||{}}; }); })
       .catch(function(){ return {ok:false,j:{error:'网络不通，请稍后再试'}}; });
   }
-  toggle.addEventListener('click',function(){
-    var showReg=rf.hidden;
-    rf.hidden=!showReg; lf.hidden=showReg;
-    toggle.textContent=showReg?'已有账号？去登录':'没有账号？注册';
-    setMsg('');
-  });
+  function resetCountdown(){
+    clearInterval(codeTimer); codeLeft=0;
+    ['rsend','zsend'].forEach(function(id){ var b=document.getElementById(id); if(b){b.disabled=false;b.textContent='获取验证码';} });
+  }
+  function startCountdown(sendBtn){
+    clearInterval(codeTimer); codeLeft=60;
+    sendBtn.disabled=true; sendBtn.textContent=codeLeft+'s 后重发';
+    codeTimer=setInterval(function(){
+      codeLeft--;
+      if(codeLeft<=0){ resetCountdown(); return; }
+      sendBtn.textContent=codeLeft+'s 后重发';
+    },1000);
+  }
+  function showMode(mode){
+    lf.hidden=mode!=='login'; rf.hidden=mode!=='register'; zf.hidden=mode!=='reset';
+    toggle.textContent=mode==='login'?'没有账号？注册':'已有账号？去登录';
+    toggleReset.hidden=mode!=='login';
+    setMsg(''); resetCountdown();
+  }
+  toggle.addEventListener('click',function(){ showMode(lf.hidden?'register':'login'); });
+  toggleReset.addEventListener('click',function(){ showMode('reset'); });
+  function sendCode(purpose, sendBtn, mailId, codeId){
+    if(codeLeft>0) return;
+    var em=document.getElementById(mailId).value.trim().toLowerCase();
+    if(!em){ setMsg('请先填写邮箱'); return; }
+    if(!/^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/i.test(em)){ setMsg('邮箱格式不对'); return; }
+    sendBtn.disabled=true; sendBtn.textContent='发送中…'; setMsg('',true);
+    post('/api/auth?action=send',{email:em,purpose:purpose}).then(function(r){
+      if(!r.ok){ sendBtn.disabled=false; sendBtn.textContent='获取验证码'; setMsg(r.j.error||'发送失败'); return; }
+      startCountdown(sendBtn);
+      setMsg(r.j.message||'验证码已发送，10 分钟内有效（含垃圾邮件）',true);
+      try{ document.getElementById(codeId).focus(); }catch(e){}
+    });
+  }
+  document.getElementById('rsend').addEventListener('click',function(){ sendCode('register',this,'remail','rcode'); });
+  document.getElementById('zsend').addEventListener('click',function(){ sendCode('reset',this,'zemail','zcode'); });
   lf.addEventListener('submit',function(ev){
     ev.preventDefault();
     var em=document.getElementById('email').value.trim().toLowerCase(), pw=document.getElementById('pass').value;
@@ -145,18 +197,22 @@ button:disabled{opacity:.55;cursor:default}
       location.reload();
     });
   });
-  rf.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var em=document.getElementById('remail').value.trim().toLowerCase(), pw=document.getElementById('rpass').value;
-    if(!em||!pw){setMsg('请填写注册邮箱和密码');return;}
+  function submitWithCode(action, mailId, passId, codeId, btn, okTxt){
+    var em=document.getElementById(mailId).value.trim().toLowerCase();
+    var pw=document.getElementById(passId).value;
+    var cd=document.getElementById(codeId).value.trim();
+    if(!em||!pw){setMsg('请填写邮箱和密码');return;}
     if(pw.length<8){setMsg('密码至少 8 位');return;}
-    var btn=document.getElementById('regBtn'); btn.disabled=true; setMsg('');
-    post('/api/auth?action=register',{email:em,password:pw}).then(function(r){
-      if(!r.ok){ btn.disabled=false; setMsg(r.j.error||'注册失败'); return; }
-      btn.textContent='注册成功，正在验证…';
+    if(!/^\d{6}$/.test(cd)){setMsg('请填写 6 位邮箱验证码');return;}
+    btn.disabled=true; setMsg('',true);
+    post('/api/auth?action='+action,{email:em,code:cd,password:pw}).then(function(r){
+      if(!r.ok){ btn.disabled=false; setMsg(r.j.error||'操作失败'); return; }
+      btn.textContent=okTxt;
       location.reload();
     });
-  });
+  }
+  rf.addEventListener('submit',function(ev){ ev.preventDefault(); submitWithCode('register','remail','rpass','rcode',document.getElementById('regBtn'),'注册成功，正在验证…'); });
+  zf.addEventListener('submit',function(ev){ ev.preventDefault(); submitWithCode('reset','zemail','zpass','zcode',document.getElementById('resetBtn'),'重设成功，正在验证…'); });
   var lo=document.getElementById('logoutLink');
   if(lo) lo.addEventListener('click',function(){
     post('/api/auth?action=logout',{}).then(function(){ location.reload(); });
