@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-22T15:30:32.413Z",
-  "generatedFor": "2026-12-22",
+  "updatedAt": "2026-12-25T13:59:28.272Z",
+  "generatedFor": "2026-12-25",
   "totals": {
-    "records": 19,
-    "added": 1259,
-    "removed": 847,
+    "records": 20,
+    "added": 1317,
+    "removed": 911,
     "modified": 2,
-    "runs": 29
+    "runs": 30
   },
   "sites": [
     {
@@ -15,7 +15,7 @@
       "url": "https://gahaga.eu.cc/",
       "mode": "document",
       "status": "failed",
-      "lastChecked": "2026-12-22",
+      "lastChecked": "2026-12-25",
       "lastChange": "2026-12-17",
       "blocks": 12,
       "chars": 813
@@ -25,8 +25,8 @@
       "name": "课程精读入口",
       "url": "https://gahagahaga.eu.cc/",
       "mode": "document",
-      "status": "ok",
-      "lastChecked": "2026-12-22",
+      "status": "failed",
+      "lastChecked": "2026-12-25",
       "lastChange": "2026-12-22",
       "blocks": 10,
       "chars": 623
@@ -37,24 +37,36 @@
       "url": "https://read.gahaga.eu.cc/",
       "mode": "document",
       "status": "ok",
-      "lastChecked": "2026-12-22",
-      "lastChange": "2026-12-22",
-      "blocks": 2442,
-      "chars": 195610
+      "lastChecked": "2026-12-25",
+      "lastChange": "2026-12-25",
+      "blocks": 2434,
+      "chars": 195783
     },
     {
       "id": "router",
       "name": "CPE 监控面板",
       "url": "https://router.gahaga.eu.cc/",
       "mode": "structure",
-      "status": "failed",
-      "lastChecked": "2026-12-22",
-      "lastChange": null,
-      "blocks": 16,
-      "chars": 197
+      "status": "ok",
+      "lastChecked": "2026-12-25",
+      "lastChange": "2026-12-25",
+      "blocks": 18,
+      "chars": 203
     }
   ],
   "records": [
+    {
+      "date": "2026-12-25",
+      "path": "changes/2026/12/2026-12-25.md",
+      "sites": [
+        "read",
+        "router"
+      ],
+      "added": 58,
+      "removed": 64,
+      "modified": 0,
+      "sites_changed": 2
+    },
     {
       "date": "2026-12-22",
       "path": "changes/2026/12/2026-12-22.md",
