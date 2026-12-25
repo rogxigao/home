@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-25T13:59:28.272Z",
+  "updatedAt": "2026-12-25T15:30:44.490Z",
   "generatedFor": "2026-12-25",
   "totals": {
     "records": 20,
-    "added": 1317,
-    "removed": 911,
+    "added": 1371,
+    "removed": 965,
     "modified": 2,
-    "runs": 30
+    "runs": 31
   },
   "sites": [
     {
@@ -25,7 +25,7 @@
       "name": "课程精读入口",
       "url": "https://gahagahaga.eu.cc/",
       "mode": "document",
-      "status": "failed",
+      "status": "ok",
       "lastChecked": "2026-12-25",
       "lastChange": "2026-12-22",
       "blocks": 10,
@@ -40,7 +40,7 @@
       "lastChecked": "2026-12-25",
       "lastChange": "2026-12-25",
       "blocks": 2434,
-      "chars": 195783
+      "chars": 196282
     },
     {
       "id": "router",
@@ -62,8 +62,8 @@
         "read",
         "router"
       ],
-      "added": 58,
-      "removed": 64,
+      "added": 112,
+      "removed": 118,
       "modified": 0,
       "sites_changed": 2
     },
