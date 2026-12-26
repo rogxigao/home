@@ -2,7 +2,7 @@
   "version": 2,
   "sites": {
     "gahaga": {
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "status": "failed",
       "httpStatus": null,
       "error": "ECONNRESET",
@@ -13,7 +13,7 @@
       "lastChange": "2026-12-17"
     },
     "gahagahaga": {
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
@@ -24,18 +24,18 @@
       "lastChange": "2026-12-22"
     },
     "read": {
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
-      "hash": "440ce45f52ad8649bc742934c38541d33a120bcd646d46d4d385e1b1b51cb194",
-      "blocks": 2434,
-      "chars": 196282,
-      "snapshot": "snapshots/read/2026-12-25-2330.json",
-      "lastChange": "2026-12-25"
+      "hash": "c98e6579babadad91cd75a83a6a650a2d132785be4e6ce9976e9bbbbec80341b",
+      "blocks": 2437,
+      "chars": 196845,
+      "snapshot": "snapshots/read/2026-12-26.json",
+      "lastChange": "2026-12-26"
     },
     "router": {
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
@@ -505,10 +505,26 @@
       "removed": 54,
       "modified": 0,
       "pushed": false
+    },
+    {
+      "runIndex": 32,
+      "date": "2026-12-26",
+      "at": "2026-12-26T15:30:47.111Z",
+      "status": "changed",
+      "changedSites": [
+        "read"
+      ],
+      "failedSites": [
+        "gahaga"
+      ],
+      "added": 64,
+      "removed": 61,
+      "modified": 0,
+      "pushed": false
     }
   ],
-  "runCount": 31,
-  "failCount": 14,
+  "runCount": 32,
+  "failCount": 15,
   "goodIp": {
     "gahaga.eu.cc": "104.21.38.28",
     "gahagahaga.eu.cc": "104.21.32.1",
@@ -516,6 +532,6 @@
     "router.gahaga.eu.cc": "104.21.38.28"
   },
   "pendingPush": false,
-  "lastRun": "2026-12-25",
-  "updatedAt": "2026-12-25T15:30:44.490Z"
+  "lastRun": "2026-12-26",
+  "updatedAt": "2026-12-26T15:30:47.111Z"
 }
