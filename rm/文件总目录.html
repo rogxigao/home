@@ -1,10 +1,12 @@
 <meta charset="utf-8">
+<script>/* 主题初始化：按 gh-theme 或系统偏好设置 data-theme，避免首屏闪烁 */(function(){try{var t=localStorage.getItem("gh-theme");if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <title>文件总目录 · 大符资料库</title>
 <style>
 :root{--bg:#faf9f6;--card:#fff;--ink:#23211d;--ink2:#6b6862;--line:#e6e3db;--acc:#185fa5}
+html[data-theme="dark"]{--bg:#131416;--card:#1C1D21;--ink:#ECE9E3;--ink2:#A5A199;--line:#2E3036;--acc:#6FA8E6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}
-header{position:sticky;top:0;background:rgba(250,249,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 22px;z-index:5}
+header{position:sticky;top:0;background:color-mix(in srgb, var(--bg) 90%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 22px;z-index:5}
 h1{font-size:16px;margin:0 0 6px;font-weight:500}
 .stats{font-size:12px;color:var(--ink2);margin-bottom:10px}
 .stats b{color:var(--acc);font-weight:500}
@@ -55,3 +57,5 @@ q.addEventListener('input', () => {
 
 <script src="/assets/ai-assistant.js?v=20261223a" defer></script>
 <script src="/assets/account.js?v=20261223a"></script>
+
+<script src="/assets/theme.js?v=20261228a" defer></script>

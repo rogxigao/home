@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<script>/* 主题初始化：按 gh-theme 或系统偏好设置 data-theme，避免首屏闪烁 */(function(){try{var t=localStorage.getItem("gh-theme");if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>机械学习方案 · 14 单元 · 5 阶段</title>
 <meta name="description" content="基于机械设计手册、论文与图纸的机械学习方案：14 个主线单元、5 个阶段、154 学时，含阅读顺序、关键参数、设计方法、图纸标注、案例、难点与练习。">
@@ -14,11 +15,9 @@
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   --mono:Consolas,"SFMono-Regular",Menlo,monospace;--r:13px;--ease:cubic-bezier(.16,1,.3,1);
 }
-@media(prefers-color-scheme:dark){:root{
-  --bg:#141416;--surface:#1C1D20;--surface-2:#232428;--ink:#EDEBE6;--ink-2:#B4B2AC;--ink-3:#82807B;
+html[data-theme="dark"]{--bg:#141416;--surface:#1C1D20;--surface-2:#232428;--ink:#EDEBE6;--ink-2:#B4B2AC;--ink-3:#82807B;
   --line:#2E2F33;--line-2:#25262A;--accent:#5EC8BA;--accent-2:#8ADCD1;--accent-soft:#1E3330;
-  --warn:#E0B77A;--warn-bg:#3A2E1C;--ok:#8ADCB0;--ok-bg:#1B3328;--bad:#E59A8D;--bad-bg:#3B2320;
-}}
+  --warn:#E0B77A;--warn-bg:#3A2E1C;--ok:#8ADCB0;--ok-bg:#1B3328;--bad:#E59A8D;--bad-bg:#3B2320;}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -84,7 +83,7 @@ section{padding:30px 0;border-top:1px solid var(--line)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tab{font-size:12px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink-2)}
 .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
-@media(prefers-color-scheme:dark){.tab.on{color:#0E1A18}}
+html[data-theme="dark"] .tab.on{color:#0E1A18}
 .planNote{font-size:12px;color:var(--ink-3);margin:0 0 10px}
 table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line-2);vertical-align:top}
@@ -226,7 +225,7 @@ td.du{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
   a{color:#000;text-decoration:none}
 }
 </style>
-<link rel="stylesheet" href="/assets/account.css?v=20261223a">
+<link rel="stylesheet" href="/assets/account.css?v=20261228a">
 <link rel="stylesheet" href="/assets/ai-assistant.css?v=20261221b">
 </head>
 <body>
@@ -515,5 +514,6 @@ renderMap(); renderPlan(); renderUnits();
 </script>
 <script src="/assets/ai-assistant.js?v=20261223a" defer></script>
 <script src="/assets/account.js?v=20261223a"></script>
+<script src="/assets/theme.js?v=20261228a" defer></script>
 </body>
 </html>

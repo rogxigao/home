@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
+<script>/* 主题初始化：按 gh-theme 或系统偏好设置 data-theme，避免首屏闪烁 */(function(){try{var t=localStorage.getItem("gh-theme");if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>RM2027 大符资料检索 · 能量机关</title>
 <style>
@@ -23,7 +24,19 @@
   --green-soft:#e9f5ee;
   --radius:10px;
   --shadow:0 1px 2px rgba(20,22,26,.05), 0 8px 24px rgba(20,22,26,.05);
-  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --soft:#fafbfc; --soft-2:#f4f5f7; --mark-bg:#ffe9a8; --sel-bg:#ffe0b2;
+  --badge-team-bg:#f0edf8; --badge-team:#5b4a9e; --badge-plan-bg:#e9f4f6; --badge-plan:#256b78;
+  --badge-ref-bg:#f0f1f3; --badge-ref:#5d636b; --line-hover:#cfd4db;
+}
+html[data-theme="dark"]{
+  --bg:#13151A; --panel:#1C1F26; --ink:#EAEDF2; --ink-2:#A9B0BC; --ink-3:#7E8592;
+  --line:#2D313A; --line-2:#23262D;
+  --red:#F0646C; --red-soft:#38201F; --amber:#E0B060; --amber-soft:#332915;
+  --blue:#7FB0F0; --blue-soft:#1B2A3D; --green:#5FC79A; --green-soft:#172E26;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5);
+  --soft:#22252C; --soft-2:#262A33; --mark-bg:#5A4A1E; --sel-bg:#3A2E16;
+  --badge-team-bg:#2A2438; --badge-team:#C3B4E0; --badge-plan-bg:#1B2F33; --badge-plan:#7FC4D0;
+  --badge-ref-bg:#2A2D34; --badge-ref:#A7ADB8; --line-hover:#3C4250;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -35,19 +48,19 @@ body{
   line-height:1.65;
   -webkit-font-smoothing:antialiased;
 }
-::selection{background:#ffe0b2}
+::selection{background:var(--sel-bg)}
 
 /* ---------- header ---------- */
 header{
   position:sticky;top:0;z-index:30;
-  background:rgba(255,255,255,.86);
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter:saturate(180%) blur(12px);
   border-bottom:1px solid var(--line);
 }
 .hwrap{max-width:1180px;margin:0 auto;padding:14px 20px 12px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:baseline;gap:10px;flex:none}
 .brand .mark{
-  width:26px;height:26px;border-radius:6px;background:var(--ink);color:#fff;
+  width:26px;height:26px;border-radius:6px;background:var(--ink);color:var(--bg);
   display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:-.5px;
   position:relative;top:3px;
 }
@@ -56,15 +69,15 @@ header{
 .searchbox{flex:1;min-width:260px;position:relative}
 .searchbox input{
   width:100%;height:40px;border:1px solid var(--line);border-radius:var(--radius);
-  background:#fff;padding:0 78px 0 38px;font-size:14px;color:var(--ink);outline:none;
+  background:var(--panel);padding:0 78px 0 38px;font-size:14px;color:var(--ink);outline:none;
   transition:.18s;
   font-family:inherit;
 }
-.searchbox input:focus{border-color:#c9ced6;box-shadow:0 0 0 3px rgba(20,22,26,.05)}
+.searchbox input:focus{border-color:var(--line-hover);box-shadow:0 0 0 3px rgba(20,22,26,.05)}
 .searchbox .ico{position:absolute;left:13px;top:11px;width:16px;height:16px;opacity:.45}
 .searchbox .hint{
   position:absolute;right:10px;top:9px;font-size:11px;color:var(--ink-3);
-  border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:#fafbfc;
+  border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--soft);
   font-family:var(--mono);
 }
 .meta-line{max-width:1180px;margin:0 auto;padding:0 20px 12px;font-size:12px;color:var(--ink-3);display:flex;gap:14px;flex-wrap:wrap}
@@ -73,9 +86,9 @@ header{
 .tracker{max-width:1180px;margin:0 auto;padding:14px 20px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .tracker .tl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
 .tracker label{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);
-  background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 11px 3px 8px;cursor:pointer;transition:.15s}
-.tracker label:hover{border-color:#cfd4db}
-.tracker label.done{background:var(--green-soft);border-color:#cfe7da;color:var(--green)}
+  background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px 11px 3px 8px;cursor:pointer;transition:.15s}
+.tracker label:hover{border-color:var(--line-hover)}
+.tracker label.done{background:var(--green-soft);border-color:var(--line);color:var(--green)}
 .tracker input{accent-color:#2f7a52;margin:0;width:13px;height:13px}
 .tracker .bar{flex:1;min-width:120px;height:4px;background:var(--line);border-radius:99px;overflow:hidden}
 .tracker .bar i{display:block;height:100%;width:0;background:var(--green);transition:.3s}
@@ -95,8 +108,8 @@ aside{position:sticky;top:104px}
   display:flex;justify-content:space-between;align-items:center;font-family:inherit;
   transition:.14s;
 }
-.catlist button:hover{background:#fff;color:var(--ink)}
-.catlist button.on{background:var(--ink);color:#fff}
+.catlist button:hover{background:var(--panel);color:var(--ink)}
+.catlist button.on{background:var(--ink);color:var(--bg)}
 .catlist button.on .n{color:rgba(255,255,255,.6)}
 .catlist .n{font-size:11px;color:var(--ink-3);font-family:var(--mono)}
 .side-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px 10px;font-weight:600}
@@ -104,7 +117,7 @@ aside{position:sticky;top:104px}
 .quick{display:flex;flex-direction:column;gap:6px}
 .quick a{
   display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink-2);
-  font-size:12.5px;padding:7px 10px;border-radius:7px;background:#fff;border:1px solid var(--line-2);
+  font-size:12.5px;padding:7px 10px;border-radius:7px;background:var(--panel);border:1px solid var(--line-2);
   transition:.14s;
 }
 .quick a:hover{border-color:var(--line);color:var(--ink);transform:translateX(2px)}
@@ -118,11 +131,11 @@ aside{position:sticky;top:104px}
 .count b{color:var(--ink);font-family:var(--mono);font-size:13px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{
-  font-size:12px;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);
   padding:4px 10px;border-radius:99px;cursor:pointer;font-family:inherit;transition:.14s;
 }
-.chip:hover{border-color:#cfd4db}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:hover{border-color:var(--line-hover)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
 .list{display:flex;flex-direction:column;gap:8px}
 .card{
@@ -132,9 +145,9 @@ aside{position:sticky;top:104px}
 .card:before{
   content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:transparent;transition:.16s;
 }
-.card:hover{border-color:#d8dce2;box-shadow:var(--shadow);transform:translateY(-1px)}
+.card:hover{border-color:var(--line-hover);box-shadow:var(--shadow);transform:translateY(-1px)}
 .card:hover:before{background:var(--red)}
-.card.sel{border-color:#c9ced6;box-shadow:var(--shadow)}
+.card.sel{border-color:var(--line-hover);box-shadow:var(--shadow)}
 .card.sel:before{background:var(--red)}
 .card .top{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
 .card h3{margin:0;font-size:14.5px;font-weight:650;letter-spacing:.1px;line-height:1.45}
@@ -146,13 +159,13 @@ aside{position:sticky;top:104px}
 .badge.size{background:var(--blue-soft);color:var(--blue)}
 .badge.field{background:var(--green-soft);color:var(--green)}
 .badge.dwg{background:var(--amber-soft);color:var(--amber)}
-.badge.team{background:#f0edf8;color:#5b4a9e}
-.badge.plan{background:#e9f4f6;color:#256b78}
-.badge.ref{background:#f0f1f3;color:#5d636b}
+.badge.team{background:var(--badge-team-bg);color:var(--badge-team)}
+.badge.plan{background:var(--badge-plan-bg);color:var(--badge-plan)}
+.badge.ref{background:var(--badge-ref-bg);color:var(--badge-ref)}
 .card p{margin:0;font-size:12.8px;color:var(--ink-2);line-height:1.6;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .src{font-size:11px;color:var(--ink-3);margin-top:6px;font-family:var(--mono)}
-mark{background:#ffe9a8;color:inherit;padding:0 1px;border-radius:2px}
+mark{background:var(--mark-bg);color:inherit;padding:0 1px;border-radius:2px}
 .empty{padding:60px 20px;text-align:center;color:var(--ink-3)}
 .empty b{display:block;color:var(--ink-2);margin-bottom:6px;font-size:15px}
 
@@ -163,7 +176,7 @@ mark{background:#ffe9a8;color:inherit;padding:0 1px;border-radius:2px}
 }
 .scrim.on{opacity:1;pointer-events:auto}
 .drawer{
-  position:fixed;top:0;right:0;bottom:0;width:min(640px,94vw);background:#fff;z-index:50;
+  position:fixed;top:0;right:0;bottom:0;width:min(640px,94vw);background:var(--panel);z-index:50;
   transform:translateX(102%);transition:.26s cubic-bezier(.22,.61,.36,1);
   display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(20,22,26,.14);
 }
@@ -173,10 +186,10 @@ mark{background:#ffe9a8;color:inherit;padding:0 1px;border-radius:2px}
 .dhead h2{margin:6px 0 4px;font-size:19px;line-height:1.4;letter-spacing:.1px}
 .dhead .src{font-size:11.5px;color:var(--ink-3);font-family:var(--mono)}
 .close{
-  border:1px solid var(--line);background:#fff;border-radius:7px;width:30px;height:30px;
+  border:1px solid var(--line);background:var(--panel);border-radius:7px;width:30px;height:30px;
   cursor:pointer;color:var(--ink-3);font-size:16px;line-height:1;flex:none;
 }
-.close:hover{color:var(--ink);border-color:#cfd4db}
+.close:hover{color:var(--ink);border-color:var(--line-hover)}
 .dbody{padding:20px 24px 60px;overflow:auto;font-size:14px;line-height:1.8;color:var(--ink-2)}
 .dbody h3{font-size:14px;color:var(--ink);margin:22px 0 8px;letter-spacing:.2px}
 .dbody h3:first-child{margin-top:0}
@@ -184,23 +197,23 @@ mark{background:#ffe9a8;color:inherit;padding:0 1px;border-radius:2px}
 .dbody ul,.dbody ol{margin:0 0 12px;padding-left:20px}
 .dbody li{margin:3px 0}
 .dbody strong{color:var(--ink);font-weight:650}
-.dbody code{font-family:var(--mono);background:#f4f5f7;padding:1px 5px;border-radius:4px;font-size:12.5px}
+.dbody code{font-family:var(--mono);background:var(--soft-2);padding:1px 5px;border-radius:4px;font-size:12.5px}
 .dbody table{border-collapse:collapse;width:100%;margin:10px 0 14px;font-size:12.8px}
 .dbody th,.dbody td{border:1px solid var(--line);padding:6px 9px;text-align:left}
-.dbody th{background:#fafbfc;color:var(--ink);font-weight:600}
+.dbody th{background:var(--soft);color:var(--ink);font-weight:600}
 .dbody .note{
-  background:#fafbfc;border-left:3px solid var(--red);padding:10px 14px;border-radius:0 6px 6px 0;
+  background:var(--soft);border-left:3px solid var(--red);padding:10px 14px;border-radius:0 6px 6px 0;
   font-size:13px;color:var(--ink-2);margin:12px 0;
 }
 .dbody .tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--line-2)}
-.dbody .tagrow span{font-size:11px;color:var(--ink-3);background:#f4f5f7;padding:2px 8px;border-radius:99px}
+.dbody .tagrow span{font-size:11px;color:var(--ink-3);background:var(--soft-2);padding:2px 8px;border-radius:99px}
 
 /* ---------- footer ---------- */
 footer{max-width:1180px;margin:0 auto;padding:28px 20px 60px;color:var(--ink-3);font-size:12px;
   border-top:1px solid var(--line);margin-top:30px}
 footer b{color:var(--ink-2);font-weight:600}
 </style>
-<link rel="stylesheet" href="/assets/account.css?v=20261223a">
+<link rel="stylesheet" href="/assets/account.css?v=20261228a">
 <link rel="stylesheet" href="/assets/ai-assistant.css?v=20261221b">
 </head>
 <body>
@@ -631,7 +644,7 @@ body:`<p>「场地道具负责人不是说把东西设计出来装好就可以�
 <div class="note">方案文档里应该有「维护方案」一节：易损件清单、备件数量、检修周期。这一节能让你从「交作业的新人」变成「能担事的人」。</div>`},
 
 {id:"T09",cat:"team",title:"周报格式：已经学会 / 正在学习 / 疑难",src:"DRAWING REVIEW MEETING",tags:["周报","模板","汇报"],
-body:`<pre style="font-family:monospace;font-size:12px;background:#f7f8fa;padding:10px;border-radius:6px;overflow:auto">### 机械组-大符-姓名
+body:`<pre style="font-family:monospace;font-size:12px;background:var(--soft-2);padding:10px;border-radius:6px;overflow:auto">### 机械组-大符-姓名
 - 已经学会：……
 - 正在学习：……
 - 这周还干了：……
@@ -1016,5 +1029,6 @@ if(hid){
 </script>
 <script src="/assets/ai-assistant.js?v=20261223a" defer></script>
 <script src="/assets/account.js?v=20261223a"></script>
+<script src="/assets/theme.js?v=20261228a" defer></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<script>/* 主题初始化：按 gh-theme 或系统偏好设置 data-theme，避免首屏闪烁 */(function(){try{var t=localStorage.getItem("gh-theme");if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf9f6">
 <title>RoboMaster 资料查询</title>
@@ -17,10 +18,8 @@
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
 }
-@media (prefers-color-scheme:dark){
-  :root{--bg:#141416;--surface:#1C1D20;--surface-2:#232428;--ink:#EDEBE6;--ink-2:#B4B2AC;
+html[data-theme="dark"]{--bg:#141416;--surface:#1C1D20;--surface-2:#232428;--ink:#EDEBE6;--ink-2:#B4B2AC;
         --ink-3:#82807B;--line:#2E2F33;--accent:#5EC8BA;--accent-soft:#1E3330;}
-}
 *{box-sizing:border-box;}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;}
 .wrap{max-width:860px;margin:0 auto;padding:56px 24px 88px;}
@@ -46,7 +45,7 @@ h1{font-family:var(--serif);font-size:clamp(28px,5vw,40px);line-height:1.2;margi
 .note{margin-top:36px;padding:14px 18px;background:var(--surface-2);border-radius:10px;font-size:13px;color:var(--ink-3);line-height:1.7;}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);}
 </style>
-<link rel="stylesheet" href="/assets/account.css?v=20261223a">
+<link rel="stylesheet" href="/assets/account.css?v=20261228a">
 <link rel="stylesheet" href="/assets/ai-assistant.css?v=20261221b">
 </head>
 <body>
@@ -133,5 +132,6 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-si
 </div>
 <script src="/assets/ai-assistant.js?v=20261223a" defer></script>
 <script src="/assets/account.js?v=20261223a"></script>
+<script src="/assets/theme.js?v=20261228a" defer></script>
 </body>
 </html>
