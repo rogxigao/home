@@ -2,7 +2,7 @@
   "version": 2,
   "sites": {
     "gahaga": {
-      "lastChecked": "2026-12-27",
+      "lastChecked": "2026-12-28",
       "status": "failed",
       "httpStatus": null,
       "error": "ECONNRESET",
@@ -13,7 +13,7 @@
       "lastChange": "2026-12-17"
     },
     "gahagahaga": {
-      "lastChecked": "2026-12-27",
+      "lastChecked": "2026-12-28",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
@@ -24,21 +24,21 @@
       "lastChange": "2026-12-22"
     },
     "read": {
-      "lastChecked": "2026-12-27",
+      "lastChecked": "2026-12-28",
       "status": "ok",
       "httpStatus": 200,
       "error": null,
-      "hash": "b06c85f2dd32b9f5295192c11b515b45961830c52b133930fc55faca22cca363",
-      "blocks": 2429,
-      "chars": 197639,
-      "snapshot": "snapshots/read/2026-12-27.json",
-      "lastChange": "2026-12-27"
+      "hash": "9cb40b5f58aeea3cdd164a08a71984414616a32e47cab6898ee40f25d7a61876",
+      "blocks": 2423,
+      "chars": 198759,
+      "snapshot": "snapshots/read/2026-12-28.json",
+      "lastChange": "2026-12-28"
     },
     "router": {
-      "lastChecked": "2026-12-27",
-      "status": "failed",
-      "httpStatus": null,
-      "error": "ECONNRESET",
+      "lastChecked": "2026-12-28",
+      "status": "ok",
+      "httpStatus": 200,
+      "error": null,
       "hash": "d092634ab618cb4fd53da10d50fdb9854532fb973df45c50092c06d95c363a32",
       "blocks": 18,
       "chars": 203,
@@ -538,10 +538,26 @@
       "removed": 62,
       "modified": 0,
       "pushed": false
+    },
+    {
+      "runIndex": 34,
+      "date": "2026-12-28",
+      "at": "2026-12-28T15:30:38.711Z",
+      "status": "changed",
+      "changedSites": [
+        "read"
+      ],
+      "failedSites": [
+        "gahaga"
+      ],
+      "added": 54,
+      "removed": 60,
+      "modified": 0,
+      "pushed": false
     }
   ],
-  "runCount": 33,
-  "failCount": 16,
+  "runCount": 34,
+  "failCount": 17,
   "goodIp": {
     "gahaga.eu.cc": "104.21.38.28",
     "gahagahaga.eu.cc": "104.21.32.1",
@@ -549,6 +565,6 @@
     "router.gahaga.eu.cc": "104.21.38.28"
   },
   "pendingPush": false,
-  "lastRun": "2026-12-27",
-  "updatedAt": "2026-12-27T15:30:37.741Z"
+  "lastRun": "2026-12-28",
+  "updatedAt": "2026-12-28T15:30:38.711Z"
 }
