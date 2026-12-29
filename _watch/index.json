@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-28T15:30:38.711Z",
-  "generatedFor": "2026-12-28",
+  "updatedAt": "2026-12-29T15:30:44.080Z",
+  "generatedFor": "2026-12-29",
   "totals": {
-    "records": 23,
-    "added": 1543,
-    "removed": 1148,
+    "records": 24,
+    "added": 1596,
+    "removed": 1209,
     "modified": 2,
-    "runs": 34
+    "runs": 35
   },
   "sites": [
     {
@@ -15,7 +15,7 @@
       "url": "https://gahaga.eu.cc/",
       "mode": "document",
       "status": "failed",
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-29",
       "lastChange": "2026-12-17",
       "blocks": 12,
       "chars": 813
@@ -26,7 +26,7 @@
       "url": "https://gahagahaga.eu.cc/",
       "mode": "document",
       "status": "ok",
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-29",
       "lastChange": "2026-12-22",
       "blocks": 10,
       "chars": 623
@@ -37,24 +37,35 @@
       "url": "https://read.gahaga.eu.cc/",
       "mode": "document",
       "status": "ok",
-      "lastChecked": "2026-12-28",
-      "lastChange": "2026-12-28",
-      "blocks": 2423,
-      "chars": 198759
+      "lastChecked": "2026-12-29",
+      "lastChange": "2026-12-29",
+      "blocks": 2415,
+      "chars": 199338
     },
     {
       "id": "router",
       "name": "CPE 监控面板",
       "url": "https://router.gahaga.eu.cc/",
       "mode": "structure",
-      "status": "ok",
-      "lastChecked": "2026-12-28",
+      "status": "failed",
+      "lastChecked": "2026-12-29",
       "lastChange": "2026-12-25",
       "blocks": 18,
       "chars": 203
     }
   ],
   "records": [
+    {
+      "date": "2026-12-29",
+      "path": "changes/2026/12/2026-12-29.md",
+      "sites": [
+        "read"
+      ],
+      "added": 53,
+      "removed": 61,
+      "modified": 0,
+      "sites_changed": 1
+    },
     {
       "date": "2026-12-28",
       "path": "changes/2026/12/2026-12-28.md",
