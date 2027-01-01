@@ -1,0 +1,4 @@
+{"at":"2027-01-01T15:30:31.126Z","date":"2027-01-01","site":"gahaga","ok":false,"http":null,"bytes":null,"blocks":null,"chars":null,"changed":false,"added":0,"removed":0,"modified":0,"attempts":8,"error":"ETIMEDOUT","baseline":false}
+{"at":"2027-01-01T15:30:31.126Z","date":"2027-01-01","site":"gahagahaga","ok":false,"http":null,"bytes":null,"blocks":null,"chars":null,"changed":false,"added":0,"removed":0,"modified":0,"attempts":8,"error":"ECONNRESET","baseline":false}
+{"at":"2027-01-01T15:30:31.126Z","date":"2027-01-01","site":"read","ok":true,"http":200,"bytes":826112,"blocks":2409,"chars":202604,"changed":true,"added":52,"removed":54,"modified":0,"attempts":8,"error":null,"baseline":false}
+{"at":"2027-01-01T15:30:31.126Z","date":"2027-01-01","site":"router","ok":true,"http":200,"bytes":11200,"blocks":18,"chars":203,"changed":false,"added":0,"removed":0,"modified":0,"attempts":5,"error":null,"baseline":false}

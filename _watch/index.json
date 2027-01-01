@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-31T15:30:37.033Z",
-  "generatedFor": "2026-12-31",
+  "updatedAt": "2027-01-01T15:30:31.126Z",
+  "generatedFor": "2027-01-01",
   "totals": {
-    "records": 26,
-    "added": 1710,
-    "removed": 1327,
+    "records": 27,
+    "added": 1762,
+    "removed": 1381,
     "modified": 2,
-    "runs": 37
+    "runs": 38
   },
   "sites": [
     {
@@ -15,7 +15,7 @@
       "url": "https://gahaga.eu.cc/",
       "mode": "document",
       "status": "failed",
-      "lastChecked": "2026-12-31",
+      "lastChecked": "2027-01-01",
       "lastChange": "2026-12-17",
       "blocks": 12,
       "chars": 813
@@ -25,8 +25,8 @@
       "name": "课程精读入口",
       "url": "https://gahagahaga.eu.cc/",
       "mode": "document",
-      "status": "ok",
-      "lastChecked": "2026-12-31",
+      "status": "failed",
+      "lastChecked": "2027-01-01",
       "lastChange": "2026-12-22",
       "blocks": 10,
       "chars": 623
@@ -37,24 +37,35 @@
       "url": "https://read.gahaga.eu.cc/",
       "mode": "document",
       "status": "ok",
-      "lastChecked": "2026-12-31",
-      "lastChange": "2026-12-31",
-      "blocks": 2411,
-      "chars": 201424
+      "lastChecked": "2027-01-01",
+      "lastChange": "2027-01-01",
+      "blocks": 2409,
+      "chars": 202604
     },
     {
       "id": "router",
       "name": "CPE 监控面板",
       "url": "https://router.gahaga.eu.cc/",
       "mode": "structure",
-      "status": "failed",
-      "lastChecked": "2026-12-31",
+      "status": "ok",
+      "lastChecked": "2027-01-01",
       "lastChange": "2026-12-25",
       "blocks": 18,
       "chars": 203
     }
   ],
   "records": [
+    {
+      "date": "2027-01-01",
+      "path": "changes/2027/01/2027-01-01.md",
+      "sites": [
+        "read"
+      ],
+      "added": 52,
+      "removed": 54,
+      "modified": 0,
+      "sites_changed": 1
+    },
     {
       "date": "2026-12-31",
       "path": "changes/2026/12/2026-12-31.md",
